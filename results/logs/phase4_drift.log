@@ -1,0 +1,13 @@
+[2026-12-08 11:26:07,173] [phase4_drift] [INFO] Drift [UNSW_stationary]: pre=0.9351 post=0.9351 min=0.9265 drop=0.0086 hybrid_alarms=0 adwin_alarms=0
+[2026-12-08 11:27:14,433] [phase4_drift] [INFO] Drift [UNSW_sudden_covariate]: pre=0.9340 post=0.7276 min=0.7106 drop=0.2234 hybrid_alarms=6 adwin_alarms=1
+[2026-12-08 11:28:39,806] [phase4_drift] [INFO] Drift [UNSW_gradual_covariate]: pre=0.9381 post=0.7514 min=0.7012 drop=0.2368 hybrid_alarms=9 adwin_alarms=2
+[2026-12-08 11:30:34,890] [phase4_drift] [INFO] Drift [UNSW_stationary]: pre=0.9351 post=0.9351 min=0.9265 drop=0.0086 hybrid_alarms=0 adwin_alarms=0
+[2026-12-08 11:30:49,481] [phase4_drift] [INFO] Drift [UNSW_sudden_covariate]: pre=0.9340 post=0.7276 min=0.7106 drop=0.2234 hybrid_alarms=6 adwin_alarms=1
+[2026-12-08 11:31:03,548] [phase4_drift] [INFO] Drift [UNSW_gradual_covariate]: pre=0.9381 post=0.7514 min=0.7012 drop=0.2368 hybrid_alarms=9 adwin_alarms=2
+[2026-12-08 11:31:18,042] [phase4_drift] [INFO] Drift [UNSW_incremental_covariate]: pre=0.9340 post=0.8070 min=0.6992 drop=0.2348 hybrid_alarms=6 adwin_alarms=3
+[2026-12-08 11:31:32,281] [phase4_drift] [INFO] Drift [UNSW_recurring_regime]: pre=0.9349 post=0.7236 min=0.7119 drop=0.2230 hybrid_alarms=4 adwin_alarms=4
+[2026-12-08 11:31:48,853] [phase4_drift] [INFO] Drift [UNSW_prior_shift]: pre=0.8778 post=0.9142 min=0.8851 drop=-0.0073 hybrid_alarms=6 adwin_alarms=2
+[2026-12-08 11:32:04,692] [phase4_drift] [INFO] Drift [UNSW_natural_official_shift]: pre=0.9333 post=0.8449 min=0.8288 hybrid_alarms=6
+[2026-12-08 11:32:49,988] [phase4_drift] [INFO] Drift [UNSW_unseen_attack_emergence]: pre=0.8446 post=0.8633 min=0.8436 hybrid_alarms=9
+[2026-12-08 11:33:26,828] [phase4_drift] [INFO] Drift [CICIDS2017_natural_multiday]: pre=0.7007 post=0.4791 min=0.0375 hybrid_alarms=8
+[2026-12-08 11:33:26,853] [phase4_drift] [INFO] Saved Phase 4 drift summary to /Users/arav/Desktop/RESEARCH PAPER/research/drift/drift_degradation_summary.csv

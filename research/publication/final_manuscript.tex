@@ -1,0 +1,465 @@
+\documentclass[journal]{IEEEtran}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{cite}
+\usepackage{amsmath,amssymb,amsfonts}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{multirow}
+\usepackage{array}
+\usepackage{url}
+\usepackage{hyperref}
+\usepackage{xcolor}
+
+\hypersetup{
+  colorlinks=true,
+  linkcolor=blue!60!black,
+  citecolor=blue!60!black,
+  urlcolor=blue!60!black
+}
+
+\begin{document}
+
+\title{A Model-Agnostic Framework for Drift Detection and Selective Adaptation in Lightweight Network Intrusion Detection Systems}
+
+\author{
+  \IEEEauthorblockN{Author Name(s) To Be Inserted}%
+  \thanks{Author affiliations, ORCIDs, and funding/AI-assistance disclosures to be finalized prior to journal submission. Authoritative experimental release: frozen v2 corrected dataset (\texttt{code\_hash = 029fe4e5bad65c99}, 1,287 verified runs).}
+}
+
+\maketitle
+
+\begin{abstract}
+Lightweight network intrusion detection systems (NIDS) increasingly rely on compact neural networks or compressed tree ensembles to meet tight memory and latency budgets. However, static models trained offline degrade substantially when network traffic distributions evolve across capture sessions, workload shifts, or emerging attack families, while practical deployments rarely supply immediate ground-truth labels for supervised drift monitoring. This paper presents a \emph{model-agnostic, label-free hybrid drift-monitoring and selective-adaptation framework} that decouples distribution-shift detection and continual model updating from the underlying classifier backbone. The framework combines stationary-calibrated input-space (Kolmogorov--Smirnov and Population Stability Index), representation-space (unbiased RBF-kernel Maximum Mean Discrepancy, when latent embeddings exist), and output-space (predictive entropy) signals inside a cooldown-gated trigger that queries a bounded annotation budget ($B=300$ flows per alarm) and updates the backbone via a class-balanced experience-replay reservoir. We evaluate the framework across \textbf{1,287 prequential runs} (10 random seeds $\times$ 8 non-stationary and stationary scenarios $\times$ 12 models, plus 320 unconfounded ablations, 6 controlled 100-flow explainability audits, and an isolated nine-component latency profile) on UNSW-NB15 and CICIDS2017 under programmatically verified five-way disjoint splits (100/100 zero-overlap, zero-duplication certificates). Rather than claiming universal neural superiority, our results establish an explicit \emph{size--labels--accuracy Pareto frontier}: coupling the framework to an INT8-quantized DNN-BiLSTM backbone (\texttt{A-DL-IID}, 132.7--150.7~KB) yields unanimous 10/10-seed gains over static neural baselines across all seven drift scenarios ($+1.50$ to $+32.42$~pp), achieves 0.0\% stationary false alarms, and matches or leads all competitors on unseen-attack regimes (94.81\% pure unseen; 93.52\% unseen+covariate) using 300 labels; simultaneously, applying the exact same framework to gradient-boosted trees (\texttt{Adaptive XGBoost}, 170.8--250.8~KB; \texttt{Adaptive LightGBM}, 379.3--408.4~KB) significantly outperforms \texttt{A-DL-IID} on heterogeneous tabular multi-day and official capture shifts ($+7.63$ to $+8.66$~pp on CICIDS2017; $+2.91$ to $+2.93$~pp on UNSW official, global Holm-88 $p \le 0.00485$) at $1.3\times$--$3.0\times$ larger serialized size and $1.8\times$--$2.6\times$ higher UNSW annotation budgets. Unconfounded ablations further show that (i) hybrid monitoring's value lies in eliminating single-detector blind spots rather than dominating every scenario individually, (ii) class-balanced replay drives stability on covariate and recurring shifts while proximal $L_2$ regularization ($\lambda=10^{-3}$) contributes $<0.1$~pp (non-significant), (iii) static genetic-algorithm feature pruning degrades shift robustness across all eight scenarios ($-0.16$ to $-13.74$~pp), (iv) zero-label pseudo-labeling collapses on 5/5 seeds across all ablated shifts, and (v) LIME and KernelSHAP retain strong within-explainer stability after adaptation ($\rho=0.910$--$0.963$) yet disagree substantially with each other ($\rho=0.384$--$0.412$). We explicitly bound our claims to enterprise/mixed tabular flow benchmarks and Apple M1 Pro ARM64 profiling, noting native IoT protocol captures and physical low-power gateway testing as required future work.
+\end{abstract}
+
+\begin{IEEEkeywords}
+Concept drift, network intrusion detection, lightweight machine learning, dynamic quantization, gradient boosted decision trees, label-free drift detection, experience replay, explainable artificial intelligence.
+\end{IEEEkeywords}
+
+\section{Introduction}
+Machine learning (ML) and deep learning (DL) underpin modern network intrusion detection systems (NIDS) deployed across enterprise, edge, and resource-constrained network environments~\cite{khan2025dliid,ullah2021cnn,algaradi2020survey}. To satisfy tight memory and latency limits, recent studies have prioritized compact classifiers---including dynamically quantized hybrid deep neural network--bidirectional long short-term memory (\texttt{DNN-BiLSTM}) architectures~\cite{khan2025dliid,wang2023quant,misrak2025quant}, lightweight convolutional-recurrent hybrids~\cite{jouhari2024cnnbilstm,jouhari2024x2,sadhwani2025bilstm}, compact gateway neural networks~\cite{nguyen2022realguard}, and pruned or distilled models~\cite{benaddi2025kronecker,udurume2026xai}. Notably, Khan \emph{et al.}~\cite{khan2025dliid} proposed \texttt{DL-IID}, pairing wrapper genetic-algorithm (GA) feature selection, a compact \texttt{DNN-BiLSTM}, post-training INT8 dynamic quantization, and LIME explanations.
+
+Despite strong static test accuracy, offline-trained NIDS remain highly vulnerable to \emph{non-stationary traffic distributions}~\cite{gama2014survey,lu2019drift,komarchesqui2026survey,li2026zerotouch}. Application updates, device churn, routing changes, capture-session variations, and emerging attack families continually alter both marginal feature distributions $P_t(X)$ (covariate or virtual drift) and conditional threat boundaries $P_t(Y \mid X)$ (real concept drift). In our leakage-free multi-day and controlled evaluations, static neural and tree models degrade by 4.7 to 32.4 percentage points (pp) in Macro-F1 after drift onset.
+
+Operationalizing drift resilience in lightweight NIDS entails four coupled challenges:
+\begin{enumerate}
+  \item \textbf{Label Scarcity During Monitoring:} Supervised streaming change detectors such as ADWIN~\cite{bifet2007adwin} require immediate ground-truth labels on every flow~\cite{agrahari2022drift,li2026zerotouch}, which Security Operations Centers (SOCs) cannot supply continuously.
+  \item \textbf{Single-Detector Blind Spots:} Benchmarks of unsupervised drift detectors demonstrate that no single statistic dominates across all shift modalities~\cite{lukats2024unsupervised}. Marginal feature tests can miss capture-level joint shifts, whereas predictive-entropy monitors fail when miscalibrated models remain overconfident on novel attacks or shifted covariates.
+  \item \textbf{Backbone Coupling and Evaluation Flaws:} Existing adaptive NIDS proposals typically lock adaptation logic to a single heavy neural model~\cite{zhang2024aocids,yang2024recda,saidane2026driftcl} while omitting equivalently adapted gradient-boosted decision trees (GBDTs)~\cite{chen2016xgboost,ke2017lightgbm} or under-training streaming tree baselines~\cite{bifet2009hat,montiel2021river}. Moreover, synthetic drift studies frequently reuse held-out evaluation pools for reference/replay initialization or sample overlapping windows~\cite{komarchesqui2026survey,chou2021survey}.
+  \item \textbf{Unverified Systems and Explainability Costs:} Compact NIDS papers commonly report single-flow inference latency while omitting windowed drift-monitoring cost, CPU thread contention, re-quantization swap time, and controlled evaluation of post-adaptation explanation faithfulness and inter-explainer agreement~\cite{gaspar2024xai,neupane2022xids}.
+\end{enumerate}
+
+In response, we develop a \emph{model-agnostic, label-free drift-monitoring and selective-adaptation framework} and evaluate it across three lightweight backbones---INT8 \texttt{DNN-BiLSTM} (\texttt{A-DL-IID}), \texttt{Adaptive XGBoost}, and \texttt{Adaptive LightGBM}---alongside nine static, periodic, oracle-supervised, and streaming baselines over 1,287 programmatically verified zero-leakage runs. Rather than claiming universal dominance for a single architecture, we quantify the exact trade-offs among predictive accuracy, model size, annotation budget, false-alarm control, and component latency.
+
+\section{Related Work}
+\subsection{Lightweight and Quantized NIDS}
+Early edge-oriented NIDS such as Kitsune~\cite{mirsky2018kitsune} and Realguard~\cite{nguyen2022realguard} established that compact autoencoders and feedforward classifiers can operate within gateway budgets. Subsequent studies explored CNN-BiLSTM, BiLSTM-CNN, GRU, and Transformer-recurrent hybrids on UNSW-NB15 and related flow benchmarks~\cite{jouhari2024cnnbilstm,jouhari2024x2,sadhwani2025bilstm,zhang2025transformer,ullah2021cnn,ullah2022rnn,bakhsh2023dl}. Wang \emph{et al.}~\cite{wang2023quant} applied post-training dynamic quantization to \texttt{DNN-BiLSTM} NIDS, a design extended by Misrak and Melaku~\cite{misrak2025quant} and Khan \emph{et al.}~\cite{khan2025dliid}. Static feature-pruning and distillation works~\cite{fatima2024fs,benaddi2025kronecker,udurume2026xai} further reduce offline parameter count, yet assume stationary traffic after training and do not evaluate whether aggressive feature pruning harms robustness under distribution shift.
+
+\subsection{Concept Drift Detection and Continual Adaptation in NIDS}
+Gama \emph{et al.}~\cite{gama2014survey} and Lu \emph{et al.}~\cite{lu2019drift} formalized virtual versus real concept drift and prequential test-then-train evaluation. Supervised streaming learners such as ADWIN~\cite{bifet2007adwin} and Hoeffding Adaptive Trees (HAT)~\cite{bifet2009hat,montiel2021river} provide formal bounds~\cite{hoi2021online} but rely on continuous labels~\cite{agrahari2022drift}. Recent NIDS work has emphasized leak-free prequential protocols~\cite{komarchesqui2026survey,li2026zerotouch} and explored unsupervised distribution monitoring via equal-intensity partitioning~\cite{liu2021eikmeans}, non-parametric KS ensembles~\cite{chu2024emncd}, and feature-space Gaussian-kernel MMD~\cite{xu2026mmd,gretton2012mmd}. On the adaptation side, contrastive online autoencoders (\texttt{AOC-IDS}~\cite{zhang2024aocids}), representation alignment (\texttt{ReCDA}~\cite{yang2024recda}), multi-agent online DL~\cite{soltani2024multiagent}, gated virtual-vs-real drift filtering (\texttt{GDD-MKA}~\cite{fei2026gddmka}), LoRA-adapted recurrent autoencoders~\cite{oladipupo2026lora}, and selective experience replay (\texttt{DRIFT-CL}~\cite{saidane2026driftcl}, Guo \emph{et al.}~\cite{guo2025continual}) show strong promise, aligning with continual-learning findings that experience replay outperforms pure parameter regularization under tight memory budgets~\cite{masana2023cil}. However, prior adaptive NIDS studies rarely decouple monitoring/replay from a single neural backbone or benchmark fairly against equivalently adapted GBDTs~\cite{chen2016xgboost,ke2017lightgbm}.
+
+\subsection{Explainable NIDS Under Dynamic Traffic}
+LIME~\cite{ribeiro2016lime} and SHAP~\cite{lundberg2017shap} are widely used for alert explanation~\cite{alrawajbeh2025iiot,gaspar2024xai,neupane2022xids}. Gaspar \emph{et al.}~\cite{gaspar2024xai} highlighted perturbation variance and latency differences between LIME and SHAP on static MLP detectors, and Neupane \emph{et al.}~\cite{neupane2022xids} underscored the lack of quantitative faithfulness auditing beyond single-sample case studies such as~\cite{khan2025dliid}. Controlled post-adaptation stability, deletion faithfulness, and cross-explainer LIME-vs-SHAP agreement remain largely unquantified.
+
+\section{Research Gap and Contributions}
+Four empirical gaps motivate this study: (1) lack of backbone-independent, label-free adaptive benchmarks comparing quantized neural NIDS fairly against equivalently adapted GBDTs and fully trained streaming trees; (2) unquantified blind spots of individual label-free drift statistics across both natural capture/multi-day shifts and de-confounded unseen-attack shifts; (3) pervasive split leakage and confounded ablations in synthetic drift pipelines~\cite{komarchesqui2026survey,chou2021survey}; and (4) missing component-level latency profiles and controlled post-adaptation XAI audits.
+
+We explicitly distinguish \emph{methodological/analytical} contributions from \emph{systems/engineering} contributions, and we do \emph{not} claim that KS, PSI, MMD, entropy, or reservoir replay are new standalone algorithms or that combining existing detectors is inherently novel.
+
+\textbf{Methodological and Analytical Contributions:}
+\begin{enumerate}
+  \item \emph{Backbone-Independent Label-Free Monitoring and Selective Replay:} A stationary-calibrated, cooldown-gated hybrid monitoring and selective-adaptation formulation that drives quantized neural (\texttt{A-DL-IID}) and GBDT (\texttt{Adaptive XGBoost}, \texttt{Adaptive LightGBM}) backbones under identical label budgets.
+  \item \emph{Empirical Proof of Detector Complementarity and Size--Labels--Accuracy Pareto Frontier:} Across 10 seeds and 8 scenarios (960 comparative runs + 200 detector ablations), we show that every individual label-free detector exhibits severe blind spots on at least one realistic shift whereas hybrid fusion eliminates blind spots at 0.0\% stationary FAR, and we map the exact Pareto frontier between ultra-compact \texttt{A-DL-IID} (132.7--150.7~KB) and higher-F1 \texttt{Adaptive XGBoost}/\texttt{LightGBM} (170.8--408.4~KB).
+  \item \emph{Unconfounded Negative and Mechanistic Insights:} Across 120 isolated component runs and 6 controlled 100-flow XAI audits, we demonstrate that static GA pruning degrades shift robustness across all 8 scenarios, zero-label pseudo-labeling consistently collapses, proximal $L_2$ anchoring ($\lambda=10^{-3}$) is statistically negligible once replay is active, and LIME vs.\ KernelSHAP exhibit low cross-explainer rank agreement ($\rho=0.384$--$0.412$) despite strong individual post-adaptation stability.
+\end{enumerate}
+
+\textbf{Systems and Engineering Contributions:}
+\begin{enumerate}
+  \setcounter{enumi}{3}
+  \item \emph{Programmatically Verified Zero-Leakage Harness:} A five-way disjoint splitting protocol (\texttt{train}/\texttt{val}/\texttt{ref\_cal}/\texttt{replay\_init}/\texttt{stream\_pool}) with global 64-bit \texttt{sample\_ids} verified across 100/100 certificates (0 split overlaps, 0 inter-window duplicates), correcting cooldown-reset and entropy-scale recalibration defects.
+  \item \emph{Isolated Nine-Component Latency Profile:} Separate warm-up-stabilized benchmarking of INT8 inference, FP32 embeddings, KS, PSI, MMD, entropy, full window processing, fine-tuning, and atomic INT8 swap on ARM64 CPU, identifying SciPy KS and CPU thread contention as the true window-level bottlenecks.
+\end{enumerate}
+
+\section{Problem Formulation}
+Let $\{\mathcal{W}_w\}_{w=0}^{W-1}$ be a discrete stream of non-overlapping flow windows $\mathcal{W}_w = \{(\mathbf{x}_{w,i}, y_{w,i})\}_{i=1}^{N_w}$ with $\mathbf{x}_{w,i} \in \mathbb{R}^d$ and $y_{w,i} \in \{0,1\}$. During deployment, true labels are unobserved during inference and monitoring. Under strict prequential (test-then-adapt) evaluation~\cite{gama2014survey}:
+\begin{enumerate}
+  \item Active backbone $f_{\theta_w}: \mathbb{R}^d \to \Delta^1$ scores every flow in $\mathcal{W}_w$ prior to drift checks or updates, recording unbiased window Macro-F1, Accuracy, FPR, and FNR.
+  \item A label-free monitor $D(\mathbf{X}_w, \mathbf{Z}_w, \mathbf{P}_w; \mathcal{R}_w) \in \{0,1\}$ tests for distribution shift against reference state $\mathcal{R}_w$.
+  \item Only when $D=1$ and the cooldown constraint holds may the system query oracle labels for $\mathcal{Q}_w \subset \mathcal{W}_w$ ($|\mathcal{Q}_w| \le B$), update its class-balanced replay reservoir $\mathcal{M}_w$ ($|\mathcal{M}_w| \le M$), and produce $\theta_{w+1}$ for subsequent windows.
+\end{enumerate}
+
+\section{Proposed Methodology and Mathematical Formulation}
+\begin{figure*}[t]
+  \centering
+  \includegraphics[width=0.96\textwidth]{final_figures/fig01_framework_architecture.png}
+  \caption{Model-agnostic label-free drift-monitoring and selective-adaptation framework. The inline path performs test-first inference and stationary-calibrated monitoring with zero labels; the alarm-gated path updates any pluggable backbone (INT8 \texttt{DL-IID}, \texttt{XGBoost}, or \texttt{LightGBM}) via bounded querying and class-balanced replay; post-hoc XAI runs strictly offline.}
+  \label{fig:arch}
+\end{figure*}
+
+As illustrated in Fig.~\ref{fig:arch}, the framework exposes a minimal three-method backbone interface---\texttt{predict\_proba}, optional \texttt{extract\_embeddings}, and \texttt{adapt}---instantiated on three lightweight classifiers:
+\begin{itemize}
+  \item \textbf{\texttt{A-DL-IID} (INT8 DNN-BiLSTM):} Compact \texttt{FC($d\to 128$)-ReLU-Drop(0.2)-FC($128\to 64$)-ReLU-BiLSTM($64\times 2$)-FC($128\to 2$)} (raw logits for numerically stable cross-entropy), trained in FP32 and dynamically quantized to INT8 on \texttt{nn.LSTM} via \texttt{qnnpack} (132.7--150.7~KB).
+  \item \textbf{\texttt{Adaptive XGBoost}:} Gradient-boosted trees (\texttt{max\_depth=6}, 150 trees, $\eta=0.1$)~\cite{chen2016xgboost} refitted on alarm over the replay reservoir plus up-weighted queried batch (170.8--250.8~KB under drift).
+  \item \textbf{\texttt{Adaptive LightGBM}:} Leaf-wise GBDT (\texttt{num\_leaves=31}, 150 trees, $\eta=0.1$)~\cite{ke2017lightgbm} updated under the identical protocol (379.3--408.4~KB under drift).
+\end{itemize}
+
+\subsection{Stationary-Calibrated Hybrid Label-Free Drift Monitor}
+On window $\mathcal{W}_w$, the monitor evaluates up to four complementary label-free statistics against reference $\mathcal{R}_w$:
+\begin{align}
+  s_{\text{KS}}(w) &= \frac{1}{k} \sum_{r=1}^{k} D_{\text{KS}}^{((r))}, \quad D_{\text{KS}}^{(j)} = \sup_x |F_{\text{ref},j}(x) - F_{w,j}(x)|, \\
+  s_{\text{PSI}}(w) &= \frac{1}{k} \sum_{r=1}^{k} \text{PSI}_{((r))}, \quad \text{PSI}_j = \sum_{b=1}^{10} (q_{w,j,b}-p_{\text{ref},j,b}) \ln\frac{q_{w,j,b}+\epsilon}{p_{\text{ref},j,b}+\epsilon}, \\
+  s_{\text{MMD}}(w) &= \widehat{\text{MMD}}^2_u(\mathbf{Z}_{\text{ref}}, \mathbf{Z}_w) \quad (\text{RBF kernel, } m=300\text{, neural only})~\cite{gretton2012mmd}, \\
+  s_{\text{Ent}}(w) &= \frac{|\bar{H}_w - \mu_H|}{\sigma_H + 10^{-4}}, \quad \bar{H}_w = -\frac{1}{N_w}\sum_{i,c} p_{w,i,c}\ln(p_{w,i,c}+\epsilon),
+\end{align}
+with $k=\min(5,d)$ and $\epsilon=10^{-6}$. Before deployment, $B_{\text{cal}}=20$ stationary sub-windows from disjoint $\mathcal{D}_{\text{ref}}$ calibrate each statistic's upper threshold $\tau_m = \mu_m^{\text{cal}} + \kappa \sigma_m^{\text{cal}}$. The composite score fuses active signals via max-normalization:
+\begin{equation}
+  S_w = \max_{m \in \mathcal{A}} \left( \frac{s_m(w)}{\tau_m} \right),
+\end{equation}
+where $\mathcal{A}=\{\text{KS},\text{PSI},\text{MMD},\text{Ent}\}$ for neural backbones and $\{\text{KS},\text{PSI},\text{Ent}\}$ for GBDTs. An alarm fires iff $S_w > 1.0$ and elapsed windows $c_w \ge L_{\text{cd}}$ ($L_{\text{cd}}=2$). Upon post-adaptation reference refresh, we explicitly enforce \texttt{reset\_cooldown=False} (preserving $c_{w+1}=0$) and \texttt{preserve\_calibrated\_ent\_std=True} (retaining stationary $\sigma_H$), preventing cooldown bypass and consecutive trigger storms.
+
+\subsection{Selective Querying, Class-Balanced Replay, and Atomic Swap}
+Upon alarm, $B=300$ flows are selected via uncertainty-stratified querying (70\% highest predictive entropy, 30\% uniform random; isolated against 100\% random and zero-label pseudo-labeling $\tau_{\text{pseudo}}=0.90$ in Ablation~2) and inserted into a class-balanced reservoir $\mathcal{M}$ ($M=4,000$; $M/2$ per class), seeded prior to deployment from disjoint $\mathcal{D}_{\text{rep}}$. Each update combines $\mathcal{Q}_w$ with $\lfloor 1.5 B \rfloor = 450$ replay flows. For \texttt{A-DL-IID}, the shadow FP32 copy runs 6 Adam epochs ($\eta=5\times 10^{-4}$, batch size 64) with cross-entropy plus optional proximal penalty $\frac{\lambda}{2}\|\theta-\theta_{\text{prev}}\|_2^2$ ($\lambda=10^{-3}$; ablated against $\lambda=0$), followed by dynamic INT8 re-quantization and atomic swap into the live inference slot.
+
+\subsection{Offline Explainability Audit Protocol}
+LIME~\cite{ribeiro2016lime} (\texttt{num\_samples=800}) and KernelSHAP~\cite{lundberg2017shap} (\texttt{nsamples=300}, 40 background prototypes) run strictly offline on the \emph{exact same} 100 class-balanced unseen post-drift flows (window $w=8$) and identical \texttt{ref\_cal[:1000]} background across Static and Adapted models, reporting Spearman $\rho$, Kendall $\tau$, mean-centered Pearson $r$, Top-10 Jaccard, and Top-5 deletion faithfulness drop.
+
+\section{Experimental Setup}
+\subsection{Datasets, Five-Way Disjoint Splits, and Eight Scenarios}
+We evaluate UNSW-NB15~\cite{moustafa2015unsw} (42 clean features) and chronological CICIDS2017~\cite{sharafaldin2018cicids} (78 clean features, Tuesday--Friday), explicitly noting both are enterprise/mixed network benchmarks rather than native IoT protocol captures. Preprocessors are fitted strictly on \texttt{train}. Globally unique 64-bit \texttt{sample\_ids} enforce five-way disjointness and non-overlapping window slicing, passing 100/100 runtime certificates (Table~\ref{tab:splits}).
+
+\begin{table*}[t]
+\centering
+\caption{Strictly Disjoint Five-Way Data Partitions and Stream Verification (10 Seeds; 100/100 Certificates Passing)}
+\label{tab:splits}
+\scriptsize
+\begin{tabular}{lcccccccc}
+\toprule
+\textbf{Dataset Partition} & \textbf{Total Flows} & \textbf{Train} & \textbf{Val} & \textbf{Ref Cal} & \textbf{Replay Init} & \textbf{Stream Pool} & \textbf{Windows (Flows)} & \textbf{Overlaps / Dupes} \\
+\midrule
+UNSW-NB15 (Full) & 175,341 & 105,204 (60\%) & 17,534 (10\%) & 8,767 (5\%) & 8,767 (5\%) & 35,069 + 82,332 official test & $18\times 1,500$ (27,000) & \textbf{0 / 0} \\
+UNSW-NB15 (Known/Unseen) & 147,577 + 27,764 & 88,545 (60\%) & 14,758 (10\%) & 7,379 (5\%) & 7,379 (5\%) & 29,516 known + 27,764 unseen & $18\times 1,200$ (21,600) & \textbf{0 / 0} \\
+CICIDS2017 (Multi-Day) & 76,499 + 85,501 & 53,549 (70\%) & 10,710 (14\%) & 6,120 (8\%) & 6,120 (8\%) & Wed tail, Thu, Fri DDoS, PortScan & $15\times 2,000$ (30,000) & \textbf{0 / 0} \\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+We evaluate eight cleanly separated scenarios: (1)~\texttt{UNSW\_stationary}, (2)~\texttt{UNSW\_natural\_official\_shift} (official train-to-test capture shift at $w=6$), (3)~\texttt{CICIDS2017\_natural\_multiday} (trained on Tue + first 70\% Wed; evaluated chronologically on Wed tail, Thu WebAttacks, Fri DDoS, Fri PortScan), (4)~\texttt{UNSW\_pure\_unseen\_attacks} (four held-out families---\texttt{Analysis}, \texttt{Backdoor}, \texttt{Shellcode}, \texttt{Worms}---drawn from the \emph{same} training capture with zero covariate shift), (5)~\texttt{UNSW\_unseen\_plus\_covariate} (same unseen split + 0.55 covariate shift), (6)~\texttt{UNSW\_pure\_sudden\_covariate}, (7)~\texttt{UNSW\_gradual\_covariate} (strictly 0.0 intensity for $w<6$, raised-cosine ramp across $w=6\dots 12$), and (8)~\texttt{UNSW\_recurring\_regime} ($A\to B\to A\to B$ every 4 windows).
+
+\subsection{Baselines, Statistical Protocol, and Hardware Disclosure}
+Across 10 random seeds ($42,100,202,303,404,505,606,707,808,909$; 960 comparative runs, 0 failures), we benchmark 12 models: \texttt{A-DL-IID}, \texttt{Adaptive XGBoost}, \texttt{Adaptive LightGBM}, \texttt{Oracle ADWIN (DL-IID)}, \texttt{Periodic K=4 (DL-IID)}, full-train \texttt{Streaming River HAT} (trained on 100\% of \texttt{train}, 150 online labels/window), and six static baselines (\texttt{DL-IID INT8}, \texttt{DL-IID+GA}, \texttt{MLP}, \texttt{RandomForest}, \texttt{XGBoost}, \texttt{LightGBM}). All 88 paired comparisons report paired $t$-tests, exact two-sided Wilcoxon tests (minimum exact $p=0.001953$), Shapiro--Wilk diagnostics, Hedges' $g_z$, within-scenario Holm-11~\cite{holm1979}, global Holm-88, and global Benjamini--Hochberg FDR $q$~\cite{benjamini1995bh}. All runs and isolated latency benchmarks executed on an \textbf{Apple M1 Pro (8-core ARM64 CPU, 16~GB RAM, macOS 15.7.7)}, Python 3.11.13, PyTorch 2.5.1 (\texttt{qnnpack}); no physical Raspberry Pi or Jetson measurements are claimed.
+
+\section{Experimental Results}
+\subsection{Main Comparative Benchmark and Adaptive GBDT Advantage}
+Table~\ref{tab:comparative_f1} and Fig.~\ref{fig:comp_f1} report post-drift Macro-F1 across all 12 models and 8 scenarios; Table~\ref{tab:stats} summarizes corrected paired tests.
+
+\begin{table*}[t]
+\centering
+\caption{Post-Drift Macro-F1 (\%) Across 12 Models and 8 Scenarios (10 Seeds, Mean $\pm$ SD)}
+\label{tab:comparative_f1}
+\scriptsize
+\begin{tabular}{lcccccccc}
+\toprule
+\textbf{Model} & \textbf{CICIDS Nat.} & \textbf{UNSW Off.} & \textbf{Pure Unseen} & \textbf{Unseen+Cov} & \textbf{Sudden Cov} & \textbf{Gradual Cov} & \textbf{Recurring} & \textbf{Stationary} \\
+\midrule
+A-DL-IID (Ours, INT8) & $56.12 \pm 2.77$ & $89.41 \pm 0.69$ & $94.81 \pm 0.15$ & $\mathbf{93.52 \pm 0.58}$ & $87.64 \pm 3.49$ & $89.29 \pm 2.62$ & $89.63 \pm 2.08$ & $93.71 \pm 0.14$ \\
+Adaptive XGBoost (Ours) & $63.75 \pm 1.27$ & $92.32 \pm 0.39$ & $\mathbf{94.85 \pm 0.35}$ & $93.23 \pm 1.45$ & $\mathbf{90.73 \pm 0.77}$ & $90.63 \pm 0.78$ & $91.05 \pm 0.36$ & $94.97 \pm 0.26$ \\
+Adaptive LightGBM (Ours) & $\mathbf{64.77 \pm 0.81}$ & $\mathbf{92.34 \pm 0.56}$ & $94.61 \pm 0.29$ & $93.50 \pm 1.04$ & $90.57 \pm 0.75$ & $\mathbf{90.93 \pm 0.46}$ & $90.99 \pm 0.36$ & $\mathbf{95.00 \pm 0.24}$ \\
+Oracle ADWIN (DL-IID) & $54.92 \pm 2.12$ & $89.41 \pm 0.69$ & $93.31 \pm 0.54$ & $92.35 \pm 0.73$ & $87.64 \pm 3.49$ & $87.43 \pm 3.09$ & $89.31 \pm 2.12$ & $93.71 \pm 0.14$ \\
+Periodic K=4 (DL-IID) & $55.62 \pm 0.90$ & $89.71 \pm 0.38$ & $94.53 \pm 0.19$ & $92.79 \pm 0.59$ & $83.86 \pm 5.66$ & $87.32 \pm 4.29$ & $89.63 \pm 2.08$ & $93.16 \pm 0.23$ \\
+Streaming River HAT & $55.81 \pm 3.66$ & $83.96 \pm 1.60$ & $91.04 \pm 1.12$ & $86.60 \pm 2.05$ & $79.27 \pm 9.02$ & $82.26 \pm 6.57$ & $80.73 \pm 6.76$ & $92.31 \pm 0.48$ \\
+Static RandomForest & $48.36 \pm 0.20$ & $86.04 \pm 0.40$ & $94.56 \pm 0.25$ & $89.62 \pm 1.17$ & $89.16 \pm 2.72$ & $89.77 \pm 2.16$ & $\mathbf{91.68 \pm 1.45}$ & $94.94 \pm 0.19$ \\
+Static XGBoost & $45.54 \pm 3.40$ & $86.99 \pm 0.39$ & $94.72 \pm 0.22$ & $84.35 \pm 12.24$ & $87.04 \pm 4.96$ & $87.96 \pm 4.17$ & $90.47 \pm 2.77$ & $94.97 \pm 0.26$ \\
+Static LightGBM & $41.85 \pm 3.54$ & $87.04 \pm 0.43$ & $94.83 \pm 0.21$ & $83.07 \pm 8.74$ & $86.82 \pm 4.39$ & $87.64 \pm 3.70$ & $90.39 \pm 2.38$ & $95.00 \pm 0.24$ \\
+Static MLP & $48.61 \pm 0.45$ & $84.72 \pm 0.50$ & $93.31 \pm 0.25$ & $89.25 \pm 1.87$ & $72.11 \pm 18.04$ & $75.80 \pm 15.19$ & $81.47 \pm 10.32$ & $93.73 \pm 0.23$ \\
+Static DL-IID (INT8) & $48.46 \pm 0.37$ & $84.70 \pm 0.99$ & $93.31 \pm 0.54$ & $90.29 \pm 1.05$ & $68.96 \pm 19.32$ & $73.20 \pm 16.19$ & $79.50 \pm 10.94$ & $93.71 \pm 0.14$ \\
+Static DL-IID + GA & $42.01 \pm 2.66$ & $84.54 \pm 1.29$ & $90.23 \pm 0.34$ & $88.20 \pm 3.66$ & $55.22 \pm 25.32$ & $60.80 \pm 21.60$ & $71.46 \pm 14.45$ & $93.01 \pm 0.16$ \\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+\begin{figure*}[t]
+  \centering
+  \includegraphics[width=0.98\textwidth]{final_figures/fig02_comparative_macro_f1_ci.png}
+  \caption{Post-drift Macro-F1 (\%) with 95\% confidence intervals across all eight v2 scenarios ($n=10$ seeds; $*$ denotes backbones driven by the proposed label-free hybrid monitoring and selective replay framework).}
+  \label{fig:comp_f1}
+\end{figure*}
+
+\begin{figure*}[t]
+  \centering
+  \includegraphics[width=0.96\textwidth]{final_figures/fig04_stream_trajectories_natural.png}
+  \caption{Seed-42 prequential Macro-F1 trajectories on natural shifts: (a) \texttt{UNSW\_natural\_official\_shift} and (b) \texttt{CICIDS2017\_natural\_multiday}, illustrating Thursday WebAttacks minority FNR and Friday PortScan divergence between neural and GBDT backbones.}
+  \label{fig:traj_nat}
+\end{figure*}
+
+\begin{figure*}[t]
+  \centering
+  \includegraphics[width=0.96\textwidth]{final_figures/fig05_unseen_deconfounded_and_gradual.png}
+  \caption{Controlled diagnostics: (a) De-confounded \texttt{UNSW\_pure\_unseen\_attacks} versus compound \texttt{UNSW\_unseen\_plus\_covariate} (10-seed means, 95\% CIs); (b) Fixed \texttt{UNSW\_gradual\_covariate} trajectory showing zero pre-drift adaptations.}
+  \label{fig:unseen_grad}
+\end{figure*}
+
+Key comparative findings:
+\begin{itemize}
+  \item \textbf{Adaptive GBDTs Outperform \texttt{A-DL-IID} on Tabular Multi-Day and Official Capture Shifts:} Driven by our identical Hybrid monitor and replay loop, \texttt{Adaptive LightGBM} and \texttt{Adaptive XGBoost} lift static GBDTs by $+18.21$ to $+22.92$~pp on CICIDS2017 and significantly outperform \texttt{A-DL-IID} on \texttt{CICIDS2017\_natural\_multiday} ($64.77\%$/$63.75\%$ vs.\ $56.12\%$, global Holm-88 $p \le 0.00485$) and \texttt{UNSW\_natural\_official\_shift} ($92.34\%$/$92.32\%$ vs.\ $89.41\%$, global Holm-88 $p \le 0.00036$). Seed-42 per-day breakdown (Fig.~\ref{fig:traj_nat}b) isolates the CICIDS2017 gap specifically to \texttt{Fri\_PortScan}: \texttt{A-DL-IID} matches or edges adaptive GBDTs on \texttt{Thu\_WebAttacks} ($61.33\%$ vs.\ $59.93$--$60.30\%$, where minority-attack FNR remains $52.2$--$55.0\%$) and \texttt{Fri\_DDoS} ($79.44\%$ vs.\ $80.39$--$80.50\%$), but fails on \texttt{Fri\_PortScan} ($27.2\%$, FNR $100\%$) where orthogonal tree splits recover to $51.6$--$51.9\%$ (FNR $74.4$--$75.0\%$).
+  \item \textbf{Neural Recovery and Unseen-Attack Label Efficiency:} \texttt{A-DL-IID} beats \texttt{Static DL-IID INT8}, \texttt{Static DL-IID+GA}, and \texttt{Static MLP} on 10/10 seeds across all seven drift scenarios ($+1.50$ to $+32.42$~pp, Wilcoxon Holm-11 $p=0.0215$). On de-confounded \texttt{UNSW\_pure\_unseen\_attacks} (Fig.~\ref{fig:unseen_grad}a), \texttt{Oracle ADWIN} fires 0.0 times ($93.31\%$) while \texttt{A-DL-IID} triggers cleanly (300 labels, $94.81\%$, global Holm-88 $p=0.00059$, FPR $10.56\%\to 5.99\%$), tying \texttt{Adaptive XGBoost} ($94.85\%$, $p=0.760$) and \texttt{Static LightGBM} ($94.83\%$, $p=0.888$) at half the GBDT label budget. Under compound \texttt{UNSW\_unseen\_plus\_covariate}, static GBDTs collapse ($84.35\%$/$83.07\%$) while \texttt{A-DL-IID} leads all 12 models ($93.52\%$, 300 labels).
+  \item \textbf{Non-Significant Comparisons Disclosed:} On \texttt{CICIDS2017\_natural\_multiday}, \texttt{A-DL-IID} does \emph{not} statistically beat \texttt{Oracle ADWIN} ($p=0.145$), \texttt{Periodic K=4} ($p=0.594$), or full-train \texttt{River HAT} ($p=0.763$). On all seven UNSW scenarios, \texttt{A-DL-IID} significantly beats full-train \texttt{River HAT} at $45\times$--$68\times$ smaller size.
+  \item \textbf{Cooldown Integrity and Gradual Shift:} Zero consecutive adaptations occur across all 1,280 adaptive runs. On \texttt{UNSW\_gradual\_covariate} (Fig.~\ref{fig:unseen_grad}b), \texttt{A-DL-IID} triggers 0.0 pre-drift and 3.0 total adaptations (900 labels), beating \texttt{Oracle ADWIN} ($+1.86$~pp, global Holm-88 $p=0.00493$).
+\end{itemize}
+
+\subsection{Model Size, Annotation Budget, and Accuracy Pareto Frontier}
+Table~\ref{tab:pareto} and Fig.~\ref{fig:pareto} present the deployment Pareto frontier. \texttt{A-DL-IID} (132.7--150.7~KB, 759 mean drift labels, 0.0 stationary adaptations) occupies the ultra-compact, minimum-UNSW-label adaptive tier ($85.77\%$ non-stat F1), whereas \texttt{Adaptive XGBoost} (170.8--250.8~KB, 926 labels, $88.08\%$) and \texttt{Adaptive LightGBM} (379.3--408.4~KB, 973 labels, $88.23\%$) extend the frontier for tabular accuracy. \texttt{Streaming River HAT} (5.5--9.1~MB, 2,636 labels, $79.96\%$) and \texttt{Static RandomForest} (2.8--19.2~MB) are Pareto-dominated.
+
+\begin{table*}[t]
+\centering
+\caption{Model Size, Annotation Budget, Stationary Stability, and Performance Trade-Offs (10 Seeds)}
+\label{tab:pareto}
+\scriptsize
+\begin{tabular}{lccccccc}
+\toprule
+\textbf{Model} & \textbf{Size (KB)} & \textbf{Mean Non-Stat F1 (\%)} & \textbf{Mean Natural F1 (\%)} & \textbf{Stationary F1 (\%)} & \textbf{Mean Drift Labels} & \textbf{Stat. Adapts} & \textbf{Adapt Time (s)} \\
+\midrule
+A-DL-IID (Ours, INT8) & \textbf{132.7--150.7} & 85.77 & 72.76 & 93.71 & \textbf{759} & \textbf{0.0} & 1.16 \\
+Adaptive XGBoost (Ours) & 170.8--250.8 & 88.08 & 78.03 & 94.97 & 926 & \textbf{0.0} & 1.18 \\
+Adaptive LightGBM (Ours) & 379.3--408.4 & \textbf{88.23} & \textbf{78.56} & \textbf{95.00} & 973 & \textbf{0.0} & 1.89 \\
+Oracle ADWIN (DL-IID) & 132.7--150.7 & 84.82 & 72.17 & 93.71 & 484 & 0.0 & 0.44 \\
+Periodic K=4 (DL-IID) & 132.7--150.7 & 85.08 & 72.66 & 93.16 & 1,157 & 4.0 & 1.09 \\
+Streaming River HAT & 5,486--9,106 & 79.96 & 69.88 & 92.31 & 2,636 & 18.0 & 1.26 \\
+Static RandomForest & 2,807--19,221 & 84.11 & 67.20 & 94.94 & 0 & 0.0 & 0.00 \\
+Static XGBoost & 260.6--437.4 & 81.44 & 66.26 & 94.97 & 0 & 0.0 & 0.00 \\
+Static LightGBM & 515.9--525.8 & 80.37 & 64.45 & 95.00 & 0 & 0.0 & 0.00 \\
+Static MLP & \textbf{56.5--74.5} & 77.87 & 66.67 & 93.73 & 0 & 0.0 & 0.00 \\
+Static DL-IID (INT8) & 132.7--150.7 & 76.96 & 66.58 & 93.71 & 0 & 0.0 & 0.00 \\
+Static DL-IID + GA & 115.7--126.7 & 70.35 & 63.28 & 93.01 & 0 & 0.0 & 0.00 \\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+\begin{figure*}[t]
+  \centering
+  \includegraphics[width=0.96\textwidth]{final_figures/fig03_pareto_size_labels_f1.png}
+  \caption{Three-way Pareto trade-off across all 12 models: (a) serialized model size versus mean non-stationary Macro-F1 across 7 drift scenarios; (b) mean queried labels versus natural-shift Macro-F1.}
+  \label{fig:pareto}
+\end{figure*}
+
+\begin{table*}[t]
+\centering
+\caption{Selected Paired Statistical Comparisons: \texttt{A-DL-IID} vs.\ Key Baselines ($n=10$ Seeds; Full 88-Test Matrix in Supplementary CSV)}
+\label{tab:stats}
+\scriptsize
+\begin{tabular}{llccccccc}
+\toprule
+\textbf{Scenario} & \textbf{Baseline} & \textbf{$\Delta$ F1 (pp)} & \textbf{$g_z$} & \textbf{W/T/L} & \textbf{Raw $t$ $p$} & \textbf{Wilc.\ $p$} & \textbf{Holm-11 ($t$/W)} & \textbf{Global Holm-88} \\
+\midrule
+CICIDS Natural & Adaptive LightGBM & $-8.66$ & $-3.13$ & 0/0/10 & $1.8\times 10^{-6}$ & 0.00195 & \textbf{1.8e-5 / 0.0215} & \textbf{0.00014} (Loss) \\
+CICIDS Natural & Adaptive XGBoost & $-7.63$ & $-1.94$ & 0/0/10 & $8.7\times 10^{-5}$ & 0.00195 & \textbf{0.0003 / 0.0215} & \textbf{0.00485} (Loss) \\
+CICIDS Natural & Oracle ADWIN / River HAT & $+1.20 / +0.31$ & $+0.46 / +0.09$ & 7/0/3; 6/0/4 & 0.145 / 0.763 & 0.131 / 0.695 & 0.436 / 1.000 & 1.000 (NS) \\
+CICIDS Natural & Static DL-IID / Static XGB & $+7.66 / +10.57$ & $+2.48 / +2.52$ & 10/0/0 & $1.2 / 1.1\times 10^{-5}$ & 0.00195 & \textbf{7.8e-5 / 0.0215} & \textbf{0.00075 / 0.00067} \\
+UNSW Official & Adaptive LGB / XGB & $-2.93 / -2.91$ & $-2.76 / -3.13$ & 0/0/10 & $5.2 / 1.8\times 10^{-6}$ & 0.00195 & \textbf{3.2e-5 / 0.0215} & \textbf{0.00036 / 0.00014} \\
+UNSW Official & Static DL-IID / Static XGB & $+4.71 / +2.42$ & $+5.92 / +2.80$ & 10/0/0 & $7.4\times 10^{-9} / 4.6\times 10^{-6}$ & 0.00195 & \textbf{8.1e-8 / 0.0215} & \textbf{6.3e-7 / 0.00033} \\
+UNSW Pure Unseen & Oracle ADWIN / Static DL & $+1.50$ & $+2.59$ & 10/0/0 & $8.9\times 10^{-6}$ & 0.00195 & \textbf{7.1e-5 / 0.0215} & \textbf{0.00059} (Win) \\
+UNSW Pure Unseen & Static XGB / Adaptive XGB & $+0.10 / -0.04$ & $+0.32 / -0.09$ & 5/0/5 & 0.302 / 0.760 & 0.492 / 1.000 & 0.905 / 1.000 & 1.000 (NS) \\
+UNSW Unseen+Cov & Static DL / Static XGB$^\dagger$ & $+3.23 / +9.17$ & $+3.45 / +0.68$ & 10/0/0 & $8.0\times 10^{-7}$ / 0.043 & 0.00195 & \textbf{8.8e-6 / 0.0215} & \textbf{6.2e-5} / 1.000 \\
+UNSW Gradual Cov & Oracle ADWIN / Static DL$^\dagger$ & $+1.86 / +16.08$ & $+1.93 / +1.07$ & 10/0/0 & $9.0\times 10^{-5}$ / 0.0049 & 0.00195 & \textbf{0.0010 / 0.0215} & \textbf{0.00493} / 0.206 \\
+\bottomrule
+\multicolumn{9}{l}{$^\dagger$Shapiro--Wilk $p<0.05$ on paired differences (heavy static collapse tails); exact Wilcoxon is the primary valid inference.}
+\end{tabular}
+\end{table*}
+
+\subsection{Ablation 1: Complementary Behavior and Limits of Hybrid Monitoring}
+Table~\ref{tab:abl1} and Fig.~\ref{fig:abl1} reveal why hybrid monitoring is needed despite not winning every single scenario individually: \texttt{KS\_Only}, \texttt{PSI\_Only}, and \texttt{MMD\_Only} miss \texttt{UNSW\_natural\_official\_shift} ($-3.87$ to $-4.82$~pp, 5/5 seeds, $p \le 0.0078$), whereas \texttt{Entropy\_Only} fails on \texttt{CICIDS2017} ($51.56\%$), \texttt{UNSW\_sudden} ($75.47\%$), and 40\% of \texttt{UNSW\_pure\_unseen} seeds ($p=0.0183$). \texttt{Hybrid\_LF} is the \emph{only} label-free monitor covering all five regimes at 0.0\% stationary FAR, though \texttt{MMD\_Only} slightly edges it on CICIDS2017 ($57.61\%$ vs.\ $56.00\%$, NS $p=0.240$).
+
+\begin{table*}[t]
+\centering
+\caption{Ablation 1: Multi-Seed Drift Detector Complementarity --- Post-Drift Macro-F1 (\%) and Mean Adaptations (5 Seeds)}
+\label{tab:abl1}
+\scriptsize
+\begin{tabular}{lccccc}
+\toprule
+\textbf{Detector} & \textbf{UNSW Stationary} & \textbf{UNSW Official} & \textbf{UNSW Pure Unseen} & \textbf{UNSW Sudden Cov} & \textbf{CICIDS2017 Natural} \\
+\midrule
+\textbf{Hybrid\_LF (Proposed)} & \textbf{93.74\% (0.0)} & \textbf{89.55\% (1.0)} & \textbf{94.85\% (1.0)} & \textbf{88.87\% (1.0)} & 56.00\% (6.6) \\
+KS\_Only & 93.74\% (0.0) & 84.74\% (0.0 -- miss) & 94.85\% (1.0) & 88.87\% (1.0) & 54.61\% (6.6) \\
+PSI\_Only & 93.74\% (0.0) & 84.74\% (0.0 -- miss) & 94.85\% (1.0) & 88.87\% (1.0) & 54.09\% (7.0) \\
+MMD\_Only & 93.74\% (0.0) & 85.68\% (0.2 -- miss) & 94.60\% (1.0) & 87.50\% (0.8) & \textbf{57.61\% (6.0)} \\
+Entropy\_Only & 93.74\% (0.0) & 89.60\% (1.2) & 93.88\% (0.6 -- miss) & 75.47\% (0.6 -- miss) & 51.56\% (0.8 -- miss) \\
+Oracle\_ADWIN & 93.74\% (0.0) & 89.55\% (1.0) & 93.37\% (0.0 -- miss) & 88.87\% (1.0) & 54.90\% (6.0) \\
+Periodic\_K4 & 93.22\% (4.0) & 89.80\% (4.0) & 94.47\% (4.0) & 84.71\% (4.0) & 56.64\% (3.0) \\
+Static\_None & 93.74\% (0.0) & 84.74\% (0.0) & 93.37\% (0.0) & 70.32\% (0.0) & 48.75\% (0.0) \\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\columnwidth]{final_figures/fig06_detector_complementarity_heatmap.png}
+  \caption{Ablation 1 heatmap (5 seeds) exposing individual detector blind spots versus cross-scenario coverage of \texttt{Hybrid\_LF}.}
+  \label{fig:abl1}
+\end{figure}
+
+\subsection{Ablation 2 and Negative Feature-Selection Findings}
+Table~\ref{tab:abl2} and Fig.~\ref{fig:abl2} isolate each adaptation component cleanly across 5 seeds: (i)~pure experience replay adds $+1.27$~pp ($p=0.0258$, 5/5) on sudden covariate and $+1.65$~pp ($p=0.0623$, 5/5; forgetting $0.70\%\to 0.43\%$) on recurring shift, with no gain ($-0.15$~pp, NS) on permanent one-way official shift; (ii)~proximal $L_2$ regularization ($\lambda=10^{-3}$) is statistically negligible ($-0.02$ to $+0.09$~pp, all $p\ge 0.17$); (iii)~uncertainty-stratified querying yields only a weak, non-significant trend over random sampling ($0.00$ to $+0.54$~pp, $p\ge 0.055$); (iv)~zero-label pseudo-labeling collapses on 5/5 seeds across all three scenarios ($-1.91$ to $-19.08$~pp); and (v)~static GA feature pruning hurts across all 8 scenarios ($-0.16$ to $-13.74$~pp, Fig.~\ref{fig:abl2}b).
+
+\begin{table*}[t]
+\centering
+\caption{Ablation 2: Unconfounded Isolation of Replay, Proximal Regularization, Query Strategy, and Budget (5 Seeds)}
+\label{tab:abl2}
+\scriptsize
+\begin{tabular}{lccccc}
+\toprule
+\textbf{Variant} & \textbf{UNSW Official (\%)} & \textbf{UNSW Sudden Cov (\%)} & \textbf{UNSW Recurring (\%)} & \textbf{Rec.\ Forgetting (\%)} & \textbf{Budget $B$} \\
+\midrule
+Full\_Replay\_Prox\_Unc\_B300 & $89.55 \pm 0.57$ & $88.87 \pm 2.24$ & $90.06 \pm 1.98$ & 0.43 & 300 \\
+No\_Replay\_KeepProx\_B300 & $89.70 \pm 0.70$ & $87.60 \pm 2.68$ & $88.41 \pm 3.37$ & 0.70 & 300 \\
+KeepReplay\_NoProx\_B300 & $89.53 \pm 0.55$ & $88.89 \pm 2.23$ & $89.97 \pm 2.02$ & 0.51 & 300 \\
+NoReplay\_NoProx\_B300 & $89.71 \pm 0.70$ & $87.59 \pm 2.67$ & $88.34 \pm 3.45$ & 0.59 & 300 \\
+Random\_Query\_B300 & $89.55 \pm 0.44$ & $88.54 \pm 2.40$ & $89.52 \pm 2.10$ & 1.15 & 300 \\
+ZeroLabel\_PseudoLabel & $87.64 \pm 0.92$ & $69.79 \pm 24.36$ & $79.42 \pm 13.71$ & 1.30 & 0 \\
+Budget\_B100 & $88.39 \pm 0.85$ & $86.76 \pm 4.75$ & $88.42 \pm 3.90$ & 0.66 & 100 \\
+Budget\_B600 & $90.46 \pm 0.45$ & $89.17 \pm 2.49$ & $90.20 \pm 2.01$ & 0.77 & 600 \\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+\begin{figure*}[t]
+  \centering
+  \includegraphics[width=0.96\textwidth]{final_figures/fig07_ablation_components_and_ga.png}
+  \caption{(a) Ablation 2 unconfounded component isolation (5 seeds); (b) Negative static GA pruning impact across all 8 scenarios (10 seeds).}
+  \label{fig:abl2}
+\end{figure*}
+
+\subsection{Ablation 3: Controlled 100-Flow XAI Audit}
+Table~\ref{tab:abl3} and Fig.~\ref{fig:abl3} show strong within-explainer post-adaptation rank stability ($\rho=0.910$--$0.963$) and improved Top-5 deletion faithfulness ($+0.019$ to $+0.093$ confidence drop), yet weak-to-moderate cross-explainer LIME-vs-SHAP agreement ($\rho=0.384$--$0.412$) and 6.5--23.4~s latency per 100 flows---confirming XAI belongs strictly offline.
+
+\begin{table*}[t]
+\centering
+\caption{Ablation 3: Controlled 100-Flow XAI Attribution Stability, Cross-Explainer Agreement, and Faithfulness (3 Seeds)}
+\label{tab:abl3}
+\scriptsize
+\begin{tabular}{llccccc}
+\toprule
+\textbf{Scenario} & \textbf{Comparison} & \textbf{Spearman $\rho$} & \textbf{Kendall $\tau$} & \textbf{Top-10 Jaccard} & \textbf{Top-5 Del.\ Drop (Stat$\to$Adap)} & \textbf{Runtime / 100} \\
+\midrule
+UNSW Official & LIME (Static vs.\ Adapted) & $0.963 \pm 0.007$ & $0.857 \pm 0.018$ & $0.778 \pm 0.192$ & $0.127 \to 0.215$ & 6.47~s \\
+UNSW Official & SHAP (Static vs.\ Adapted) & $0.936 \pm 0.017$ & $0.810 \pm 0.027$ & $0.768 \pm 0.087$ & $0.227 \to 0.246$ & 19.11~s \\
+UNSW Official & \textbf{LIME vs.\ SHAP (Adapted)} & $\mathbf{0.412 \pm 0.206}$ & $\mathbf{0.309 \pm 0.138}$ & $\mathbf{0.470 \pm 0.118}$ & -- & -- \\
+UNSW Sudden & LIME (Static vs.\ Adapted) & $0.953 \pm 0.054$ & $0.862 \pm 0.086$ & $0.768 \pm 0.087$ & $0.198 \to 0.291$ & 11.58~s \\
+UNSW Sudden & SHAP (Static vs.\ Adapted) & $0.910 \pm 0.037$ & $0.772 \pm 0.051$ & $0.768 \pm 0.087$ & $0.212 \to 0.299$ & 23.38~s \\
+UNSW Sudden & \textbf{LIME vs.\ SHAP (Adapted)} & $\mathbf{0.384 \pm 0.093}$ & $\mathbf{0.266 \pm 0.075}$ & $\mathbf{0.508 \pm 0.137}$ & -- & -- \\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+\begin{figure*}[t]
+  \centering
+  \includegraphics[width=0.96\textwidth]{final_figures/fig08_xai_stability_and_faithfulness.png}
+  \caption{Controlled 100-flow XAI audit (3 seeds): (a) within-explainer stability versus cross-explainer LIME-vs-SHAP disagreement; (b) Top-5 deletion faithfulness improves after adaptation.}
+  \label{fig:abl3}
+\end{figure*}
+
+\subsection{Isolated Nine-Component Latency Profile}
+Table~\ref{tab:latency} and Fig.~\ref{fig:latency} isolate each latency stage on Apple M1 Pro ARM64. Pure INT8 single-flow inference requires 0.40~ms (batched 0.0071~ms/flow), and atomic INT8 model swap takes 6.62~ms following 281.91~ms background fine-tuning. End-to-end sequential window processing ($N=1,500$) requires 231.71~ms (6,474~flows/s), dominated by SciPy KS (74.40~ms) and $\sim 109.6$~ms of PyTorch/SciPy CPU thread contention---strongly motivating asynchronous telemetry monitoring.
+
+\begin{table*}[t]
+\centering
+\caption{Isolated Nine-Component Latency Profile on Apple M1 Pro ARM64 (PyTorch 2.5.1 \texttt{qnnpack})}
+\label{tab:latency}
+\scriptsize
+\begin{tabular}{lcccccccc}
+\toprule
+\textbf{Component} & \textbf{Trials} & \textbf{Mean (ms)} & \textbf{Median (ms)} & \textbf{SD (ms)} & \textbf{p95 (ms)} & \textbf{p99 (ms)} & \textbf{ms / Flow} & \textbf{Flows / s} \\
+\midrule
+1a. INT8 Inference (LSTM-only, $N=1,500$) & 30 & 10.58 & 7.99 & 8.61 & 19.60 & 42.51 & 0.0071 & 141,726 \\
+1c. INT8 Single-Flow Inference ($N=1$) & 200 & 0.40 & 0.36 & 0.10 & 0.57 & 0.84 & 0.3986 & 2,509 \\
+2. FP32 Embeddings ($N=1,500$) & 30 & 8.81 & 7.22 & 5.16 & 19.28 & 23.99 & 0.0059 & 170,356 \\
+3. KS Drift Monitoring (42 features) & 30 & 74.40 & 74.41 & 0.97 & 75.65 & 76.83 & 0.0496 & 20,162 \\
+4. PSI Drift Monitoring (42 features) & 30 & 15.90 & 15.82 & 0.41 & 16.57 & 16.85 & 0.0106 & 94,360 \\
+5. MMD Drift Monitoring ($m=300$) & 30 & 12.41 & 9.57 & 10.04 & 26.25 & 47.61 & 0.0083 & 120,845 \\
+6. Entropy Monitoring ($N=1,500$) & 30 & 0.04 & 0.03 & 0.02 & 0.08 & 0.09 & 0.00003 & 35,409,795 \\
+\textbf{7. Complete Window ($N=1,500$)} & 30 & \textbf{231.71} & \textbf{232.55} & 29.33 & 277.31 & 292.05 & \textbf{0.1545} & \textbf{6,474} \\
+8. Adaptation Fine-Tune ($B=300$, 6 ep) & 12 & 281.91 & 272.83 & 36.09 & 339.31 & 367.43 & -- & -- \\
+9a. INT8 Re-Quantize \& Atomic Swap & 12 & \textbf{6.62} & 6.61 & 1.04 & 8.15 & 8.43 & -- & -- \\
+\textbf{9c. Total Adaptation + Swap} & 12 & \textbf{288.52} & 279.19 & 35.58 & 344.87 & 372.98 & -- & -- \\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+\begin{figure*}[t]
+  \centering
+  \includegraphics[width=0.96\textwidth]{final_figures/fig09_latency_breakdown.png}
+  \caption{Isolated nine-component latency profile on Apple M1 Pro ARM64: (a) window processing breakdown; (b) single-flow versus adaptation and atomic INT8 swap latency.}
+  \label{fig:latency}
+\end{figure*}
+
+\section{Discussion}
+Our results replace single-model advocacy with concrete, deployment-driven design rules: (1)~select \texttt{A-DL-IID} (132.7--150.7~KB) when strict memory caps or minimal discrete-shift annotation budgets (300 labels) dominate, or pair the exact same label-free monitor and replay buffer with \texttt{Adaptive XGBoost} (170.8--250.8~KB) for superior tabular Macro-F1 ($+2.9$ to $+8.7$~pp on natural shifts) and faster inline inference; (2)~retain full standardized feature vectors rather than applying static GA pruning; (3)~rely on class-balanced replay rather than proximal $L_2$ tuning or unsafe zero-label pseudo-labeling; and (4)~run windowed KS/PSI monitoring and post-hoc XAI asynchronously off the inline packet-classification path, treating LIME and KernelSHAP as complementary analyst heuristics rather than interchangeable explanations.
+
+\section{Limitations and Threats to Validity}
+We explicitly acknowledge six scope boundaries:
+\begin{enumerate}
+  \item \textbf{No Native IoT-Protocol Captures:} UNSW-NB15 and CICIDS2017 are enterprise/mixed benchmarks; we do not claim validation on native IoT protocols (MQTT/CoAP/Modbus).
+  \item \textbf{No Physical Low-Power Edge Hardware Testing:} Latency was profiled on an Apple M1 Pro ARM64 CPU, not a Raspberry Pi or Jetson gateway.
+  \item \textbf{Minority-Class and Multi-Class Scope:} Our frozen v2 benchmark evaluates binary detection, where rare/abrupt families still suffer high FNR (52--100\% on CICIDS2017 \texttt{Thu\_WebAttacks}/\texttt{Fri\_PortScan}); 10-class minority tracking under v2 five-way disjoint splits remains future work.
+  \item \textbf{Immediate Oracle Labels:} Real SOC verification incurs delay and analyst noise not modeled here.
+  \item \textbf{Adversarial Slow-Drip Drift:} Stationary-calibrated thresholds are not hardened against adversaries intentionally throttling shift velocity to evade alarms.
+  \item \textbf{Public CSV Artifacts \& Seed-42 GA Mask Reuse:} Record-level zero overlap is guaranteed (100/100 certificates), though raw public CSVs retain inherent duplicate feature rows~\cite{chou2021survey}; GA masks for the underperforming \texttt{Static DL-IID+GA} baseline were computed on seed~42's isolated train/val split and reused across seeds.
+\end{enumerate}
+
+\section{Conclusion}
+We presented a model-agnostic, label-free hybrid drift-monitoring and selective-adaptation framework for lightweight NIDS, validated across 1,287 zero-leakage runs on UNSW-NB15 and CICIDS2017. Rather than claiming universal neural dominance, our findings demonstrate that stationary-calibrated hybrid monitoring and class-balanced replay generalize seamlessly across quantized neural (\texttt{A-DL-IID}) and GBDT (\texttt{Adaptive XGBoost}, \texttt{Adaptive LightGBM}) backbones---eliminating single-detector blind spots at 0.0\% stationary false alarms and establishing a clear size--labels--accuracy Pareto frontier alongside rigorous negative ablations on static GA pruning, pseudo-labeling, proximal regularization, and cross-explainer XAI divergence. Future work will extend this protocol to native IoT protocol telemetry, physical low-power ARM gateways, multi-class minority tracking, and delayed/noisy SOC feedback.
+
+\begin{thebibliography}{50}
+\bibitem{khan2025dliid} A. Khan, M. A. Hussain, and F. Anwer, ``A Hybrid Lightweight Deep Learning-Based Intrusion Detection Approach in IoT Utilizing Feature Selection \& Explainable Artificial Intelligence,'' \emph{IEEE Access}, vol. 13, pp. 192451--192466, 2025.
+\bibitem{wang2023quant} Z. Wang \emph{et al.}, ``A lightweight intrusion detection method for IoT based on deep learning and dynamic quantization,'' \emph{PeerJ Computer Science}, vol. 9, e1569, 2023.
+\bibitem{misrak2025quant} S. F. Misrak and H. M. Melaku, ``Lightweight intrusion detection system for IoT with improved feature engineering and advanced dynamic quantization,'' \emph{Discover Internet of Things}, 2025.
+\bibitem{jouhari2024cnnbilstm} M. Jouhari and M. Guizani, ``Lightweight CNN-BiLSTM based Intrusion Detection Systems for Resource-Constrained IoT Devices,'' in \emph{Proc. IEEE IWCMC}, 2024.
+\bibitem{jouhari2024x2} M. Jouhari, H. Benaddi, and K. Ibrahimi, ``Efficient Intrusion Detection: Combining X2 Feature Selection with CNN-BiLSTM on the UNSW-NB15 Dataset,'' in \emph{Proc. IEEE WINCOM}, 2024.
+\bibitem{sadhwani2025bilstm} S. Sadhwani \emph{et al.}, ``A hybrid BiLSTM-CNN approach for intrusion detection for IoT applications,'' \emph{Scientific Reports}, 2025.
+\bibitem{zhang2025transformer} C. Zhang, J. Li, N. Wang, and D. Zhang, ``Research on Intrusion Detection Method Based on Transformer and CNN-BiLSTM in Internet of Things,'' \emph{Sensors}, vol. 25, no. 9, p. 2725, 2025.
+\bibitem{nguyen2022realguard} X.-H. Nguyen \emph{et al.}, ``Realguard: A Lightweight Network Intrusion Detection System for IoT Gateways,'' \emph{Sensors}, vol. 22, no. 2, p. 432, 2022.
+\bibitem{fatima2024fs} M. Fatima \emph{et al.}, ``Towards Ensemble Feature Selection for Lightweight Intrusion Detection in Resource-Constrained IoT Devices,'' \emph{Future Internet}, vol. 16, no. 10, p. 368, 2024.
+\bibitem{benaddi2025kronecker} H. Benaddi \emph{et al.}, ``Lightweight Intrusion Detection in IoT via SHAP-Guided Feature Pruning and Knowledge-Distilled Kronecker Networks,'' in \emph{Proc. IEEE CommNet}, 2025.
+\bibitem{udurume2026xai} M. Udurume, V. Shakhov, and I. Koo, ``Enhancing IoT network security with explainable deep learning-based intrusion detection systems,'' \emph{Scientific Reports}, 2026.
+\bibitem{ullah2021cnn} I. Ullah and Q. H. Mahmoud, ``Design and Development of a Deep Learning-Based Model for Anomaly Detection in IoT Networks,'' \emph{IEEE Access}, vol. 9, pp. 103906--103926, 2021.
+\bibitem{ullah2022rnn} I. Ullah and Q. H. Mahmoud, ``Design and Development of RNN Anomaly Detection Model for IoT Networks,'' \emph{IEEE Access}, vol. 10, pp. 62722--62750, 2022.
+\bibitem{bakhsh2023dl} S. A. Bakhsh \emph{et al.}, ``Enhancing IoT network security through deep learning-powered Intrusion Detection System,'' \emph{Internet of Things}, vol. 24, p. 100936, 2023.
+\bibitem{gama2014survey} J. Gama, I. \v{Z}liobait\.{e}, A. Bifet, M. Pechenizkiy, and A. Bouchachia, ``A survey on concept drift adaptation,'' \emph{ACM Computing Surveys}, vol. 46, no. 4, pp. 1--37, 2014.
+\bibitem{lu2019drift} J. Lu, A. Liu, F. Dong, F. Gu, J. Gama, and G. Zhang, ``Learning under Concept Drift: A Review,'' \emph{IEEE Trans. Knowl. Data Eng.}, vol. 31, no. 12, pp. 2346--2363, 2019.
+\bibitem{bifet2007adwin} A. Bifet and R. Gavald\`{a}, ``Learning from Time-Changing Data with Adaptive Windowing,'' in \emph{Proc. SIAM SDM}, 2007, pp. 443--448.
+\bibitem{mirsky2018kitsune} Y. Mirsky, T. Doitshman, Y. Elovici, and A. Shabtai, ``Kitsune: An Ensemble of Autoencoders for Online Network Intrusion Detection,'' in \emph{Proc. NDSS}, 2018.
+\bibitem{hoi2021online} S. C. H. Hoi, D. Sahoo, J. Lu, and P. Zhao, ``Online learning: A comprehensive survey,'' \emph{Neurocomputing}, vol. 459, pp. 249--289, 2021.
+\bibitem{agrahari2022drift} S. Agrahari and A. K. Singh, ``Concept Drift Detection in Data Stream Mining: A literature review,'' \emph{J. King Saud Univ. - Comput. Inf. Sci.}, vol. 34, no. 10, pp. 9523--9540, 2022.
+\bibitem{liu2021eikmeans} A. Liu, J. Lu, and G. Zhang, ``Concept Drift Detection via Equal Intensity k-Means Space Partitioning,'' \emph{IEEE Trans. Cybernetics}, vol. 51, no. 6, pp. 3198--3211, 2021.
+\bibitem{lukats2024unsupervised} D. Lukats, O. Zielinski, A. Hahn, and F. T. Stahl, ``A benchmark and survey of fully unsupervised concept drift detectors on real-world data streams,'' \emph{Int. J. Data Sci. Anal.}, 2024.
+\bibitem{masana2023cil} M. Masana \emph{et al.}, ``Class-Incremental Learning: Survey and Performance Evaluation on Image Classification,'' \emph{IEEE Trans. Pattern Anal. Mach. Intell.}, vol. 45, no. 5, pp. 5513--5533, 2023.
+\bibitem{zhang2024aocids} X. Zhang \emph{et al.}, ``AOC-IDS: Autonomous Online Framework with Contrastive Learning for Intrusion Detection,'' in \emph{Proc. IEEE INFOCOM}, 2024.
+\bibitem{yang2024recda} S. Yang \emph{et al.}, ``ReCDA: Concept Drift Adaptation with Representation Enhancement for Network Intrusion Detection,'' in \emph{Proc. ACM SIGKDD}, 2024.
+\bibitem{soltani2024multiagent} M. Soltani, K. Khajavi, M. J. Siavoshani, and A. H. Jahangir, ``A multi-agent adaptive deep learning framework for online intrusion detection,'' \emph{Cybersecurity}, vol. 7, no. 1, 2024.
+\bibitem{chu2024emncd} R. Chu, P. Jin, H. Qiao, and Q. Feng, ``Intrusion detection in the IoT data streams using concept drift localization,'' \emph{AIMS Mathematics}, vol. 9, no. 1, 2024.
+\bibitem{guo2025continual} C. Guo, X. Li, J. Cheng, S. Yang, and H. Gong, ``Continual Learning for Intrusion Detection Under Evolving Network Threats,'' \emph{Future Internet}, vol. 17, no. 10, p. 456, 2025.
+\bibitem{alrawajbeh2025iiot} M. Al Rawajbeh, M. A. Jayanthi, L. K. Ramasamy, and F. Khan, ``Trustworthy Adaptive AI for Real-Time Intrusion Detection in Industrial IoT Security,'' \emph{IoT}, vol. 6, no. 3, p. 53, 2025.
+\bibitem{komarchesqui2026survey} M. Komarchesqui \emph{et al.}, ``A Comprehensive Survey on Concept-Drift-Resilient Network Intrusion Detection Systems,'' \emph{IEEE Access}, 2026.
+\bibitem{li2026zerotouch} Z. Li, S. Wu, and X. Tong, ``Concept-Drift-Aware Continuous Learning for Zero-Touch Network Intrusion Detection,'' \emph{IEEE Access}, 2026.
+\bibitem{saidane2026driftcl} S. Saidane, F. Telch, K. Shahin, and F. Granelli, ``DRIFT-CL: A Continual Learning Framework with Advanced Drift Detection for Intrusion Detection in Evolving Networks,'' in \emph{Proc. IEEE WCNC}, 2026.
+\bibitem{fei2026gddmka} Z. Fei, Y. Wang, and C. Fei, ``GDD-MKA: Gated Drift Detection and Multi-Layer Knowledge Alignment for Continual Intrusion Detection,'' in \emph{Proc. IEEE SMC}, 2026.
+\bibitem{oladipupo2026lora} O. O. Oladipupo, A. P. Ijeh, and K. Okokpujie, ``A Lightweight LoRA-Adapted GRU Autoencoder with Directional Drift Detection for Encrypted IoT Anomaly Detection,'' \emph{Computation}, vol. 14, no. 10, p. 255, 2026.
+\bibitem{xu2026mmd} B. Xu \emph{et al.}, ``A Coordinated Continual Intrusion Detection Approach with Feature-Space MMD Drift Detection and Gradient-Matching Coresets,'' \emph{Mathematics}, vol. 14, no. 14, p. 2595, 2026.
+\bibitem{ribeiro2016lime} M. T. Ribeiro, S. Singh, and C. Guestrin, ````Why Should I Trust You?'': Explaining the Predictions of Any Classifier,'' in \emph{Proc. ACM SIGKDD}, 2016, pp. 1135--1144.
+\bibitem{gaspar2024xai} D. Gaspar, P. V. S. Silva, and C. Silva, ``Explainable AI for Intrusion Detection Systems: LIME and SHAP Applicability on Multi-Layer Perceptron,'' \emph{IEEE Access}, vol. 12, pp. 30164--30175, 2024.
+\bibitem{neupane2022xids} S. Neupane \emph{et al.}, ``Explainable Intrusion Detection Systems (X-IDS): A Survey of Current Methods, Challenges, and Opportunities,'' \emph{IEEE Access}, vol. 10, pp. 112392--112415, 2022.
+\bibitem{chou2021survey} D. Chou and M. Jiang, ``A Survey on Data-driven Network Intrusion Detection,'' \emph{ACM Computing Surveys}, vol. 54, no. 9, pp. 1--36, 2021.
+\bibitem{moustafa2015unsw} N. Moustafa and J. Slay, ``UNSW-NB15: a comprehensive data set for network intrusion detection systems,'' in \emph{Proc. MilCIS}, 2015, pp. 1--6.
+\bibitem{sharafaldin2018cicids} I. Sharafaldin, A. H. Lashkari, and A. A. Ghorbani, ``Toward Generating a New Intrusion Detection Dataset and Intrusion Traffic Characterization,'' in \emph{Proc. ICISSP}, 2018, pp. 108--116.
+\bibitem{algaradi2020survey} M. A. Al-Garadi \emph{et al.}, ``A Survey of Machine and Deep Learning Methods for Internet of Things (IoT) Security,'' \emph{IEEE Commun. Surveys Tuts.}, vol. 22, no. 3, pp. 1646--1685, 2020.
+\bibitem{chen2016xgboost} T. Chen and C. Guestrin, ``XGBoost: A Scalable Tree Boosting System,'' in \emph{Proc. ACM SIGKDD}, 2016, pp. 785--794.
+\bibitem{ke2017lightgbm} G. Ke \emph{et al.}, ``LightGBM: A Highly Efficient Gradient Boosting Decision Tree,'' in \emph{Advances in Neural Information Processing Systems (NeurIPS)}, vol. 30, 2017.
+\bibitem{lundberg2017shap} S. M. Lundberg and S.-I. Lee, ``A Unified Approach to Interpreting Model Predictions,'' in \emph{Advances in Neural Information Processing Systems (NeurIPS)}, vol. 30, 2017.
+\bibitem{gretton2012mmd} A. Gretton, K. M. Borgwardt, M. J. Rasch, B. Sch\"{o}lkopf, and A. Smola, ``A Kernel Two-Sample Test,'' \emph{J. Mach. Learn. Res.}, vol. 13, pp. 723--773, 2012.
+\bibitem{bifet2009hat} A. Bifet and R. Gavald\`{a}, ``Adaptive Learning from Evolving Data Streams,'' in \emph{Advances in Intelligent Data Analysis VIII (IDA)}, LNCS vol. 5772, pp. 249--260, 2009.
+\bibitem{montiel2021river} J. Montiel \emph{et al.}, ``River: machine learning for streaming data in Python,'' \emph{J. Mach. Learn. Res.}, vol. 22, no. 110, pp. 1--8, 2021.
+\bibitem{holm1979} S. Holm, ``A simple sequentially rejective multiple test procedure,'' \emph{Scand. J. Stat.}, vol. 6, no. 2, pp. 65--70, 1979.
+\bibitem{benjamini1995bh} Y. Benjamini and Y. Hochberg, ``Controlling the False Discovery Rate: A Practical and Powerful Approach to Multiple Testing,'' \emph{J. R. Stat. Soc. B}, vol. 57, no. 1, pp. 289--300, 1995.
+\end{thebibliography}
+
+\end{document}

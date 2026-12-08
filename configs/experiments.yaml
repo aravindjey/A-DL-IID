@@ -1,0 +1,44 @@
+# Master Experimental Suite Configuration (Phases 4, 7, 8, 9)
+seeds: [42, 100, 202, 303, 404]
+device: cpu
+
+datasets:
+  unsw_nb15:
+    train_path: "data/raw/unsw_nb15/UNSW_NB15_training-set.csv"
+    test_path: "data/raw/unsw_nb15/UNSW_NB15_testing-set.csv"
+  cicids2017:
+    tuesday_path: "data/raw/cicids2017/Tuesday-WorkingHours.pcap_ISCX.csv.parquet"
+    wednesday_path: "data/raw/cicids2017/Wednesday-workingHours.pcap_ISCX.csv.parquet"
+    thursday_web_path: "data/raw/cicids2017/Thursday-WorkingHours-Morning-WebAttacks.pcap_ISCX.csv.parquet"
+    friday_ddos_path: "data/raw/cicids2017/Friday-WorkingHours-Afternoon-DDos.pcap_ISCX.csv.parquet"
+    friday_portscan_path: "data/raw/cicids2017/Friday-WorkingHours-Afternoon-PortScan.pcap_ISCX.csv.parquet"
+
+initial_training:
+  epochs: 15
+  batch_size: 256
+  lr: 0.001
+  early_stopping_patience: 4
+
+stream:
+  n_windows: 18
+  window_size: 1500
+  unsw_known_attacks: ["Generic", "Exploits", "Fuzzers"]
+  unsw_unseen_attacks: ["DoS", "Reconnaissance", "Analysis", "Backdoor", "Shellcode", "Worms"]
+
+adaptation:
+  label_budget_per_trigger: 300
+  replay_max_size: 4000
+  replay_ratio: 1.5
+  adapt_epochs: 6
+  adapt_batch_size: 64
+  adapt_lr: 0.0005
+  proximal_lambda: 0.001
+  periodic_interval: 4
+
+outputs:
+  drift_summary_csv: "research/drift/drift_degradation_summary.csv"
+  drift_logs_json: "results/logs/phase4_drift_degradation.json"
+  experiments_csv: "research/experiments/experiment_results.csv"
+  experiments_json: "results/logs/phase7_comparative_results.json"
+  ablation_csv: "results/tables/ablation_results.csv"
+  ablation_json: "results/logs/phase7_ablation_xai.json"

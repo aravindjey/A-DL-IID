@@ -1,0 +1,6223 @@
+{
+  "meta": {
+    "notice": "No API key, so this request shares one free daily budget ($0.10) with everyone on your network's IP address. Get a free key with its own $1/day at https://openalex.org/settings/api and add api_key=YOUR_KEY to your requests. An AI agent can get one for its user in one call: POST https://api.openalex.org/api-keys with {\"email\": \"<your user's email>\"}; we email them a link, and the key works once they click it. Docs for agents: https://help.openalex.org/llms.txt",
+    "count": 9,
+    "db_response_time_ms": 17,
+    "page": 1,
+    "per_page": 25,
+    "groups_count": null,
+    "x_query": {
+      "oql": "get works where DOI is (10.1016/j.iot.2024.101351 or 10.1109/ACCESS.2025.3630753 or 10.1109/MilCIS.2015.7348942 or 10.1109/TKDE.2018.2876857 or 10.1137/1.9781611972771.42 or 10.1145/2523813 or 10.1145/2939672.2939778 or 10.14722/ndss.2018.23204 or 10.5220/0006639801080116)",
+      "x_new_oql": "get works where DOI is (10.1016/j.iot.2024.101351 or 10.1109/ACCESS.2025.3630753 or 10.1109/MilCIS.2015.7348942 or 10.1109/TKDE.2018.2876857 or 10.1137/1.9781611972771.42 or 10.1145/2523813 or 10.1145/2939672.2939778 or 10.14722/ndss.2018.23204 or 10.5220/0006639801080116)",
+      "oqo": {
+        "get_rows": "works",
+        "filter_rows": [
+          {
+            "join": "or",
+            "filters": [
+              {
+                "column_id": "doi",
+                "value": "10.1016/j.iot.2024.101351"
+              },
+              {
+                "column_id": "doi",
+                "value": "10.1109/ACCESS.2025.3630753"
+              },
+              {
+                "column_id": "doi",
+                "value": "10.1109/MilCIS.2015.7348942"
+              },
+              {
+                "column_id": "doi",
+                "value": "10.1109/TKDE.2018.2876857"
+              },
+              {
+                "column_id": "doi",
+                "value": "10.1137/1.9781611972771.42"
+              },
+              {
+                "column_id": "doi",
+                "value": "10.1145/2523813"
+              },
+              {
+                "column_id": "doi",
+                "value": "10.1145/2939672.2939778"
+              },
+              {
+                "column_id": "doi",
+                "value": "10.14722/ndss.2018.23204"
+              },
+              {
+                "column_id": "doi",
+                "value": "10.5220/0006639801080116"
+              }
+            ]
+          }
+        ]
+      },
+      "url": "/works?filter=doi:10.1016%2Fj.iot.2024.101351|10.1109%2FACCESS.2025.3630753|10.1109%2FMilCIS.2015.7348942|10.1109%2FTKDE.2018.2876857|10.1137%2F1.9781611972771.42|10.1145%2F2523813|10.1145%2F2939672.2939778|10.14722%2Fndss.2018.23204|10.5220%2F0006639801080116&per_page=25&page=1",
+      "order": "most cited (age-adjusted) first",
+      "order_default": true
+    },
+    "cost_usd": 0.0001
+  },
+  "results": [
+    {
+      "id": "https://openalex.org/W2282821441",
+      "doi": "https://doi.org/10.1145/2939672.2939778",
+      "title": "\"Why Should I Trust You?\": Explaining the Predictions of Any Classifier",
+      "publication_year": 2016,
+      "cited_by_count": 29580,
+      "authorships": [
+        {
+          "author_position": "first",
+          "author": {
+            "id": "https://openalex.org/A5019726734",
+            "display_name": "Marco T\u00falio Ribeiro",
+            "type": null,
+            "orcid": "https://orcid.org/0000-0002-3301-1297",
+            "observed_orcids": [
+              "https://orcid.org/0000-0002-3301-1297"
+            ]
+          },
+          "acted_on_behalf_of": [],
+          "institutions": [
+            {
+              "id": "https://openalex.org/I201448701",
+              "display_name": "University of Washington",
+              "ror": "https://ror.org/00cvxb145",
+              "country_code": "US",
+              "type": "education",
+              "lineage": [
+                "https://openalex.org/I201448701"
+              ]
+            }
+          ],
+          "countries": [
+            "US"
+          ],
+          "is_corresponding": false,
+          "contributor_roles": [],
+          "raw_author_name": "Marco Tulio Ribeiro",
+          "raw_affiliation_strings": [
+            "University of Washington, Seattle, WA, USA"
+          ],
+          "raw_orcid": null,
+          "affiliations": [
+            {
+              "raw_affiliation_string": "University of Washington, Seattle, WA, USA",
+              "institution_ids": [
+                "https://openalex.org/I201448701"
+              ]
+            }
+          ]
+        },
+        {
+          "author_position": "middle",
+          "author": {
+            "id": "https://openalex.org/A5005779128",
+            "display_name": "Sameer Singh",
+            "type": null,
+            "orcid": "https://orcid.org/0000-0003-0621-6323",
+            "observed_orcids": [
+              "https://orcid.org/0000-0003-0621-6323"
+            ]
+          },
+          "acted_on_behalf_of": [],
+          "institutions": [
+            {
+              "id": "https://openalex.org/I201448701",
+              "display_name": "University of Washington",
+              "ror": "https://ror.org/00cvxb145",
+              "country_code": "US",
+              "type": "education",
+              "lineage": [
+                "https://openalex.org/I201448701"
+              ]
+            }
+          ],
+          "countries": [
+            "US"
+          ],
+          "is_corresponding": false,
+          "contributor_roles": [],
+          "raw_author_name": "Sameer Singh",
+          "raw_affiliation_strings": [
+            "University of Washington, Seattle, WA, USA"
+          ],
+          "raw_orcid": null,
+          "affiliations": [
+            {
+              "raw_affiliation_string": "University of Washington, Seattle, WA, USA",
+              "institution_ids": [
+                "https://openalex.org/I201448701"
+              ]
+            }
+          ]
+        },
+        {
+          "author_position": "last",
+          "author": {
+            "id": "https://openalex.org/A5090739892",
+            "display_name": "Carlos Guestrin",
+            "type": null,
+            "orcid": "https://orcid.org/0000-0001-6348-5939",
+            "observed_orcids": [
+              "https://orcid.org/0000-0001-6348-5939"
+            ]
+          },
+          "acted_on_behalf_of": [],
+          "institutions": [
+            {
+              "id": "https://openalex.org/I201448701",
+              "display_name": "University of Washington",
+              "ror": "https://ror.org/00cvxb145",
+              "country_code": "US",
+              "type": "education",
+              "lineage": [
+                "https://openalex.org/I201448701"
+              ]
+            }
+          ],
+          "countries": [
+            "US"
+          ],
+          "is_corresponding": false,
+          "contributor_roles": [],
+          "raw_author_name": "Carlos Guestrin",
+          "raw_affiliation_strings": [
+            "University of Washington, Seattle, WA, USA"
+          ],
+          "raw_orcid": null,
+          "affiliations": [
+            {
+              "raw_affiliation_string": "University of Washington, Seattle, WA, USA",
+              "institution_ids": [
+                "https://openalex.org/I201448701"
+              ]
+            }
+          ]
+        }
+      ],
+      "primary_location": {
+        "id": "doi:10.1145/2939672.2939778",
+        "doi": "https://doi.org/10.1145/2939672.2939778",
+        "is_oa": false,
+        "landing_page_url": "https://doi.org/10.1145/2939672.2939778",
+        "pdf_url": null,
+        "source": {
+          "id": "https://openalex.org/S4363608767",
+          "display_name": "ACM SIGKDD Conference on Knowledge Discovery and Data Mining (KDD)",
+          "issn_l": null,
+          "issn": null,
+          "is_oa": false,
+          "is_in_doaj": false,
+          "is_core": false,
+          "is_suspected_hijacked": false,
+          "listed_in": [],
+          "host_organization": "https://openalex.org/P4310319798",
+          "host_organization_name": "Association for Computing Machinery",
+          "host_organization_lineage": [
+            "https://openalex.org/P4310319798"
+          ],
+          "host_organization_lineage_names": [
+            "Association for Computing Machinery"
+          ],
+          "type": "conference"
+        },
+        "license": null,
+        "license_id": null,
+        "version": "publishedVersion",
+        "is_accepted": true,
+        "is_published": true,
+        "raw_source_name": "Proceedings of the 22nd ACM SIGKDD International Conference on Knowledge Discovery and Data Mining",
+        "raw_type": "proceedings-article"
+      },
+      "abstract_inverted_index": {
+        "Despite": [
+          0
+        ],
+        "widespread": [
+          1
+        ],
+        "adoption,": [
+          2
+        ],
+        "machine": [
+          3
+        ],
+        "learning": [
+          4,
+          91
+        ],
+        "models": [
+          5,
+          106,
+          137
+        ],
+        "remain": [
+          6
+        ],
+        "mostly": [
+          7
+        ],
+        "black": [
+          8
+        ],
+        "boxes.": [
+          9
+        ],
+        "Understanding": [
+          10
+        ],
+        "the": [
+          11,
+          50,
+          79,
+          97,
+          120,
+          129,
+          151
+        ],
+        "reasons": [
+          12
+        ],
+        "behind": [
+          13
+        ],
+        "predictions": [
+          14,
+          80,
+          111
+        ],
+        "is,": [
+          15
+        ],
+        "however,": [
+          16
+        ],
+        "quite": [
+          17
+        ],
+        "important": [
+          18
+        ],
+        "in": [
+          19,
+          84,
+          115
+        ],
+        "assessing": [
+          20
+        ],
+        "trust,": [
+          21
+        ],
+        "which": [
+          22,
+          52
+        ],
+        "is": [
+          23
+        ],
+        "fundamental": [
+          24
+        ],
+        "if": [
+          25,
+          171
+        ],
+        "one": [
+          26,
+          172
+        ],
+        "plans": [
+          27
+        ],
+        "to": [
+          28,
+          39,
+          56,
+          104
+        ],
+        "take": [
+          29
+        ],
+        "action": [
+          30
+        ],
+        "based": [
+          31
+        ],
+        "on": [
+          32,
+          164
+        ],
+        "a": [
+          33,
+          41,
+          64,
+          73,
+          102,
+          116,
+          123,
+          175,
+          187
+        ],
+        "prediction,": [
+          34,
+          176
+        ],
+        "or": [
+          35,
+          61
+        ],
+        "when": [
+          36
+        ],
+        "choosing": [
+          37,
+          177
+        ],
+        "whether": [
+          38
+        ],
+        "deploy": [
+          40
+        ],
+        "new": [
+          42
+        ],
+        "model.": [
+          43
+        ],
+        "Such": [
+          44
+        ],
+        "understanding": [
+          45
+        ],
+        "also": [
+          46,
+          100
+        ],
+        "provides": [
+          47
+        ],
+        "insights": [
+          48
+        ],
+        "into": [
+          49,
+          63
+        ],
+        "model,": [
+          51
+        ],
+        "can": [
+          53
+        ],
+        "be": [
+          54,
+          191
+        ],
+        "used": [
+          55
+        ],
+        "transform": [
+          57
+        ],
+        "an": [
+          58,
+          85,
+          92,
+          181
+        ],
+        "untrustworthy": [
+          59,
+          182
+        ],
+        "model": [
+          60,
+          94
+        ],
+        "prediction": [
+          62
+        ],
+        "trustworthy": [
+          65
+        ],
+        "one.": [
+          66
+        ],
+        "In": [
+          67
+        ],
+        "this": [
+          68
+        ],
+        "work,": [
+          69
+        ],
+        "we": [
+          70
+        ],
+        "propose": [
+          71,
+          101
+        ],
+        "LIME,": [
+          72
+        ],
+        "novel": [
+          74,
+          156
+        ],
+        "explanation": [
+          75
+        ],
+        "technique": [
+          76
+        ],
+        "that": [
+          77,
+          167
+        ],
+        "explains": [
+          78
+        ],
+        "of": [
+          81,
+          131,
+          153
+        ],
+        "any": [
+          82
+        ],
+        "classifier": [
+          83,
+          188
+        ],
+        "interpretable": [
+          86,
+          93
+        ],
+        "and": [
+          87,
+          112,
+          143,
+          160,
+          184
+        ],
+        "faithful": [
+          88
+        ],
+        "manner,": [
+          89
+        ],
+        "by": [
+          90,
+          107,
+          134
+        ],
+        "locally": [
+          95
+        ],
+        "varound": [
+          96
+        ],
+        "prediction.": [
+          98
+        ],
+        "We": [
+          99,
+          127,
+          149
+        ],
+        "method": [
+          103
+        ],
+        "explain": [
+          105
+        ],
+        "presenting": [
+          108
+        ],
+        "representative": [
+          109
+        ],
+        "individual": [
+          110
+        ],
+        "their": [
+          113
+        ],
+        "explanations": [
+          114,
+          154
+        ],
+        "non-redundant": [
+          117
+        ],
+        "way,": [
+          118
+        ],
+        "framing": [
+          119
+        ],
+        "task": [
+          121
+        ],
+        "as": [
+          122
+        ],
+        "submodular": [
+          124
+        ],
+        "optimization": [
+          125
+        ],
+        "problem.": [
+          126
+        ],
+        "demonstrate": [
+          128
+        ],
+        "flexibility": [
+          130
+        ],
+        "these": [
+          132
+        ],
+        "methods": [
+          133
+        ],
+        "explaining": [
+          135
+        ],
+        "different": [
+          136
+        ],
+        "for": [
+          138
+        ],
+        "text": [
+          139
+        ],
+        "(e.g.": [
+          140,
+          146
+        ],
+        "random": [
+          141
+        ],
+        "forests)": [
+          142
+        ],
+        "image": [
+          144
+        ],
+        "classification": [
+          145
+        ],
+        "neural": [
+          147
+        ],
+        "networks).": [
+          148
+        ],
+        "show": [
+          150
+        ],
+        "utility": [
+          152
+        ],
+        "via": [
+          155
+        ],
+        "experiments,": [
+          157
+        ],
+        "both": [
+          158
+        ],
+        "simulated": [
+          159
+        ],
+        "with": [
+          161
+        ],
+        "human": [
+          162
+        ],
+        "subjects,": [
+          163
+        ],
+        "various": [
+          165
+        ],
+        "scenarios": [
+          166
+        ],
+        "require": [
+          168
+        ],
+        "trust:": [
+          169
+        ],
+        "deciding": [
+          170
+        ],
+        "should": [
+          173,
+          189
+        ],
+        "trust": [
+          174
+        ],
+        "between": [
+          178
+        ],
+        "models,": [
+          179
+        ],
+        "improving": [
+          180
+        ],
+        "classifier,": [
+          183
+        ],
+        "identifying": [
+          185
+        ],
+        "why": [
+          186
+        ],
+        "not": [
+          190
+        ],
+        "trusted.": [
+          192
+        ]
+      }
+    },
+    {
+      "id": "https://openalex.org/W2789828921",
+      "doi": "https://doi.org/10.5220/0006639801080116",
+      "title": "Toward Generating a New Intrusion Detection Dataset and Intrusion Traffic Characterization",
+      "publication_year": 2018,
+      "cited_by_count": 7913,
+      "authorships": [
+        {
+          "author_position": "first",
+          "author": {
+            "id": "https://openalex.org/A5029092175",
+            "display_name": "Iman Sharafaldin",
+            "type": null,
+            "orcid": "https://orcid.org/0009-0009-1726-1729",
+            "observed_orcids": [
+              "https://orcid.org/0009-0009-1726-1729"
+            ]
+          },
+          "acted_on_behalf_of": [],
+          "institutions": [
+            {
+              "id": "https://openalex.org/I106938459",
+              "display_name": "University of New Brunswick",
+              "ror": "https://ror.org/05nkf0n29",
+              "country_code": "CA",
+              "type": "education",
+              "lineage": [
+                "https://openalex.org/I106938459"
+              ]
+            }
+          ],
+          "countries": [
+            "CA"
+          ],
+          "is_corresponding": false,
+          "contributor_roles": [],
+          "raw_author_name": "Iman Sharafaldin",
+          "raw_affiliation_strings": [
+            "University of New Brunswick (UNB), Canada"
+          ],
+          "raw_orcid": null,
+          "affiliations": [
+            {
+              "raw_affiliation_string": "University of New Brunswick (UNB), Canada",
+              "institution_ids": [
+                "https://openalex.org/I106938459"
+              ]
+            }
+          ]
+        },
+        {
+          "author_position": "middle",
+          "author": {
+            "id": "https://openalex.org/A5082926585",
+            "display_name": "Arash Habibi Lashkari",
+            "type": null,
+            "orcid": "https://orcid.org/0000-0002-1240-6433",
+            "observed_orcids": [
+              "https://orcid.org/0000-0002-1240-6433"
+            ]
+          },
+          "acted_on_behalf_of": [],
+          "institutions": [
+            {
+              "id": "https://openalex.org/I106938459",
+              "display_name": "University of New Brunswick",
+              "ror": "https://ror.org/05nkf0n29",
+              "country_code": "CA",
+              "type": "education",
+              "lineage": [
+                "https://openalex.org/I106938459"
+              ]
+            }
+          ],
+          "countries": [
+            "CA"
+          ],
+          "is_corresponding": false,
+          "contributor_roles": [],
+          "raw_author_name": "Arash Habibi Lashkari",
+          "raw_affiliation_strings": [
+            "University of New Brunswick (UNB), Canada"
+          ],
+          "raw_orcid": null,
+          "affiliations": [
+            {
+              "raw_affiliation_string": "University of New Brunswick (UNB), Canada",
+              "institution_ids": [
+                "https://openalex.org/I106938459"
+              ]
+            }
+          ]
+        },
+        {
+          "author_position": "last",
+          "author": {
+            "id": "https://openalex.org/A5034685391",
+            "display_name": "Ali Akbar Ghorbani",
+            "type": null,
+            "orcid": "https://orcid.org/0000-0001-9189-6268",
+            "observed_orcids": [
+              "https://orcid.org/0000-0001-9189-6268",
+              "https://orcid.org/0000-0001-7564-6998",
+              "https://orcid.org/0000-0002-1645-6008"
+            ]
+          },
+          "acted_on_behalf_of": [],
+          "institutions": [
+            {
+              "id": "https://openalex.org/I106938459",
+              "display_name": "University of New Brunswick",
+              "ror": "https://ror.org/05nkf0n29",
+              "country_code": "CA",
+              "type": "education",
+              "lineage": [
+                "https://openalex.org/I106938459"
+              ]
+            }
+          ],
+          "countries": [
+            "CA"
+          ],
+          "is_corresponding": false,
+          "contributor_roles": [],
+          "raw_author_name": "Ali A. Ghorbani",
+          "raw_affiliation_strings": [
+            "University of New Brunswick (UNB), Canada"
+          ],
+          "raw_orcid": null,
+          "affiliations": [
+            {
+              "raw_affiliation_string": "University of New Brunswick (UNB), Canada",
+              "institution_ids": [
+                "https://openalex.org/I106938459"
+              ]
+            }
+          ]
+        }
+      ],
+      "primary_location": {
+        "id": "doi:10.5220/0006639801080116",
+        "doi": "https://doi.org/10.5220/0006639801080116",
+        "is_oa": true,
+        "landing_page_url": "https://doi.org/10.5220/0006639801080116",
+        "pdf_url": null,
+        "source": {
+          "id": "https://openalex.org/S7407087899",
+          "display_name": "International Conference on Information Systems Security and Privacy (ICISSP)",
+          "issn_l": null,
+          "issn": null,
+          "is_oa": false,
+          "is_in_doaj": false,
+          "is_core": false,
+          "is_suspected_hijacked": false,
+          "listed_in": [],
+          "host_organization": null,
+          "host_organization_name": null,
+          "host_organization_lineage": [],
+          "host_organization_lineage_names": [],
+          "type": "conference"
+        },
+        "license": "cc-by-nc-nd",
+        "license_id": "https://openalex.org/licenses/cc-by-nc-nd",
+        "version": "publishedVersion",
+        "is_accepted": true,
+        "is_published": true,
+        "raw_source_name": "Proceedings of the 4th International Conference on Information Systems Security and Privacy",
+        "raw_type": "proceedings-article"
+      },
+      "abstract_inverted_index": {
+        "With": [
+          0
+        ],
+        "exponential": [
+          1
+        ],
+        "growth": [
+          2
+        ],
+        "in": [
+          3,
+          63
+        ],
+        "the": [
+          4,
+          12,
+          16,
+          42,
+          48,
+          56,
+          94,
+          98,
+          148,
+          162,
+          197,
+          200,
+          216,
+          223
+        ],
+        "size": [
+          5
+        ],
+        "of": [
+          6,
+          15,
+          41,
+          58,
+          79,
+          100,
+          124,
+          131,
+          137,
+          143,
+          150,
+          202,
+          206,
+          219
+        ],
+        "computer": [
+          7
+        ],
+        "networks": [
+          8
+        ],
+        "and": [
+          9,
+          34,
+          50,
+          73,
+          87,
+          105,
+          126,
+          140,
+          157,
+          170,
+          181,
+          192,
+          210
+        ],
+        "developed": [
+          10
+        ],
+        "applications,": [
+          11
+        ],
+        "significant": [
+          13
+        ],
+        "increasing": [
+          14
+        ],
+        "potential": [
+          17
+        ],
+        "damage": [
+          18
+        ],
+        "that": [
+          19,
+          89,
+          178
+        ],
+        "can": [
+          20
+        ],
+        "be": [
+          21
+        ],
+        "caused": [
+          22
+        ],
+        "by": [
+          23,
+          93
+        ],
+        "launching": [
+          24
+        ],
+        "attacks": [
+          25
+        ],
+        "is": [
+          26,
+          193
+        ],
+        "becoming": [
+          27
+        ],
+        "obvious.": [
+          28
+        ],
+        "Meanwhile,": [
+          29
+        ],
+        "Intrusion": [
+          30,
+          35
+        ],
+        "Detection": [
+          31
+        ],
+        "Systems": [
+          32,
+          37
+        ],
+        "(IDSs)": [
+          33
+        ],
+        "Prevention": [
+          36
+        ],
+        "(IPSs)": [
+          38
+        ],
+        "are": [
+          39,
+          67,
+          122
+        ],
+        "one": [
+          40
+        ],
+        "most": [
+          43
+        ],
+        "important": [
+          44
+        ],
+        "defense": [
+          45
+        ],
+        "tools": [
+          46
+        ],
+        "against": [
+          47
+        ],
+        "sophisticated": [
+          49
+        ],
+        "ever-growing": [
+          51
+        ],
+        "network": [
+          52,
+          185,
+          207
+        ],
+        "attacks.": [
+          53
+        ],
+        "Due": [
+          54
+        ],
+        "to": [
+          55,
+          96,
+          128,
+          214
+        ],
+        "lack": [
+          57,
+          136,
+          167
+        ],
+        "adequate": [
+          59
+        ],
+        "dataset,": [
+          60
+        ],
+        "anomaly-based": [
+          61
+        ],
+        "approaches": [
+          62
+        ],
+        "intrusion": [
+          64,
+          103,
+          106
+        ],
+        "detection": [
+          65,
+          104
+        ],
+        "systems": [
+          66
+        ],
+        "suffering": [
+          68
+        ],
+        "from": [
+          69,
+          135
+        ],
+        "accurate": [
+          70
+        ],
+        "deployment,": [
+          71
+        ],
+        "analysis": [
+          72
+        ],
+        "evaluation.": [
+          74
+        ],
+        "There": [
+          75
+        ],
+        "exist": [
+          76
+        ],
+        "a": [
+          77,
+          175,
+          203
+        ],
+        "number": [
+          78
+        ],
+        "such": [
+          80,
+          82,
+          120
+        ],
+        "datasets": [
+          81,
+          116,
+          121,
+          133
+        ],
+        "as": [
+          83
+        ],
+        "DARPA98,": [
+          84
+        ],
+        "KDD99,": [
+          85
+        ],
+        "ISC2012,": [
+          86
+        ],
+        "ADFA13": [
+          88
+        ],
+        "have": [
+          90
+        ],
+        "been": [
+          91
+        ],
+        "used": [
+          92
+        ],
+        "researchers": [
+          95
+        ],
+        "evaluate": [
+          97
+        ],
+        "performance": [
+          99,
+          201
+        ],
+        "their": [
+          101
+        ],
+        "proposed": [
+          102
+        ],
+        "prevention": [
+          107
+        ],
+        "approaches.": [
+          108
+        ],
+        "Based": [
+          109
+        ],
+        "on": [
+          110
+        ],
+        "our": [
+          111
+        ],
+        "study": [
+          112
+        ],
+        "over": [
+          113
+        ],
+        "eleven": [
+          114
+        ],
+        "available": [
+          115
+        ],
+        "since": [
+          117
+        ],
+        "1998,": [
+          118
+        ],
+        "many": [
+          119
+        ],
+        "out": [
+          123
+        ],
+        "date": [
+          125
+        ],
+        "unreliable": [
+          127
+        ],
+        "use.": [
+          129
+        ],
+        "Some": [
+          130
+        ],
+        "these": [
+          132
+        ],
+        "suffer": [
+          134
+        ],
+        "traffic": [
+          138,
+          208
+        ],
+        "diversity": [
+          139
+        ],
+        "volumes,": [
+          141
+        ],
+        "some": [
+          142
+        ],
+        "them": [
+          144
+        ],
+        "do": [
+          145
+        ],
+        "not": [
+          146
+        ],
+        "cover": [
+          147
+        ],
+        "variety": [
+          149
+        ],
+        "attacks,": [
+          151
+        ],
+        "while": [
+          152
+        ],
+        "others": [
+          153
+        ],
+        "anonymized": [
+          154
+        ],
+        "packet": [
+          155
+        ],
+        "information": [
+          156
+        ],
+        "payload": [
+          158
+        ],
+        "which": [
+          159,
+          187
+        ],
+        "cannot": [
+          160
+        ],
+        "reflect": [
+          161
+        ],
+        "current": [
+          163
+        ],
+        "trends,": [
+          164
+        ],
+        "or": [
+          165
+        ],
+        "they": [
+          166
+        ],
+        "feature": [
+          168
+        ],
+        "set": [
+          169,
+          205,
+          218
+        ],
+        "metadata.": [
+          171
+        ],
+        "This": [
+          172
+        ],
+        "paper": [
+          173,
+          198
+        ],
+        "produces": [
+          174
+        ],
+        "reliable": [
+          176
+        ],
+        "dataset": [
+          177
+        ],
+        "contains": [
+          179
+        ],
+        "benign": [
+          180
+        ],
+        "seven": [
+          182
+        ],
+        "common": [
+          183
+        ],
+        "attack": [
+          184,
+          225
+        ],
+        "flows,": [
+          186
+        ],
+        "meets": [
+          188
+        ],
+        "real": [
+          189
+        ],
+        "world": [
+          190
+        ],
+        "criteria": [
+          191
+        ],
+        "publicly": [
+          194
+        ],
+        "avaliable.": [
+          195
+        ],
+        "Consequently,": [
+          196
+        ],
+        "evaluates": [
+          199
+        ],
+        "comprehensive": [
+          204
+        ],
+        "features": [
+          209,
+          220
+        ],
+        "machine": [
+          211
+        ],
+        "learning": [
+          212
+        ],
+        "algorithms": [
+          213
+        ],
+        "indicate": [
+          215
+        ],
+        "best": [
+          217
+        ],
+        "for": [
+          221
+        ],
+        "detecting": [
+          222
+        ],
+        "certain": [
+          224
+        ],
+        "categories.": [
+          226
+        ]
+      }
+    },
+    {
+      "id": "https://openalex.org/W2296509296",
+      "doi": "https://doi.org/10.1109/milcis.2015.7348942",
+      "title": "UNSW-NB15: a comprehensive data set for network intrusion detection systems (UNSW-NB15 network data set)",
+      "publication_year": 2015,
+      "cited_by_count": 6655,
+      "authorships": [
+        {
+          "author_position": "first",
+          "author": {
+            "id": "https://openalex.org/A5089327837",
+            "display_name": "Nour Moustafa",
+            "type": null,
+            "orcid": "https://orcid.org/0000-0001-6127-9349",
+            "observed_orcids": [
+              "https://orcid.org/0000-0001-6127-9349",
+              "https://orcid.org/0000-0001-8258-9020"
+            ]
+          },
+          "acted_on_behalf_of": [],
+          "institutions": [
+            {
+              "id": "https://openalex.org/I31746571",
+              "display_name": "UNSW Sydney",
+              "ror": "https://ror.org/03r8z3t63",
+              "country_code": "AU",
+              "type": "education",
+              "lineage": [
+                "https://openalex.org/I31746571"
+              ]
+            },
+            {
+              "id": "https://openalex.org/I40053085",
+              "display_name": "Australian Defence Force Academy",
+              "ror": "https://ror.org/02j5s7g39",
+              "country_code": "AU",
+              "type": "education",
+              "lineage": [
+                "https://openalex.org/I31746571",
+                "https://openalex.org/I40053085",
+                "https://openalex.org/I4394709116"
+              ]
+            },
+            {
+              "id": "https://openalex.org/I4394709116",
+              "display_name": "UNSW Canberra",
+              "ror": "https://ror.org/0125wpx05",
+              "country_code": "AU",
+              "type": "education",
+              "lineage": [
+                "https://openalex.org/I31746571",
+                "https://openalex.org/I4394709116"
+              ]
+            }
+          ],
+          "countries": [
+            "AU"
+          ],
+          "is_corresponding": false,
+          "contributor_roles": [],
+          "raw_author_name": "Nour Moustafa",
+          "raw_affiliation_strings": [
+            "School of Engineering and Information Technology, University of New South Wales at the Australian Defence Force Academy Canberra, Australia"
+          ],
+          "raw_orcid": null,
+          "affiliations": [
+            {
+              "raw_affiliation_string": "School of Engineering and Information Technology, University of New South Wales at the Australian Defence Force Academy Canberra, Australia",
+              "institution_ids": [
+                "https://openalex.org/I31746571",
+                "https://openalex.org/I40053085",
+                "https://openalex.org/I4394709116"
+              ]
+            }
+          ]
+        },
+        {
+          "author_position": "last",
+          "author": {
+            "id": "https://openalex.org/A5062854609",
+            "display_name": "Jill Slay",
+            "type": null,
+            "orcid": "https://orcid.org/0000-0002-2352-8815",
+            "observed_orcids": [
+              "https://orcid.org/0000-0002-2352-8815"
+            ]
+          },
+          "acted_on_behalf_of": [],
+          "institutions": [
+            {
+              "id": "https://openalex.org/I31746571",
+              "display_name": "UNSW Sydney",
+              "ror": "https://ror.org/03r8z3t63",
+              "country_code": "AU",
+              "type": "education",
+              "lineage": [
+                "https://openalex.org/I31746571"
+              ]
+            },
+            {
+              "id": "https://openalex.org/I40053085",
+              "display_name": "Australian Defence Force Academy",
+              "ror": "https://ror.org/02j5s7g39",
+              "country_code": "AU",
+              "type": "education",
+              "lineage": [
+                "https://openalex.org/I31746571",
+                "https://openalex.org/I40053085",
+                "https://openalex.org/I4394709116"
+              ]
+            },
+            {
+              "id": "https://openalex.org/I4394709116",
+              "display_name": "UNSW Canberra",
+              "ror": "https://ror.org/0125wpx05",
+              "country_code": "AU",
+              "type": "education",
+              "lineage": [
+                "https://openalex.org/I31746571",
+                "https://openalex.org/I4394709116"
+              ]
+            }
+          ],
+          "countries": [
+            "AU"
+          ],
+          "is_corresponding": false,
+          "contributor_roles": [],
+          "raw_author_name": "Jill Slay",
+          "raw_affiliation_strings": [
+            "School of Engineering and Information Technology, University of New South Wales at the Australian Defence Force Academy Canberra, Australia"
+          ],
+          "raw_orcid": null,
+          "affiliations": [
+            {
+              "raw_affiliation_string": "School of Engineering and Information Technology, University of New South Wales at the Australian Defence Force Academy Canberra, Australia",
+              "institution_ids": [
+                "https://openalex.org/I31746571",
+                "https://openalex.org/I40053085",
+                "https://openalex.org/I4394709116"
+              ]
+            }
+          ]
+        }
+      ],
+      "primary_location": {
+        "id": "doi:10.1109/milcis.2015.7348942",
+        "doi": "https://doi.org/10.1109/milcis.2015.7348942",
+        "is_oa": false,
+        "landing_page_url": "https://doi.org/10.1109/milcis.2015.7348942",
+        "pdf_url": null,
+        "source": {
+          "id": "https://openalex.org/S4306420525",
+          "display_name": "Military Communications and Information Systems Conference",
+          "issn_l": null,
+          "issn": null,
+          "is_oa": false,
+          "is_in_doaj": false,
+          "is_core": false,
+          "is_suspected_hijacked": false,
+          "listed_in": [],
+          "host_organization": "https://openalex.org/P4310319808",
+          "host_organization_name": "Institute of Electrical and Electronics Engineers",
+          "host_organization_lineage": [
+            "https://openalex.org/P4310319808"
+          ],
+          "host_organization_lineage_names": [
+            "Institute of Electrical and Electronics Engineers"
+          ],
+          "type": "conference"
+        },
+        "license": null,
+        "license_id": null,
+        "version": "publishedVersion",
+        "is_accepted": true,
+        "is_published": true,
+        "raw_source_name": "2015 Military Communications and Information Systems Conference (MilCIS)",
+        "raw_type": "proceedings-article"
+      },
+      "abstract_inverted_index": {
+        "One": [
+          0
+        ],
+        "of": [
+          1,
+          12,
+          28,
+          88,
+          108,
+          119,
+          133
+        ],
+        "the": [
+          2,
+          10,
+          37,
+          66,
+          86,
+          109,
+          114,
+          120,
+          131,
+          134,
+          151
+        ],
+        "major": [
+          3
+        ],
+        "research": [
+          4,
+          45,
+          144
+        ],
+        "challenges": [
+          5
+        ],
+        "in": [
+          6
+        ],
+        "this": [
+          7,
+          94
+        ],
+        "field": [
+          8
+        ],
+        "is": [
+          9,
+          141
+        ],
+        "unavailability": [
+          11,
+          87
+        ],
+        "a": [
+          13,
+          56,
+          97,
+          106
+        ],
+        "comprehensive": [
+          14
+        ],
+        "network": [
+          15,
+          23,
+          38,
+          41,
+          68,
+          78,
+          89,
+          121
+        ],
+        "based": [
+          16
+        ],
+        "data": [
+          17,
+          52,
+          72,
+          91,
+          99,
+          103,
+          136,
+          139
+        ],
+        "set": [
+          18,
+          92,
+          100,
+          104,
+          140
+        ],
+        "which": [
+          19
+        ],
+        "can": [
+          20,
+          147
+        ],
+        "reflect": [
+          21,
+          77
+        ],
+        "modern": [
+          22,
+          81,
+          111
+        ],
+        "traffic": [
+          24,
+          79
+        ],
+        "scenarios,": [
+          25
+        ],
+        "vast": [
+          26
+        ],
+        "varieties": [
+          27
+        ],
+        "low": [
+          29,
+          82
+        ],
+        "footprint": [
+          30,
+          83
+        ],
+        "intrusions": [
+          31
+        ],
+        "and": [
+          32,
+          49,
+          80,
+          113,
+          124,
+          146
+        ],
+        "depth": [
+          33
+        ],
+        "structured": [
+          34
+        ],
+        "information": [
+          35
+        ],
+        "about": [
+          36
+        ],
+        "traffic.": [
+          39,
+          122
+        ],
+        "Evaluating": [
+          40
+        ],
+        "intrusion": [
+          42
+        ],
+        "detection": [
+          43
+        ],
+        "systems": [
+          44
+        ],
+        "efforts,": [
+          46
+        ],
+        "KDD98,": [
+          47
+        ],
+        "KDDCUP99": [
+          48
+        ],
+        "NSLKDD": [
+          50
+        ],
+        "benchmark": [
+          51,
+          90
+        ],
+        "sets": [
+          53,
+          73
+        ],
+        "were": [
+          54
+        ],
+        "generated": [
+          55
+        ],
+        "decade": [
+          57
+        ],
+        "ago.": [
+          58
+        ],
+        "However,": [
+          59
+        ],
+        "numerous": [
+          60
+        ],
+        "current": [
+          61,
+          67
+        ],
+        "studies": [
+          62
+        ],
+        "showed": [
+          63
+        ],
+        "that": [
+          64
+        ],
+        "for": [
+          65,
+          143
+        ],
+        "threat": [
+          69
+        ],
+        "environment,": [
+          70
+        ],
+        "these": [
+          71
+        ],
+        "do": [
+          74
+        ],
+        "not": [
+          75
+        ],
+        "inclusively": [
+          76
+        ],
+        "attacks.": [
+          84
+        ],
+        "Countering": [
+          85
+        ],
+        "challenges,": [
+          93
+        ],
+        "paper": [
+          95
+        ],
+        "examines": [
+          96
+        ],
+        "UNSW-NB15": [
+          98
+        ],
+        "creation.": [
+          101
+        ],
+        "This": [
+          102,
+          138
+        ],
+        "has": [
+          105
+        ],
+        "hybrid": [
+          107
+        ],
+        "real": [
+          110
+        ],
+        "normal": [
+          112
+        ],
+        "contemporary": [
+          115
+        ],
+        "synthesized": [
+          116
+        ],
+        "attack": [
+          117
+        ],
+        "activities": [
+          118
+        ],
+        "Existing": [
+          123
+        ],
+        "novel": [
+          125
+        ],
+        "methods": [
+          126
+        ],
+        "are": [
+          127
+        ],
+        "utilised": [
+          128
+        ],
+        "to": [
+          129
+        ],
+        "generate": [
+          130
+        ],
+        "features": [
+          132
+        ],
+        "UNSWNB15": [
+          135
+        ],
+        "set.": [
+          137
+        ],
+        "available": [
+          142
+        ],
+        "purposes": [
+          145
+        ],
+        "be": [
+          148
+        ],
+        "accessed": [
+          149
+        ],
+        "from": [
+          150
+        ],
+        "link.": [
+          152
+        ]
+      }
+    },
+    {
+      "id": "https://openalex.org/W2099419573",
+      "doi": "https://doi.org/10.1145/2523813",
+      "title": "A survey on concept drift adaptation",
+      "publication_year": 2014,
+      "cited_by_count": 6001,
+      "authorships": [
+        {
+          "author_position": "first",
+          "author": {
+            "id": "https://openalex.org/A5114376321",
+            "display_name": "Jo\u00e3o Manuel Portela da Gama",
+            "type": null,
+            "orcid": "https://orcid.org/0000-0003-3357-1195",
+            "observed_orcids": [
+              "https://orcid.org/0000-0003-3357-1195"
+            ]
+          },
+          "acted_on_behalf_of": [],
+          "institutions": [
+            {
+              "id": "https://openalex.org/I182534213",
+              "display_name": "Universidade do Porto",
+              "ror": "https://ror.org/043pwc612",
+              "country_code": "PT",
+              "type": "education",
+              "lineage": [
+                "https://openalex.org/I182534213"
+              ]
+            }
+          ],
+          "countries": [
+            "PT"
+          ],
+          "is_corresponding": false,
+          "contributor_roles": [],
+          "raw_author_name": "Jo\u00e3o Gama",
+          "raw_affiliation_strings": [
+            "University of Porto, Portugal"
+          ],
+          "raw_orcid": null,
+          "affiliations": [
+            {
+              "raw_affiliation_string": "University of Porto, Portugal",
+              "institution_ids": [
+                "https://openalex.org/I182534213"
+              ]
+            }
+          ]
+        },
+        {
+          "author_position": "middle",
+          "author": {
+            "id": "https://openalex.org/A5037208593",
+            "display_name": "Indr\u0117 \u017dliobait\u0117",
+            "type": null,
+            "orcid": "https://orcid.org/0000-0003-2427-5407",
+            "observed_orcids": [
+              "https://orcid.org/0000-0003-2427-5407"
+            ]
+          },
+          "acted_on_behalf_of": [],
+          "institutions": [
+            {
+              "id": "https://openalex.org/I32943570",
+              "display_name": "Helsinki Institute for Information Technology",
+              "ror": "https://ror.org/05kph4940",
+              "country_code": "FI",
+              "type": "facility",
+              "lineage": [
+                "https://openalex.org/I133731052",
+                "https://openalex.org/I32943570",
+                "https://openalex.org/I9927081"
+              ]
+            },
+            {
+              "id": "https://openalex.org/I9927081",
+              "display_name": "Aalto University",
+              "ror": "https://ror.org/020hwjq30",
+              "country_code": "FI",
+              "type": "education",
+              "lineage": [
+                "https://openalex.org/I9927081"
+              ]
+            }
+          ],
+          "countries": [
+            "FI"
+          ],
+          "is_corresponding": false,
+          "contributor_roles": [],
+          "raw_author_name": "Indr\u0117 \u017dliobait\u0117",
+          "raw_affiliation_strings": [
+            "Aalto University and HIIT, Finland",
+            "Aalto University and HIIT, Finland#TAB#"
+          ],
+          "raw_orcid": null,
+          "affiliations": [
+            {
+              "raw_affiliation_string": "Aalto University and HIIT, Finland",
+              "institution_ids": [
+                "https://openalex.org/I32943570",
+                "https://openalex.org/I9927081"
+              ]
+            },
+            {
+              "raw_affiliation_string": "Aalto University and HIIT, Finland#TAB#",
+              "institution_ids": [
+                "https://openalex.org/I32943570",
+                "https://openalex.org/I9927081"
+              ]
+            }
+          ]
+        },
+        {
+          "author_position": "middle",
+          "author": {
+            "id": "https://openalex.org/A5080970505",
+            "display_name": "Albert Bifet",
+            "type": null,
+            "orcid": "https://orcid.org/0000-0002-8339-7773",
+            "observed_orcids": [
+              "https://orcid.org/0000-0002-8339-7773"
+            ]
+          },
+          "acted_on_behalf_of": [],
+          "institutions": [
+            {
+              "id": "https://openalex.org/I2800095910",
+              "display_name": "Yahoo (Spain)",
+              "ror": "https://ror.org/03gq8sg42",
+              "country_code": "ES",
+              "type": "company",
+              "lineage": [
+                "https://openalex.org/I2800095910",
+                "https://openalex.org/I4210134091"
+              ]
+            }
+          ],
+          "countries": [
+            "ES"
+          ],
+          "is_corresponding": false,
+          "contributor_roles": [],
+          "raw_author_name": "Albert Bifet",
+          "raw_affiliation_strings": [
+            "Yahoo! Research Barcelona, Spain"
+          ],
+          "raw_orcid": null,
+          "affiliations": [
+            {
+              "raw_affiliation_string": "Yahoo! Research Barcelona, Spain",
+              "institution_ids": [
+                "https://openalex.org/I2800095910"
+              ]
+            }
+          ]
+        },
+        {
+          "author_position": "middle",
+          "author": {
+            "id": "https://openalex.org/A5022601535",
+            "display_name": "Mykola Pechenizkiy",
+            "type": null,
+            "orcid": "https://orcid.org/0000-0003-4955-0743",
+            "observed_orcids": [
+              "https://orcid.org/0000-0003-4955-0743"
+            ]
+          },
+          "acted_on_behalf_of": [],
+          "institutions": [
+            {
+              "id": "https://openalex.org/I83019370",
+              "display_name": "Eindhoven University of Technology",
+              "ror": "https://ror.org/02c2kyt77",
+              "country_code": "NL",
+              "type": "education",
+              "lineage": [
+                "https://openalex.org/I83019370"
+              ]
+            }
+          ],
+          "countries": [
+            "NL"
+          ],
+          "is_corresponding": false,
+          "contributor_roles": [],
+          "raw_author_name": "Mykola Pechenizkiy",
+          "raw_affiliation_strings": [
+            "Eindhoven University of Technology, the Netherlands"
+          ],
+          "raw_orcid": null,
+          "affiliations": [
+            {
+              "raw_affiliation_string": "Eindhoven University of Technology, the Netherlands",
+              "institution_ids": [
+                "https://openalex.org/I83019370"
+              ]
+            }
+          ]
+        },
+        {
+          "author_position": "last",
+          "author": {
+            "id": "https://openalex.org/A5063662012",
+            "display_name": "Abdelhamid Bouchachia",
+            "type": null,
+            "orcid": "https://orcid.org/0000-0002-1980-5517",
+            "observed_orcids": [
+              "https://orcid.org/0000-0002-1980-5517"
+            ]
+          },
+          "acted_on_behalf_of": [],
+          "institutions": [
+            {
+              "id": "https://openalex.org/I9300472",
+              "display_name": "Bournemouth University",
+              "ror": "https://ror.org/05wwcw481",
+              "country_code": "GB",
+              "type": "education",
+              "lineage": [
+                "https://openalex.org/I9300472"
+              ]
+            }
+          ],
+          "countries": [
+            "GB"
+          ],
+          "is_corresponding": false,
+          "contributor_roles": [],
+          "raw_author_name": "Abdelhamid Bouchachia",
+          "raw_affiliation_strings": [
+            "Bournemouth University, UK"
+          ],
+          "raw_orcid": null,
+          "affiliations": [
+            {
+              "raw_affiliation_string": "Bournemouth University, UK",
+              "institution_ids": [
+                "https://openalex.org/I9300472"
+              ]
+            }
+          ]
+        }
+      ],
+      "primary_location": {
+        "id": "doi:10.1145/2523813",
+        "doi": "https://doi.org/10.1145/2523813",
+        "is_oa": false,
+        "landing_page_url": "https://doi.org/10.1145/2523813",
+        "pdf_url": null,
+        "source": {
+          "id": "https://openalex.org/S157921468",
+          "display_name": "ACM Computing Surveys",
+          "issn_l": "0360-0300",
+          "issn": [
+            "0360-0300",
+            "1557-7341"
+          ],
+          "is_oa": false,
+          "is_in_doaj": false,
+          "is_core": true,
+          "is_suspected_hijacked": false,
+          "listed_in": [
+            "cwts-core",
+            "dongbi-a",
+            "jufo-3",
+            "ki-jl-2",
+            "norway-2",
+            "poland-200",
+            "russia-white-list-1",
+            "vabb-shw"
+          ],
+          "host_organization": "https://openalex.org/P4310319798",
+          "host_organization_name": "Association for Computing Machinery",
+          "host_organization_lineage": [
+            "https://openalex.org/P4310319798"
+          ],
+          "host_organization_lineage_names": [
+            "Association for Computing Machinery"
+          ],
+          "type": "journal"
+        },
+        "license": null,
+        "license_id": null,
+        "version": "publishedVersion",
+        "is_accepted": true,
+        "is_published": true,
+        "raw_source_name": "ACM Computing Surveys",
+        "raw_type": "journal-article"
+      },
+      "abstract_inverted_index": {
+        "Concept": [
+          0
+        ],
+        "drift": [
+          1,
+          77,
+          103
+        ],
+        "primarily": [
+          2
+        ],
+        "refers": [
+          3
+        ],
+        "to": [
+          4,
+          82,
+          100
+        ],
+        "an": [
+          5,
+          79
+        ],
+        "online": [
+          6
+        ],
+        "supervised": [
+          7,
+          29
+        ],
+        "learning": [
+          8,
+          30,
+          37
+        ],
+        "scenario": [
+          9
+        ],
+        "when": [
+          10
+        ],
+        "the": [
+          11,
+          14,
+          18,
+          47,
+          72,
+          85,
+          90,
+          101
+        ],
+        "relation": [
+          12
+        ],
+        "between": [
+          13
+        ],
+        "input": [
+          15
+        ],
+        "data": [
+          16
+        ],
+        "and": [
+          17,
+          51,
+          54,
+          62,
+          109
+        ],
+        "target": [
+          19
+        ],
+        "variable": [
+          20
+        ],
+        "changes": [
+          21
+        ],
+        "over": [
+          22
+        ],
+        "time.": [
+          23
+        ],
+        "Assuming": [
+          24
+        ],
+        "a": [
+          25,
+          64,
+          97
+        ],
+        "general": [
+          26
+        ],
+        "knowledge": [
+          27
+        ],
+        "of": [
+          28,
+          59,
+          66,
+          75,
+          89
+        ],
+        "in": [
+          31,
+          78
+        ],
+        "this": [
+          32
+        ],
+        "article,": [
+          33
+        ],
+        "we": [
+          34
+        ],
+        "characterize": [
+          35
+        ],
+        "adaptive": [
+          36,
+          60
+        ],
+        "processes;": [
+          38
+        ],
+        "categorize": [
+          39
+        ],
+        "existing": [
+          40,
+          86
+        ],
+        "strategies": [
+          41
+        ],
+        "for": [
+          42,
+          105
+        ],
+        "handling": [
+          43
+        ],
+        "concept": [
+          44,
+          76,
+          102
+        ],
+        "drift;": [
+          45
+        ],
+        "overview": [
+          46
+        ],
+        "most": [
+          48
+        ],
+        "representative,": [
+          49
+        ],
+        "distinct,": [
+          50
+        ],
+        "popular": [
+          52
+        ],
+        "techniques": [
+          53
+        ],
+        "algorithms;": [
+          55,
+          61
+        ],
+        "discuss": [
+          56
+        ],
+        "evaluation": [
+          57
+        ],
+        "methodology": [
+          58
+        ],
+        "present": [
+          63
+        ],
+        "set": [
+          65
+        ],
+        "illustrative": [
+          67
+        ],
+        "applications.": [
+          68
+        ],
+        "The": [
+          69
+        ],
+        "survey": [
+          70
+        ],
+        "covers": [
+          71
+        ],
+        "different": [
+          73
+        ],
+        "facets": [
+          74
+        ],
+        "integrated": [
+          80
+        ],
+        "way": [
+          81
+        ],
+        "reflect": [
+          83
+        ],
+        "on": [
+          84
+        ],
+        "scattered": [
+          87
+        ],
+        "state": [
+          88
+        ],
+        "art.": [
+          91
+        ],
+        "Thus,": [
+          92
+        ],
+        "it": [
+          93
+        ],
+        "aims": [
+          94
+        ],
+        "at": [
+          95
+        ],
+        "providing": [
+          96
+        ],
+        "comprehensive": [
+          98
+        ],
+        "introduction": [
+          99
+        ],
+        "adaptation": [
+          104
+        ],
+        "researchers,": [
+          106
+        ],
+        "industry": [
+          107
+        ],
+        "analysts,": [
+          108
+        ],
+        "practitioners.": [
+          110
+        ]
+      }
+    },
+    {
+      "id": "https://openalex.org/W2898017895",
+      "doi": "https://doi.org/10.1109/tkde.2018.2876857",
+      "title": "Learning under Concept Drift: A Review",
+      "publication_year": 2018,
+      "cited_by_count": 2898,
+      "authorships": [
+        {
+          "author_position": "first",
+          "author": {
+            "id": "https://openalex.org/A5100675577",
+            "display_name": "Jie L\u00fc",
+            "type": null,
+            "orcid": "https://orcid.org/0000-0003-0690-4732",
+            "observed_orcids": [
+              "https://orcid.org/0000-0003-0690-4732",
+              "https://orcid.org/0000-0002-5187-706X"
+            ]
+          },
+          "acted_on_behalf_of": [],
+          "institutions": [
+            {
+              "id": "https://openalex.org/I114017466",
+              "display_name": "University of Technology Sydney",
+              "ror": "https://ror.org/03f0f6041",
+              "country_code": "AU",
+              "type": "education",
+              "lineage": [
+                "https://openalex.org/I114017466"
+              ]
+            }
+          ],
+          "countries": [
+            "AU"
+          ],
+          "is_corresponding": false,
+          "contributor_roles": [],
+          "raw_author_name": "Jie Lu",
+          "raw_affiliation_strings": [
+            "Decision Systems and e-Service Intelligence Laboratory, Centre for Artificial Intelligence, Faculty of Engineering and Information Technology, University of Technology Sydney, Sydney, Australia"
+          ],
+          "raw_orcid": null,
+          "affiliations": [
+            {
+              "raw_affiliation_string": "Decision Systems and e-Service Intelligence Laboratory, Centre for Artificial Intelligence, Faculty of Engineering and Information Technology, University of Technology Sydney, Sydney, Australia",
+              "institution_ids": [
+                "https://openalex.org/I114017466"
+              ]
+            }
+          ]
+        },
+        {
+          "author_position": "middle",
+          "author": {
+            "id": null,
+            "display_name": "Anjin Liu",
+            "type": null,
+            "orcid": null,
+            "observed_orcids": []
+          },
+          "acted_on_behalf_of": [],
+          "institutions": [
+            {
+              "id": "https://openalex.org/I114017466",
+              "display_name": "University of Technology Sydney",
+              "ror": "https://ror.org/03f0f6041",
+              "country_code": "AU",
+              "type": "education",
+              "lineage": [
+                "https://openalex.org/I114017466"
+              ]
+            }
+          ],
+          "countries": [
+            "AU"
+          ],
+          "is_corresponding": false,
+          "contributor_roles": [],
+          "raw_author_name": "Anjin Liu",
+          "raw_affiliation_strings": [
+            "Decision Systems and e-Service Intelligence Laboratory, Centre for Artificial Intelligence, Faculty of Engineering and Information Technology, University of Technology Sydney, Sydney, Australia"
+          ],
+          "raw_orcid": null,
+          "affiliations": [
+            {
+              "raw_affiliation_string": "Decision Systems and e-Service Intelligence Laboratory, Centre for Artificial Intelligence, Faculty of Engineering and Information Technology, University of Technology Sydney, Sydney, Australia",
+              "institution_ids": [
+                "https://openalex.org/I114017466"
+              ]
+            }
+          ]
+        },
+        {
+          "author_position": "middle",
+          "author": {
+            "id": "https://openalex.org/A5052204594",
+            "display_name": "Fan Dong",
+            "type": null,
+            "orcid": "https://orcid.org/0000-0001-7731-8488",
+            "observed_orcids": [
+              "https://orcid.org/0000-0001-7731-8488"
+            ]
+          },
+          "acted_on_behalf_of": [],
+          "institutions": [
+            {
+              "id": "https://openalex.org/I114017466",
+              "display_name": "University of Technology Sydney",
+              "ror": "https://ror.org/03f0f6041",
+              "country_code": "AU",
+              "type": "education",
+              "lineage": [
+                "https://openalex.org/I114017466"
+              ]
+            }
+          ],
+          "countries": [
+            "AU"
+          ],
+          "is_corresponding": false,
+          "contributor_roles": [],
+          "raw_author_name": "Fan Dong",
+          "raw_affiliation_strings": [
+            "Decision Systems and e-Service Intelligence Laboratory, Centre for Artificial Intelligence, Faculty of Engineering and Information Technology, University of Technology Sydney, Sydney, Australia"
+          ],
+          "raw_orcid": null,
+          "affiliations": [
+            {
+              "raw_affiliation_string": "Decision Systems and e-Service Intelligence Laboratory, Centre for Artificial Intelligence, Faculty of Engineering and Information Technology, University of Technology Sydney, Sydney, Australia",
+              "institution_ids": [
+                "https://openalex.org/I114017466"
+              ]
+            }
+          ]
+        },
+        {
+          "author_position": "middle",
+          "author": {
+            "id": null,
+            "display_name": "Feng Gu",
+            "type": null,
+            "orcid": null,
+            "observed_orcids": []
+          },
+          "acted_on_behalf_of": [],
+          "institutions": [
+            {
+              "id": "https://openalex.org/I114017466",
+              "display_name": "University of Technology Sydney",
+              "ror": "https://ror.org/03f0f6041",
+              "country_code": "AU",
+              "type": "education",
+              "lineage": [
+                "https://openalex.org/I114017466"
+              ]
+            }
+          ],
+          "countries": [
+            "AU"
+          ],
+          "is_corresponding": false,
+          "contributor_roles": [],
+          "raw_author_name": "Feng Gu",
+          "raw_affiliation_strings": [
+            "Decision Systems and e-Service Intelligence Laboratory, Centre for Artificial Intelligence, Faculty of Engineering and Information Technology, University of Technology Sydney, Sydney, Australia"
+          ],
+          "raw_orcid": null,
+          "affiliations": [
+            {
+              "raw_affiliation_string": "Decision Systems and e-Service Intelligence Laboratory, Centre for Artificial Intelligence, Faculty of Engineering and Information Technology, University of Technology Sydney, Sydney, Australia",
+              "institution_ids": [
+                "https://openalex.org/I114017466"
+              ]
+            }
+          ]
+        },
+        {
+          "author_position": "middle",
+          "author": {
+            "id": "https://openalex.org/A5114376321",
+            "display_name": "Jo\u00e3o Manuel Portela da Gama",
+            "type": null,
+            "orcid": "https://orcid.org/0000-0003-3357-1195",
+            "observed_orcids": [
+              "https://orcid.org/0000-0003-3357-1195"
+            ]
+          },
+          "acted_on_behalf_of": [],
+          "institutions": [
+            {
+              "id": "https://openalex.org/I182534213",
+              "display_name": "Universidade do Porto",
+              "ror": "https://ror.org/043pwc612",
+              "country_code": "PT",
+              "type": "education",
+              "lineage": [
+                "https://openalex.org/I182534213"
+              ]
+            }
+          ],
+          "countries": [
+            "PT"
+          ],
+          "is_corresponding": false,
+          "contributor_roles": [],
+          "raw_author_name": "Joao Gama",
+          "raw_affiliation_strings": [
+            "Laboratory of Artificial Intelligence and Decision Support, Faculty of Economics, University of Porto, Porto, Portugal"
+          ],
+          "raw_orcid": null,
+          "affiliations": [
+            {
+              "raw_affiliation_string": "Laboratory of Artificial Intelligence and Decision Support, Faculty of Economics, University of Porto, Porto, Portugal",
+              "institution_ids": [
+                "https://openalex.org/I182534213"
+              ]
+            }
+          ]
+        },
+        {
+          "author_position": "last",
+          "author": {
+            "id": "https://openalex.org/A5062192039",
+            "display_name": "Guangquan Zhang",
+            "type": null,
+            "orcid": "https://orcid.org/0000-0003-3960-0583",
+            "observed_orcids": [
+              "https://orcid.org/0000-0003-3960-0583"
+            ]
+          },
+          "acted_on_behalf_of": [],
+          "institutions": [
+            {
+              "id": "https://openalex.org/I114017466",
+              "display_name": "University of Technology Sydney",
+              "ror": "https://ror.org/03f0f6041",
+              "country_code": "AU",
+              "type": "education",
+              "lineage": [
+                "https://openalex.org/I114017466"
+              ]
+            }
+          ],
+          "countries": [
+            "AU"
+          ],
+          "is_corresponding": false,
+          "contributor_roles": [],
+          "raw_author_name": "Guangquan Zhang",
+          "raw_affiliation_strings": [
+            "Decision Systems and e-Service Intelligence Laboratory, Centre for Artificial Intelligence, Faculty of Engineering and Information Technology, University of Technology Sydney, Sydney, Australia"
+          ],
+          "raw_orcid": null,
+          "affiliations": [
+            {
+              "raw_affiliation_string": "Decision Systems and e-Service Intelligence Laboratory, Centre for Artificial Intelligence, Faculty of Engineering and Information Technology, University of Technology Sydney, Sydney, Australia",
+              "institution_ids": [
+                "https://openalex.org/I114017466"
+              ]
+            }
+          ]
+        }
+      ],
+      "primary_location": {
+        "id": "doi:10.1109/tkde.2018.2876857",
+        "doi": "https://doi.org/10.1109/tkde.2018.2876857",
+        "is_oa": false,
+        "landing_page_url": "https://doi.org/10.1109/tkde.2018.2876857",
+        "pdf_url": null,
+        "source": {
+          "id": "https://openalex.org/S30698027",
+          "display_name": "IEEE Transactions on Knowledge and Data Engineering",
+          "issn_l": "1041-4347",
+          "issn": [
+            "1041-4347",
+            "1558-2191",
+            "2326-3865"
+          ],
+          "is_oa": false,
+          "is_in_doaj": false,
+          "is_core": true,
+          "is_suspected_hijacked": false,
+          "listed_in": [
+            "anvur-class-a",
+            "anvur-scientific",
+            "ccf-a",
+            "cwts-core",
+            "dongbi-a",
+            "fnege-3",
+            "jufo-3",
+            "norway-2",
+            "poland-200",
+            "russia-white-list-1",
+            "vabb-shw"
+          ],
+          "host_organization": "https://openalex.org/P4310320439",
+          "host_organization_name": "IEEE Computer Society",
+          "host_organization_lineage": [
+            "https://openalex.org/P4310320439",
+            "https://openalex.org/P4310319808"
+          ],
+          "host_organization_lineage_names": [
+            "IEEE Computer Society",
+            "Institute of Electrical and Electronics Engineers"
+          ],
+          "type": "journal"
+        },
+        "license": null,
+        "license_id": null,
+        "version": "publishedVersion",
+        "is_accepted": true,
+        "is_published": true,
+        "raw_source_name": "IEEE Transactions on Knowledge and Data Engineering",
+        "raw_type": "journal-article"
+      },
+      "abstract_inverted_index": {
+        "Concept": [
+          0,
+          13
+        ],
+        "drift": [
+          1,
+          14,
+          24,
+          39,
+          49,
+          90,
+          103,
+          113,
+          138,
+          157,
+          163,
+          166,
+          170,
+          202
+        ],
+        "describes": [
+          2
+        ],
+        "unforeseeable": [
+          3
+        ],
+        "changes": [
+          4
+        ],
+        "in": [
+          5,
+          36,
+          43,
+          68,
+          87,
+          104,
+          126,
+          136,
+          145,
+          220,
+          226
+        ],
+        "the": [
+          6,
+          17,
+          48,
+          88,
+          98,
+          107,
+          190,
+          227
+        ],
+        "underlying": [
+          7
+        ],
+        "distribution": [
+          8
+        ],
+        "of": [
+          9,
+          19,
+          81,
+          101,
+          109,
+          153,
+          192,
+          223,
+          229
+        ],
+        "streaming": [
+          10
+        ],
+        "data": [
+          11,
+          69
+        ],
+        "overtime.": [
+          12
+        ],
+        "research": [
+          15,
+          58,
+          83,
+          140,
+          204,
+          224
+        ],
+        "involves": [
+          16
+        ],
+        "development": [
+          18,
+          100
+        ],
+        "methodologies": [
+          20,
+          108,
+          146
+        ],
+        "and": [
+          21,
+          27,
+          62,
+          85,
+          147,
+          149,
+          168,
+          175,
+          181,
+          208
+        ],
+        "techniques": [
+          22,
+          67
+        ],
+        "for": [
+          23,
+          188
+        ],
+        "detection,": [
+          25,
+          164
+        ],
+        "understanding,": [
+          26,
+          167
+        ],
+        "adaptation.": [
+          28,
+          171
+        ],
+        "Data": [
+          29
+        ],
+        "analysis": [
+          30,
+          70
+        ],
+        "has": [
+          31,
+          122
+        ],
+        "revealed": [
+          32
+        ],
+        "that": [
+          33,
+          75
+        ],
+        "machine": [
+          34
+        ],
+        "learning": [
+          35,
+          45,
+          110,
+          154,
+          193,
+          230
+        ],
+        "a": [
+          37,
+          76,
+          119,
+          151
+        ],
+        "concept": [
+          38,
+          89,
+          102,
+          112,
+          137,
+          156,
+          162,
+          165,
+          169,
+          198,
+          201,
+          232
+        ],
+        "environment": [
+          40
+        ],
+        "will": [
+          41,
+          216
+        ],
+        "result": [
+          42
+        ],
+        "poor": [
+          44
+        ],
+        "results": [
+          46
+        ],
+        "if": [
+          47
+        ],
+        "is": [
+          50,
+          73,
+          92
+        ],
+        "not": [
+          51,
+          123
+        ],
+        "addressed.": [
+          52
+        ],
+        "To": [
+          53
+        ],
+        "help": [
+          54
+        ],
+        "researchers": [
+          55,
+          219
+        ],
+        "identify": [
+          56
+        ],
+        "which": [
+          57,
+          121
+        ],
+        "topics": [
+          59
+        ],
+        "are": [
+          60,
+          206
+        ],
+        "significant": [
+          61
+        ],
+        "how": [
+          63
+        ],
+        "to": [
+          64,
+          97
+        ],
+        "apply": [
+          65
+        ],
+        "related": [
+          66,
+          139,
+          203
+        ],
+        "tasks,": [
+          71
+        ],
+        "it": [
+          72
+        ],
+        "necessary": [
+          74
+        ],
+        "high": [
+          77,
+          133
+        ],
+        "quality,": [
+          78
+        ],
+        "instructive": [
+          79
+        ],
+        "review": [
+          80
+        ],
+        "current": [
+          82
+        ],
+        "developments": [
+          84,
+          144,
+          225
+        ],
+        "trends": [
+          86
+        ],
+        "field": [
+          91,
+          228
+        ],
+        "conducted.": [
+          93
+        ],
+        "In": [
+          94
+        ],
+        "addition,": [
+          95
+        ],
+        "due": [
+          96
+        ],
+        "rapid": [
+          99
+        ],
+        "recent": [
+          105
+        ],
+        "years,": [
+          106
+        ],
+        "under": [
+          111,
+          155,
+          231
+        ],
+        "have": [
+          114
+        ],
+        "become": [
+          115
+        ],
+        "noticeably": [
+          116
+        ],
+        "systematic,": [
+          117
+        ],
+        "unveiling": [
+          118
+        ],
+        "framework": [
+          120,
+          152
+        ],
+        "been": [
+          124
+        ],
+        "mentioned": [
+          125
+        ],
+        "literature.": [
+          127
+        ],
+        "This": [
+          128,
+          172
+        ],
+        "paper": [
+          129,
+          173
+        ],
+        "reviews": [
+          130
+        ],
+        "over": [
+          131
+        ],
+        "130": [
+          132
+        ],
+        "quality": [
+          134
+        ],
+        "publications": [
+          135
+        ],
+        "areas,": [
+          141
+        ],
+        "analyzes": [
+          142
+        ],
+        "up-to-date": [
+          143
+        ],
+        "techniques,": [
+          148
+        ],
+        "establishes": [
+          150
+        ],
+        "including": [
+          158
+        ],
+        "three": [
+          159
+        ],
+        "main": [
+          160
+        ],
+        "components:": [
+          161
+        ],
+        "lists": [
+          174
+        ],
+        "discusses": [
+          176
+        ],
+        "10": [
+          177
+        ],
+        "popular": [
+          178
+        ],
+        "synthetic": [
+          179
+        ],
+        "datasets": [
+          180,
+          186
+        ],
+        "14": [
+          182
+        ],
+        "publicly": [
+          183
+        ],
+        "available": [
+          184
+        ],
+        "benchmark": [
+          185
+        ],
+        "used": [
+          187
+        ],
+        "evaluating": [
+          189
+        ],
+        "performance": [
+          191
+        ],
+        "algorithms": [
+          194
+        ],
+        "aiming": [
+          195
+        ],
+        "at": [
+          196
+        ],
+        "handling": [
+          197
+        ],
+        "drift.": [
+          199,
+          233
+        ],
+        "Also,": [
+          200
+        ],
+        "directions": [
+          205
+        ],
+        "covered": [
+          207
+        ],
+        "discussed.": [
+          209
+        ],
+        "By": [
+          210
+        ],
+        "providing": [
+          211
+        ],
+        "state-of-the-art": [
+          212
+        ],
+        "knowledge,": [
+          213
+        ],
+        "this": [
+          214
+        ],
+        "survey": [
+          215
+        ],
+        "directly": [
+          217
+        ],
+        "support": [
+          218
+        ],
+        "their": [
+          221
+        ],
+        "understanding": [
+          222
+        ]
+      }
+    },
+    {
+      "id": "https://openalex.org/W2143991132",
+      "doi": "https://doi.org/10.1137/1.9781611972771.42",
+      "title": "Learning from Time-Changing Data with Adaptive Windowing",
+      "publication_year": 2007,
+      "cited_by_count": 2698,
+      "authorships": [
+        {
+          "author_position": "first",
+          "author": {
+            "id": "https://openalex.org/A5080970505",
+            "display_name": "Albert Bifet",
+            "type": null,
+            "orcid": "https://orcid.org/0000-0002-8339-7773",
+            "observed_orcids": [
+              "https://orcid.org/0000-0002-8339-7773"
+            ]
+          },
+          "acted_on_behalf_of": [],
+          "institutions": [
+            {
+              "id": "https://openalex.org/I9617848",
+              "display_name": "Universitat Polit\u00e8cnica de Catalunya",
+              "ror": "https://ror.org/03mb6wj31",
+              "country_code": "ES",
+              "type": "education",
+              "lineage": [
+                "https://openalex.org/I9617848"
+              ]
+            }
+          ],
+          "countries": [
+            "ES"
+          ],
+          "is_corresponding": false,
+          "contributor_roles": [],
+          "raw_author_name": "Albert Bifet",
+          "raw_affiliation_strings": [
+            "Polytechnic University of Catalonia"
+          ],
+          "raw_orcid": null,
+          "affiliations": [
+            {
+              "raw_affiliation_string": "Polytechnic University of Catalonia",
+              "institution_ids": [
+                "https://openalex.org/I9617848"
+              ]
+            }
+          ]
+        },
+        {
+          "author_position": "last",
+          "author": {
+            "id": "https://openalex.org/A5008441213",
+            "display_name": "Ricard Gavald\u00e0",
+            "type": null,
+            "orcid": "https://orcid.org/0000-0003-4736-7179",
+            "observed_orcids": [
+              "https://orcid.org/0000-0003-4736-7179"
+            ]
+          },
+          "acted_on_behalf_of": [],
+          "institutions": [
+            {
+              "id": "https://openalex.org/I9617848",
+              "display_name": "Universitat Polit\u00e8cnica de Catalunya",
+              "ror": "https://ror.org/03mb6wj31",
+              "country_code": "ES",
+              "type": "education",
+              "lineage": [
+                "https://openalex.org/I9617848"
+              ]
+            }
+          ],
+          "countries": [
+            "ES"
+          ],
+          "is_corresponding": false,
+          "contributor_roles": [],
+          "raw_author_name": "Ricard Gavald\u00e0",
+          "raw_affiliation_strings": [
+            "Polytechnic University of Catalonia"
+          ],
+          "raw_orcid": null,
+          "affiliations": [
+            {
+              "raw_affiliation_string": "Polytechnic University of Catalonia",
+              "institution_ids": [
+                "https://openalex.org/I9617848"
+              ]
+            }
+          ]
+        }
+      ],
+      "primary_location": {
+        "id": "doi:10.1137/1.9781611972771.42",
+        "doi": "https://doi.org/10.1137/1.9781611972771.42",
+        "is_oa": false,
+        "landing_page_url": "https://doi.org/10.1137/1.9781611972771.42",
+        "pdf_url": null,
+        "source": {
+          "id": "https://openalex.org/S4306420871",
+          "display_name": "SIAM International Conference on Data Mining",
+          "issn_l": null,
+          "issn": null,
+          "is_oa": false,
+          "is_in_doaj": false,
+          "is_core": false,
+          "is_suspected_hijacked": false,
+          "listed_in": [],
+          "host_organization": null,
+          "host_organization_name": null,
+          "host_organization_lineage": [],
+          "host_organization_lineage_names": [],
+          "type": "conference"
+        },
+        "license": null,
+        "license_id": null,
+        "version": "publishedVersion",
+        "is_accepted": true,
+        "is_published": true,
+        "raw_source_name": "Proceedings of the 2007 SIAM International Conference on Data Mining",
+        "raw_type": "proceedings-article"
+      },
+      "abstract_inverted_index": {
+        "We": [
+          0,
+          23,
+          106,
+          157
+        ],
+        "present": [
+          1
+        ],
+        "a": [
+          2,
+          33,
+          62,
+          96
+        ],
+        "new": [
+          3
+        ],
+        "approach": [
+          4,
+          160
+        ],
+        "for": [
+          5,
+          64
+        ],
+        "dealing": [
+          6
+        ],
+        "with": [
+          7,
+          21,
+          112,
+          177
+        ],
+        "distribution": [
+          8
+        ],
+        "change": [
+          9,
+          43
+        ],
+        "and": [
+          10,
+          85,
+          98,
+          133,
+          163,
+          167,
+          173
+        ],
+        "concept": [
+          11
+        ],
+        "drift": [
+          12
+        ],
+        "when": [
+          13,
+          135
+        ],
+        "learning": [
+          14
+        ],
+        "from": [
+          15,
+          45,
+          58,
+          90
+        ],
+        "data": [
+          16,
+          47,
+          91,
+          165
+        ],
+        "sequences": [
+          17
+        ],
+        "that": [
+          18
+        ],
+        "may": [
+          19
+        ],
+        "vary": [
+          20
+        ],
+        "time.": [
+          22
+        ],
+        "use": [
+          24
+        ],
+        "sliding": [
+          25
+        ],
+        "windows": [
+          26
+        ],
+        "whose": [
+          27
+        ],
+        "size,": [
+          28
+        ],
+        "instead": [
+          29
+        ],
+        "of": [
+          30,
+          42,
+          75,
+          82,
+          101,
+          129,
+          151
+        ],
+        "being": [
+          31
+        ],
+        "fixed": [
+          32
+        ],
+        "priori,": [
+          34
+        ],
+        "is": [
+          35,
+          137
+        ],
+        "recomputed": [
+          36
+        ],
+        "online": [
+          37
+        ],
+        "according": [
+          38
+        ],
+        "to": [
+          39,
+          60,
+          67,
+          109,
+          124,
+          147,
+          170
+        ],
+        "the": [
+          40,
+          46,
+          49,
+          54,
+          80,
+          113,
+          126,
+          130,
+          144,
+          155
+        ],
+        "rate": [
+          41,
+          128
+        ],
+        "observed": [
+          44
+        ],
+        "in": [
+          48,
+          118,
+          154
+        ],
+        "window": [
+          50,
+          175
+        ],
+        "itself.": [
+          51
+        ],
+        "This": [
+          52
+        ],
+        "delivers": [
+          53
+        ],
+        "user": [
+          55
+        ],
+        "or": [
+          56
+        ],
+        "programmer": [
+          57
+        ],
+        "having": [
+          59
+        ],
+        "guess": [
+          61
+        ],
+        "time-scale": [
+          63
+        ],
+        "change.": [
+          65
+        ],
+        "Contrary": [
+          66
+        ],
+        "many": [
+          68
+        ],
+        "related": [
+          69
+        ],
+        "works,": [
+          70
+        ],
+        "we": [
+          71,
+          94
+        ],
+        "provide": [
+          72
+        ],
+        "rigorous": [
+          73
+        ],
+        "guarantees": [
+          74
+        ],
+        "performance,": [
+          76
+        ],
+        "as": [
+          77
+        ],
+        "bounds": [
+          78
+        ],
+        "on": [
+          79
+        ],
+        "rates": [
+          81
+        ],
+        "false": [
+          83,
+          86
+        ],
+        "positives": [
+          84
+        ],
+        "negatives.": [
+          87
+        ],
+        "Using": [
+          88
+        ],
+        "ideas": [
+          89
+        ],
+        "stream": [
+          92
+        ],
+        "algorithmics,": [
+          93
+        ],
+        "develop": [
+          95
+        ],
+        "time-": [
+          97
+        ],
+        "memory-efficient": [
+          99
+        ],
+        "version": [
+          100
+        ],
+        "this": [
+          102
+        ],
+        "algorithm,": [
+          103
+        ],
+        "called": [
+          104
+        ],
+        "ADWIN2.": [
+          105
+        ],
+        "show": [
+          107
+        ],
+        "how": [
+          108
+        ],
+        "combine": [
+          110
+        ],
+        "ADWIN2": [
+          111
+        ],
+        "Na\u00efve": [
+          114
+        ],
+        "Bayes": [
+          115
+        ],
+        "(NB)": [
+          116
+        ],
+        "predictor,": [
+          117
+        ],
+        "two": [
+          119
+        ],
+        "ways:": [
+          120
+        ],
+        "one,": [
+          121
+        ],
+        "using": [
+          122,
+          161
+        ],
+        "it": [
+          123,
+          142
+        ],
+        "monitor": [
+          125
+        ],
+        "error": [
+          127
+        ],
+        "current": [
+          131
+        ],
+        "model": [
+          132
+        ],
+        "declare": [
+          134
+        ],
+        "revision": [
+          136
+        ],
+        "necessary": [
+          138
+        ],
+        "and,": [
+          139
+        ],
+        "two,": [
+          140
+        ],
+        "putting": [
+          141
+        ],
+        "inside": [
+          143
+        ],
+        "NB": [
+          145
+        ],
+        "predictor": [
+          146
+        ],
+        "maintain": [
+          148
+        ],
+        "up-to-date": [
+          149
+        ],
+        "estimations": [
+          150
+        ],
+        "conditional": [
+          152
+        ],
+        "probabilities": [
+          153
+        ],
+        "data.": [
+          156
+        ],
+        "test": [
+          158
+        ],
+        "our": [
+          159
+        ],
+        "synthetic": [
+          162
+        ],
+        "real": [
+          164
+        ],
+        "streams": [
+          166
+        ],
+        "compare": [
+          168
+        ],
+        "them": [
+          169
+        ],
+        "both": [
+          171
+        ],
+        "fixed-size": [
+          172
+        ],
+        "variable-size": [
+          174
+        ],
+        "strategies": [
+          176
+        ],
+        "good": [
+          178
+        ],
+        "results.": [
+          179
+        ]
+      }
+    },
+    {
+      "id": "https://openalex.org/W2787957674",
+      "doi": "https://doi.org/10.14722/ndss.2018.23204",
+      "title": "Kitsune: An Ensemble of Autoencoders for Online Network Intrusion Detection",
+      "publication_year": 2018,
+      "cited_by_count": 2215,
+      "authorships": [
+        {
+          "author_position": "first",
+          "author": {
+            "id": "https://openalex.org/A5047995605",
+            "display_name": "Yisroel Mirsky",
+            "type": null,
+            "orcid": "https://orcid.org/0000-0001-6367-2734",
+            "observed_orcids": [
+              "https://orcid.org/0000-0001-6367-2734"
+            ]
+          },
+          "acted_on_behalf_of": [],
+          "institutions": [
+            {
+              "id": "https://openalex.org/I124227911",
+              "display_name": "Ben-Gurion University of the Negev",
+              "ror": "https://ror.org/05tkyf982",
+              "country_code": "IL",
+              "type": "education",
+              "lineage": [
+                "https://openalex.org/I124227911"
+              ]
+            }
+          ],
+          "countries": [
+            "IL"
+          ],
+          "is_corresponding": false,
+          "contributor_roles": [],
+          "raw_author_name": "Yisroel Mirsky",
+          "raw_affiliation_strings": [
+            "Ben-Gurion University of the Negev",
+            "Ben-Gurion University of the Negev, Beersheba, Israel"
+          ],
+          "raw_orcid": null,
+          "affiliations": [
+            {
+              "raw_affiliation_string": "Ben-Gurion University of the Negev",
+              "institution_ids": [
+                "https://openalex.org/I124227911"
+              ]
+            },
+            {
+              "raw_affiliation_string": "Ben-Gurion University of the Negev, Beersheba, Israel",
+              "institution_ids": [
+                "https://openalex.org/I124227911"
+              ]
+            }
+          ]
+        },
+        {
+          "author_position": "middle",
+          "author": {
+            "id": "https://openalex.org/A5046970578",
+            "display_name": "Tomer Doitshman",
+            "type": null,
+            "orcid": "https://orcid.org/0009-0004-7387-7599",
+            "observed_orcids": [
+              "https://orcid.org/0009-0004-7387-7599"
+            ]
+          },
+          "acted_on_behalf_of": [],
+          "institutions": [
+            {
+              "id": "https://openalex.org/I124227911",
+              "display_name": "Ben-Gurion University of the Negev",
+              "ror": "https://ror.org/05tkyf982",
+              "country_code": "IL",
+              "type": "education",
+              "lineage": [
+                "https://openalex.org/I124227911"
+              ]
+            }
+          ],
+          "countries": [
+            "IL"
+          ],
+          "is_corresponding": false,
+          "contributor_roles": [],
+          "raw_author_name": "Tomer Doitshman",
+          "raw_affiliation_strings": [
+            "Ben-Gurion University of the Negev"
+          ],
+          "raw_orcid": null,
+          "affiliations": [
+            {
+              "raw_affiliation_string": "Ben-Gurion University of the Negev",
+              "institution_ids": [
+                "https://openalex.org/I124227911"
+              ]
+            }
+          ]
+        },
+        {
+          "author_position": "middle",
+          "author": {
+            "id": "https://openalex.org/A5072913672",
+            "display_name": "Yuval Elovici",
+            "type": null,
+            "orcid": "https://orcid.org/0000-0002-9641-128X",
+            "observed_orcids": [
+              "https://orcid.org/0000-0002-9641-128X"
+            ]
+          },
+          "acted_on_behalf_of": [],
+          "institutions": [
+            {
+              "id": "https://openalex.org/I124227911",
+              "display_name": "Ben-Gurion University of the Negev",
+              "ror": "https://ror.org/05tkyf982",
+              "country_code": "IL",
+              "type": "education",
+              "lineage": [
+                "https://openalex.org/I124227911"
+              ]
+            },
+            {
+              "id": "https://openalex.org/I152815399",
+              "display_name": "Singapore University of Technology and Design",
+              "ror": "https://ror.org/05j6fvn87",
+              "country_code": "SG",
+              "type": "education",
+              "lineage": [
+                "https://openalex.org/I152815399"
+              ]
+            }
+          ],
+          "countries": [
+            "IL",
+            "SG"
+          ],
+          "is_corresponding": false,
+          "contributor_roles": [],
+          "raw_author_name": "Yuval Elovici",
+          "raw_affiliation_strings": [
+            "Ben-Gurion University of the Negev",
+            "Singapore University of Technology and Design, Singapore, Singapore"
+          ],
+          "raw_orcid": null,
+          "affiliations": [
+            {
+              "raw_affiliation_string": "Ben-Gurion University of the Negev",
+              "institution_ids": [
+                "https://openalex.org/I124227911"
+              ]
+            },
+            {
+              "raw_affiliation_string": "Singapore University of Technology and Design, Singapore, Singapore",
+              "institution_ids": [
+                "https://openalex.org/I152815399"
+              ]
+            }
+          ]
+        },
+        {
+          "author_position": "last",
+          "author": {
+            "id": "https://openalex.org/A5002391103",
+            "display_name": "Asaf Shabtai",
+            "type": null,
+            "orcid": "https://orcid.org/0000-0003-0630-4059",
+            "observed_orcids": [
+              "https://orcid.org/0000-0003-0630-4059"
+            ]
+          },
+          "acted_on_behalf_of": [],
+          "institutions": [
+            {
+              "id": "https://openalex.org/I124227911",
+              "display_name": "Ben-Gurion University of the Negev",
+              "ror": "https://ror.org/05tkyf982",
+              "country_code": "IL",
+              "type": "education",
+              "lineage": [
+                "https://openalex.org/I124227911"
+              ]
+            }
+          ],
+          "countries": [
+            "IL"
+          ],
+          "is_corresponding": false,
+          "contributor_roles": [],
+          "raw_author_name": "Asaf Shabtai",
+          "raw_affiliation_strings": [
+            "Ben-Gurion University of the Negev",
+            "Ben-Gurion University of the Negev, Beersheba, Israel"
+          ],
+          "raw_orcid": null,
+          "affiliations": [
+            {
+              "raw_affiliation_string": "Ben-Gurion University of the Negev",
+              "institution_ids": [
+                "https://openalex.org/I124227911"
+              ]
+            },
+            {
+              "raw_affiliation_string": "Ben-Gurion University of the Negev, Beersheba, Israel",
+              "institution_ids": [
+                "https://openalex.org/I124227911"
+              ]
+            }
+          ]
+        }
+      ],
+      "primary_location": {
+        "id": "doi:10.14722/ndss.2018.23204",
+        "doi": "https://doi.org/10.14722/ndss.2018.23204",
+        "is_oa": true,
+        "landing_page_url": "https://doi.org/10.14722/ndss.2018.23204",
+        "pdf_url": "https://doi.org/10.14722/ndss.2018.23204",
+        "source": {
+          "id": "https://openalex.org/S4306420590",
+          "display_name": "Network and Distributed System Security Symposium",
+          "issn_l": null,
+          "issn": null,
+          "is_oa": false,
+          "is_in_doaj": false,
+          "is_core": false,
+          "is_suspected_hijacked": false,
+          "listed_in": [],
+          "host_organization": null,
+          "host_organization_name": null,
+          "host_organization_lineage": [],
+          "host_organization_lineage_names": [],
+          "type": "conference"
+        },
+        "license": null,
+        "license_id": null,
+        "version": "publishedVersion",
+        "is_accepted": true,
+        "is_published": true,
+        "raw_source_name": "Proceedings 2018 Network and Distributed System Security Symposium",
+        "raw_type": "proceedings-article"
+      },
+      "abstract_inverted_index": {
+        "Neural": [
+          0
+        ],
+        "networks": [
+          1,
+          40,
+          148
+        ],
+        "have": [
+          2,
+          65
+        ],
+        "become": [
+          3
+        ],
+        "an": [
+          4,
+          60,
+          94,
+          135,
+          144
+        ],
+        "increasingly": [
+          5
+        ],
+        "popular": [
+          6
+        ],
+        "solution": [
+          7,
+          26
+        ],
+        "for": [
+          8,
+          27
+        ],
+        "network": [
+          9,
+          33,
+          51,
+          84,
+          99,
+          175
+        ],
+        "intrusion": [
+          10
+        ],
+        "detection": [
+          11
+        ],
+        "systems": [
+          12
+        ],
+        "(NIDS).": [
+          13
+        ],
+        "Their": [
+          14
+        ],
+        "capability": [
+          15
+        ],
+        "of": [
+          16,
+          38,
+          44,
+          146,
+          173
+        ],
+        "learning": [
+          17
+        ],
+        "complex": [
+          18
+        ],
+        "patterns": [
+          19,
+          172
+        ],
+        "and": [
+          20,
+          32,
+          53,
+          73,
+          101,
+          118,
+          133,
+          156,
+          207
+        ],
+        "behaviors": [
+          21
+        ],
+        "make": [
+          22
+        ],
+        "them": [
+          23
+        ],
+        "a": [
+          24,
+          36,
+          89,
+          116,
+          164,
+          187,
+          196,
+          205
+        ],
+        "suitable": [
+          25
+        ],
+        "differentiating": [
+          28
+        ],
+        "between": [
+          29,
+          154
+        ],
+        "normal": [
+          30,
+          155
+        ],
+        "traffic": [
+          31,
+          100,
+          158
+        ],
+        "attacks.": [
+          34
+        ],
+        "However,": [
+          35
+        ],
+        "drawback": [
+          37
+        ],
+        "neural": [
+          39,
+          83,
+          147
+        ],
+        "is": [
+          41,
+          161
+        ],
+        "the": [
+          42,
+          66,
+          81,
+          98,
+          103,
+          128,
+          171
+        ],
+        "amount": [
+          43
+        ],
+        "resources": [
+          45
+        ],
+        "needed": [
+          46
+        ],
+        "to": [
+          47,
+          71,
+          108,
+          124,
+          151,
+          190
+        ],
+        "train": [
+          48,
+          72
+        ],
+        "them.": [
+          49
+        ],
+        "Many": [
+          50
+        ],
+        "gateways": [
+          52
+        ],
+        "routers": [
+          54
+        ],
+        "devices,": [
+          55
+        ],
+        "which": [
+          56,
+          121,
+          168
+        ],
+        "could": [
+          57
+        ],
+        "potentially": [
+          58
+        ],
+        "host": [
+          59
+        ],
+        "NIDS,": [
+          61
+        ],
+        "simply": [
+          62
+        ],
+        "do": [
+          63
+        ],
+        "not": [
+          64
+        ],
+        "memory": [
+          67
+        ],
+        "or": [
+          68
+        ],
+        "processing": [
+          69
+        ],
+        "power": [
+          70
+        ],
+        "sometimes": [
+          74
+        ],
+        "even": [
+          75,
+          194
+        ],
+        "execute": [
+          76
+        ],
+        "such": [
+          77
+        ],
+        "models.": [
+          78
+        ],
+        "More": [
+          79
+        ],
+        "importantly,": [
+          80
+        ],
+        "existing": [
+          82
+        ],
+        "solutions": [
+          85
+        ],
+        "are": [
+          86
+        ],
+        "trained": [
+          87
+        ],
+        "in": [
+          88,
+          134
+        ],
+        "supervised": [
+          90
+        ],
+        "manner.": [
+          91,
+          138
+        ],
+        "Meaning": [
+          92
+        ],
+        "that": [
+          93,
+          180,
+          201
+        ],
+        "expert": [
+          95
+        ],
+        "must": [
+          96
+        ],
+        "label": [
+          97
+        ],
+        "update": [
+          102
+        ],
+        "model": [
+          104
+        ],
+        "manually": [
+          105
+        ],
+        "from": [
+          106
+        ],
+        "time": [
+          107
+        ],
+        "time.": [
+          109
+        ],
+        "In": [
+          110
+        ],
+        "this": [
+          111
+        ],
+        "paper,": [
+          112
+        ],
+        "we": [
+          113
+        ],
+        "present": [
+          114
+        ],
+        "Kitsune:": [
+          115
+        ],
+        "plug": [
+          117
+        ],
+        "play": [
+          119
+        ],
+        "NIDS": [
+          120
+        ],
+        "can": [
+          122,
+          182,
+          203
+        ],
+        "learn": [
+          123
+        ],
+        "detect": [
+          125,
+          183
+        ],
+        "attacks": [
+          126,
+          185
+        ],
+        "on": [
+          127,
+          195
+        ],
+        "local": [
+          129
+        ],
+        "network,": [
+          130
+        ],
+        "without": [
+          131
+        ],
+        "supervision,": [
+          132
+        ],
+        "efficient": [
+          136
+        ],
+        "online": [
+          137
+        ],
+        "Kitsune's": [
+          139
+        ],
+        "core": [
+          140
+        ],
+        "algorithm": [
+          141
+        ],
+        "(KitNET)": [
+          142
+        ],
+        "uses": [
+          143
+        ],
+        "ensemble": [
+          145
+        ],
+        "called": [
+          149
+        ],
+        "autoencoders": [
+          150
+        ],
+        "collectively": [
+          152
+        ],
+        "differentiate": [
+          153
+        ],
+        "abnormal": [
+          157
+        ],
+        "patterns.": [
+          159
+        ],
+        "KitNET": [
+          160
+        ],
+        "supported": [
+          162
+        ],
+        "by": [
+          163
+        ],
+        "feature": [
+          165
+        ],
+        "extraction": [
+          166
+        ],
+        "framework": [
+          167
+        ],
+        "efficiently": [
+          169
+        ],
+        "tracks": [
+          170
+        ],
+        "every": [
+          174
+        ],
+        "channel.": [
+          176
+        ],
+        "Our": [
+          177
+        ],
+        "evaluations": [
+          178
+        ],
+        "show": [
+          179
+        ],
+        "Kitsune": [
+          181,
+          202
+        ],
+        "various": [
+          184
+        ],
+        "with": [
+          186
+        ],
+        "performance": [
+          188
+        ],
+        "comparable": [
+          189
+        ],
+        "offline": [
+          191
+        ],
+        "anomaly": [
+          192
+        ],
+        "detectors,": [
+          193
+        ],
+        "Raspberry": [
+          197
+        ],
+        "PI.": [
+          198
+        ],
+        "This": [
+          199
+        ],
+        "demonstrates": [
+          200
+        ],
+        "be": [
+          204
+        ],
+        "practical": [
+          206
+        ],
+        "economic": [
+          208
+        ],
+        "NIDS.": [
+          209
+        ]
+      }
+    },
+    {
+      "id": "https://openalex.org/W4402035331",
+      "doi": "https://doi.org/10.1016/j.iot.2024.101351",
+      "title": "CICIoMT2024: A benchmark dataset for multi-protocol security assessment in IoMT",
+      "publication_year": 2024,
+      "cited_by_count": 399,
+      "authorships": [
+        {
+          "author_position": "first",
+          "author": {
+            "id": "https://openalex.org/A5052766937",
+            "display_name": "Sajjad Dadkhah",
+            "type": null,
+            "orcid": "https://orcid.org/0000-0002-5582-0255",
+            "observed_orcids": [
+              "https://orcid.org/0000-0002-5582-0255"
+            ]
+          },
+          "acted_on_behalf_of": [],
+          "institutions": [
+            {
+              "id": "https://openalex.org/I106938459",
+              "display_name": "University of New Brunswick",
+              "ror": "https://ror.org/05nkf0n29",
+              "country_code": "CA",
+              "type": "education",
+              "lineage": [
+                "https://openalex.org/I106938459"
+              ]
+            },
+            {
+              "id": "https://openalex.org/I4405258595",
+              "display_name": "Canadian Institute for Cybersecurity",
+              "ror": "https://ror.org/00yhsjs55",
+              "country_code": "CA",
+              "type": "facility",
+              "lineage": [
+                "https://openalex.org/I106938459",
+                "https://openalex.org/I4405258595"
+              ]
+            }
+          ],
+          "countries": [
+            "CA"
+          ],
+          "is_corresponding": true,
+          "contributor_roles": [],
+          "raw_author_name": "Sajjad Dadkhah",
+          "raw_affiliation_strings": [
+            "Canadian Institute for Cybersecurity - University of New Brunswick (UNB), Fredericton, New Brunswick, Canada"
+          ],
+          "raw_orcid": "https://orcid.org/0000-0002-5582-0255",
+          "affiliations": [
+            {
+              "raw_affiliation_string": "Canadian Institute for Cybersecurity - University of New Brunswick (UNB), Fredericton, New Brunswick, Canada",
+              "institution_ids": [
+                "https://openalex.org/I106938459",
+                "https://openalex.org/I4405258595"
+              ]
+            }
+          ]
+        },
+        {
+          "author_position": "middle",
+          "author": {
+            "id": "https://openalex.org/A5049169545",
+            "display_name": "Euclides Carlos Pinto Neto",
+            "type": null,
+            "orcid": "https://orcid.org/0000-0002-1241-6391",
+            "observed_orcids": [
+              "https://orcid.org/0000-0002-1241-6391"
+            ]
+          },
+          "acted_on_behalf_of": [],
+          "institutions": [
+            {
+              "id": "https://openalex.org/I106938459",
+              "display_name": "University of New Brunswick",
+              "ror": "https://ror.org/05nkf0n29",
+              "country_code": "CA",
+              "type": "education",
+              "lineage": [
+                "https://openalex.org/I106938459"
+              ]
+            },
+            {
+              "id": "https://openalex.org/I4405258595",
+              "display_name": "Canadian Institute for Cybersecurity",
+              "ror": "https://ror.org/00yhsjs55",
+              "country_code": "CA",
+              "type": "facility",
+              "lineage": [
+                "https://openalex.org/I106938459",
+                "https://openalex.org/I4405258595"
+              ]
+            }
+          ],
+          "countries": [
+            "CA"
+          ],
+          "is_corresponding": false,
+          "contributor_roles": [],
+          "raw_author_name": "Euclides Carlos Pinto Neto",
+          "raw_affiliation_strings": [
+            "Canadian Institute for Cybersecurity - University of New Brunswick (UNB), Fredericton, New Brunswick, Canada"
+          ],
+          "raw_orcid": null,
+          "affiliations": [
+            {
+              "raw_affiliation_string": "Canadian Institute for Cybersecurity - University of New Brunswick (UNB), Fredericton, New Brunswick, Canada",
+              "institution_ids": [
+                "https://openalex.org/I106938459",
+                "https://openalex.org/I4405258595"
+              ]
+            }
+          ]
+        },
+        {
+          "author_position": "middle",
+          "author": {
+            "id": "https://openalex.org/A5103052063",
+            "display_name": "Raphael Ferreira",
+            "type": null,
+            "orcid": "https://orcid.org/0009-0004-9692-8862",
+            "observed_orcids": [
+              "https://orcid.org/0009-0004-9692-8862"
+            ]
+          },
+          "acted_on_behalf_of": [],
+          "institutions": [
+            {
+              "id": "https://openalex.org/I106938459",
+              "display_name": "University of New Brunswick",
+              "ror": "https://ror.org/05nkf0n29",
+              "country_code": "CA",
+              "type": "education",
+              "lineage": [
+                "https://openalex.org/I106938459"
+              ]
+            },
+            {
+              "id": "https://openalex.org/I4405258595",
+              "display_name": "Canadian Institute for Cybersecurity",
+              "ror": "https://ror.org/00yhsjs55",
+              "country_code": "CA",
+              "type": "facility",
+              "lineage": [
+                "https://openalex.org/I106938459",
+                "https://openalex.org/I4405258595"
+              ]
+            }
+          ],
+          "countries": [
+            "CA"
+          ],
+          "is_corresponding": false,
+          "contributor_roles": [],
+          "raw_author_name": "Raphael Ferreira",
+          "raw_affiliation_strings": [
+            "Canadian Institute for Cybersecurity - University of New Brunswick (UNB), Fredericton, New Brunswick, Canada"
+          ],
+          "raw_orcid": null,
+          "affiliations": [
+            {
+              "raw_affiliation_string": "Canadian Institute for Cybersecurity - University of New Brunswick (UNB), Fredericton, New Brunswick, Canada",
+              "institution_ids": [
+                "https://openalex.org/I106938459",
+                "https://openalex.org/I4405258595"
+              ]
+            }
+          ]
+        },
+        {
+          "author_position": "middle",
+          "author": {
+            "id": "https://openalex.org/A5093816362",
+            "display_name": "Reginald Chukwuka Molokwu",
+            "type": null,
+            "orcid": null,
+            "observed_orcids": []
+          },
+          "acted_on_behalf_of": [],
+          "institutions": [
+            {
+              "id": "https://openalex.org/I106938459",
+              "display_name": "University of New Brunswick",
+              "ror": "https://ror.org/05nkf0n29",
+              "country_code": "CA",
+              "type": "education",
+              "lineage": [
+                "https://openalex.org/I106938459"
+              ]
+            },
+            {
+              "id": "https://openalex.org/I4405258595",
+              "display_name": "Canadian Institute for Cybersecurity",
+              "ror": "https://ror.org/00yhsjs55",
+              "country_code": "CA",
+              "type": "facility",
+              "lineage": [
+                "https://openalex.org/I106938459",
+                "https://openalex.org/I4405258595"
+              ]
+            }
+          ],
+          "countries": [
+            "CA"
+          ],
+          "is_corresponding": false,
+          "contributor_roles": [],
+          "raw_author_name": "Reginald Chukwuka Molokwu",
+          "raw_affiliation_strings": [
+            "Canadian Institute for Cybersecurity - University of New Brunswick (UNB), Fredericton, New Brunswick, Canada"
+          ],
+          "raw_orcid": null,
+          "affiliations": [
+            {
+              "raw_affiliation_string": "Canadian Institute for Cybersecurity - University of New Brunswick (UNB), Fredericton, New Brunswick, Canada",
+              "institution_ids": [
+                "https://openalex.org/I106938459",
+                "https://openalex.org/I4405258595"
+              ]
+            }
+          ]
+        },
+        {
+          "author_position": "middle",
+          "author": {
+            "id": "https://openalex.org/A5083385136",
+            "display_name": "Somayeh Sadeghi",
+            "type": null,
+            "orcid": "https://orcid.org/0000-0003-2264-5662",
+            "observed_orcids": [
+              "https://orcid.org/0000-0003-2264-5662"
+            ]
+          },
+          "acted_on_behalf_of": [],
+          "institutions": [
+            {
+              "id": "https://openalex.org/I106938459",
+              "display_name": "University of New Brunswick",
+              "ror": "https://ror.org/05nkf0n29",
+              "country_code": "CA",
+              "type": "education",
+              "lineage": [
+                "https://openalex.org/I106938459"
+              ]
+            },
+            {
+              "id": "https://openalex.org/I4405258595",
+              "display_name": "Canadian Institute for Cybersecurity",
+              "ror": "https://ror.org/00yhsjs55",
+              "country_code": "CA",
+              "type": "facility",
+              "lineage": [
+                "https://openalex.org/I106938459",
+                "https://openalex.org/I4405258595"
+              ]
+            }
+          ],
+          "countries": [
+            "CA"
+          ],
+          "is_corresponding": false,
+          "contributor_roles": [],
+          "raw_author_name": "Somayeh Sadeghi",
+          "raw_affiliation_strings": [
+            "Canadian Institute for Cybersecurity - University of New Brunswick (UNB), Fredericton, New Brunswick, Canada"
+          ],
+          "raw_orcid": null,
+          "affiliations": [
+            {
+              "raw_affiliation_string": "Canadian Institute for Cybersecurity - University of New Brunswick (UNB), Fredericton, New Brunswick, Canada",
+              "institution_ids": [
+                "https://openalex.org/I106938459",
+                "https://openalex.org/I4405258595"
+              ]
+            }
+          ]
+        },
+        {
+          "author_position": "last",
+          "author": {
+            "id": "https://openalex.org/A5034685391",
+            "display_name": "Ali Akbar Ghorbani",
+            "type": null,
+            "orcid": "https://orcid.org/0000-0001-9189-6268",
+            "observed_orcids": [
+              "https://orcid.org/0000-0001-9189-6268",
+              "https://orcid.org/0000-0001-7564-6998",
+              "https://orcid.org/0000-0002-1645-6008"
+            ]
+          },
+          "acted_on_behalf_of": [],
+          "institutions": [
+            {
+              "id": "https://openalex.org/I106938459",
+              "display_name": "University of New Brunswick",
+              "ror": "https://ror.org/05nkf0n29",
+              "country_code": "CA",
+              "type": "education",
+              "lineage": [
+                "https://openalex.org/I106938459"
+              ]
+            },
+            {
+              "id": "https://openalex.org/I4405258595",
+              "display_name": "Canadian Institute for Cybersecurity",
+              "ror": "https://ror.org/00yhsjs55",
+              "country_code": "CA",
+              "type": "facility",
+              "lineage": [
+                "https://openalex.org/I106938459",
+                "https://openalex.org/I4405258595"
+              ]
+            }
+          ],
+          "countries": [
+            "CA"
+          ],
+          "is_corresponding": false,
+          "contributor_roles": [],
+          "raw_author_name": "Ali A. Ghorbani",
+          "raw_affiliation_strings": [
+            "Canadian Institute for Cybersecurity - University of New Brunswick (UNB), Fredericton, New Brunswick, Canada"
+          ],
+          "raw_orcid": null,
+          "affiliations": [
+            {
+              "raw_affiliation_string": "Canadian Institute for Cybersecurity - University of New Brunswick (UNB), Fredericton, New Brunswick, Canada",
+              "institution_ids": [
+                "https://openalex.org/I106938459",
+                "https://openalex.org/I4405258595"
+              ]
+            }
+          ]
+        }
+      ],
+      "primary_location": {
+        "id": "doi:10.1016/j.iot.2024.101351",
+        "doi": "https://doi.org/10.1016/j.iot.2024.101351",
+        "is_oa": true,
+        "landing_page_url": "https://doi.org/10.1016/j.iot.2024.101351",
+        "pdf_url": null,
+        "source": {
+          "id": "https://openalex.org/S4210174276",
+          "display_name": "Internet of Things",
+          "issn_l": "2542-6605",
+          "issn": [
+            "2542-6605",
+            "2543-1536"
+          ],
+          "is_oa": false,
+          "is_in_doaj": false,
+          "is_core": true,
+          "is_suspected_hijacked": false,
+          "listed_in": [
+            "cwts-core",
+            "dongbi-d",
+            "jufo-1",
+            "norway-1",
+            "poland-20",
+            "russia-white-list-1"
+          ],
+          "host_organization": "https://openalex.org/P4310320990",
+          "host_organization_name": "Elsevier BV",
+          "host_organization_lineage": [
+            "https://openalex.org/P4310320990"
+          ],
+          "host_organization_lineage_names": [
+            "Elsevier BV"
+          ],
+          "type": "journal"
+        },
+        "license": "cc-by-nc-nd",
+        "license_id": "https://openalex.org/licenses/cc-by-nc-nd",
+        "version": "publishedVersion",
+        "is_accepted": true,
+        "is_published": true,
+        "raw_source_name": "Internet of Things",
+        "raw_type": "journal-article"
+      },
+      "abstract_inverted_index": {
+        "The": [
+          0,
+          41,
+          154,
+          210
+        ],
+        "Internet": [
+          1,
+          16
+        ],
+        "of": [
+          2,
+          17,
+          46,
+          86,
+          92,
+          97,
+          194,
+          241
+        ],
+        "Things": [
+          3,
+          19
+        ],
+        "(IoT)": [
+          4
+        ],
+        "is": [
+          5
+        ],
+        "increasingly": [
+          6
+        ],
+        "integrated": [
+          7
+        ],
+        "into": [
+          8,
+          157
+        ],
+        "daily": [
+          9
+        ],
+        "life,": [
+          10
+        ],
+        "particularly": [
+          11
+        ],
+        "in": [
+          12,
+          180,
+          243
+        ],
+        "healthcare,": [
+          13,
+          244
+        ],
+        "through": [
+          14,
+          202
+        ],
+        "the": [
+          15,
+          192,
+          216,
+          238
+        ],
+        "Medical": [
+          18
+        ],
+        "(IoMT).": [
+          20
+        ],
+        "IoMT": [
+          21,
+          47,
+          78,
+          107,
+          123,
+          195,
+          226,
+          232,
+          248
+        ],
+        "devices": [
+          22,
+          127,
+          196
+        ],
+        "support": [
+          23
+        ],
+        "services": [
+          24
+        ],
+        "like": [
+          25,
+          135
+        ],
+        "continuous": [
+          26
+        ],
+        "health": [
+          27
+        ],
+        "monitoring": [
+          28
+        ],
+        "but": [
+          29
+        ],
+        "raise": [
+          30
+        ],
+        "significant": [
+          31
+        ],
+        "cybersecurity": [
+          32,
+          242
+        ],
+        "concerns": [
+          33
+        ],
+        "due": [
+          34
+        ],
+        "to": [
+          35,
+          38,
+          53,
+          63,
+          113,
+          170,
+          200,
+          206,
+          237
+        ],
+        "their": [
+          36
+        ],
+        "vulnerability": [
+          37
+        ],
+        "various": [
+          39,
+          222
+        ],
+        "attacks.": [
+          40
+        ],
+        "complexity": [
+          42
+        ],
+        "and": [
+          43,
+          56,
+          66,
+          94,
+          111,
+          130,
+          138,
+          147,
+          166,
+          235
+        ],
+        "data": [
+          44,
+          152
+        ],
+        "volume": [
+          45
+        ],
+        "network": [
+          48,
+          144,
+          198
+        ],
+        "traffic": [
+          49,
+          145
+        ],
+        "requires": [
+          50
+        ],
+        "advanced": [
+          51
+        ],
+        "methods": [
+          52,
+          223
+        ],
+        "enhance": [
+          54
+        ],
+        "security": [
+          55,
+          79,
+          108,
+          233
+        ],
+        "reliability.": [
+          57
+        ],
+        "Machine": [
+          58
+        ],
+        "Learning": [
+          59
+        ],
+        "(ML)": [
+          60
+        ],
+        "offers": [
+          61
+        ],
+        "techniques": [
+          62
+        ],
+        "detect,": [
+          64
+        ],
+        "prevent,": [
+          65
+        ],
+        "mitigate": [
+          67
+        ],
+        "cyberattacks.": [
+          68,
+          227
+        ],
+        "However,": [
+          69
+        ],
+        "existing": [
+          70,
+          176
+        ],
+        "benchmark": [
+          71,
+          104
+        ],
+        "datasets": [
+          72
+        ],
+        "lack": [
+          73,
+          96
+        ],
+        "essential": [
+          74
+        ],
+        "features": [
+          75
+        ],
+        "for": [
+          76,
+          106
+        ],
+        "robust": [
+          77
+        ],
+        "solutions,": [
+          80
+        ],
+        "such": [
+          81
+        ],
+        "as": [
+          82
+        ],
+        "a": [
+          83,
+          89,
+          95,
+          102,
+          148,
+          172
+        ],
+        "reduced": [
+          84
+        ],
+        "number": [
+          85
+        ],
+        "real": [
+          87,
+          129
+        ],
+        "devices,": [
+          88
+        ],
+        "limited": [
+          90
+        ],
+        "variety": [
+          91
+        ],
+        "attacks,": [
+          93,
+          189
+        ],
+        "extensive": [
+          98
+        ],
+        "profiling.": [
+          99
+        ],
+        "We": [
+          100,
+          117,
+          168
+        ],
+        "propose": [
+          101
+        ],
+        "realistic": [
+          103
+        ],
+        "dataset": [
+          105,
+          218
+        ],
+        "solutions": [
+          109,
+          234
+        ],
+        "development": [
+          110
+        ],
+        "evaluation": [
+          112
+        ],
+        "address": [
+          114
+        ],
+        "these": [
+          115
+        ],
+        "gaps.": [
+          116
+        ],
+        "executed": [
+          118
+        ],
+        "18": [
+          119
+        ],
+        "attacks": [
+          120,
+          155
+        ],
+        "on": [
+          121,
+          215
+        ],
+        "an": [
+          122
+        ],
+        "testbed": [
+          124
+        ],
+        "with": [
+          125
+        ],
+        "40": [
+          126
+        ],
+        "(25": [
+          128
+        ],
+        "15": [
+          131
+        ],
+        "simulated),": [
+          132
+        ],
+        "using": [
+          133,
+          185
+        ],
+        "protocols": [
+          134
+        ],
+        "Wi-Fi,": [
+          136
+        ],
+        "MQTT,": [
+          137,
+          165
+        ],
+        "Bluetooth.": [
+          139
+        ],
+        "Supporting": [
+          140
+        ],
+        "technologies,": [
+          141
+        ],
+        "including": [
+          142
+        ],
+        "dedicated": [
+          143
+        ],
+        "collectors": [
+          146
+        ],
+        "Faraday": [
+          149
+        ],
+        "Cage,": [
+          150
+        ],
+        "ensured": [
+          151
+        ],
+        "quality.": [
+          153
+        ],
+        "fall": [
+          156
+        ],
+        "five": [
+          158
+        ],
+        "categories:": [
+          159
+        ],
+        "DDoS": [
+          160
+        ],
+        ",": [
+          161,
+          163
+        ],
+        "DoS": [
+          162
+        ],
+        "Recon,": [
+          164
+        ],
+        "spoofing.": [
+          167
+        ],
+        "aim": [
+          169
+        ],
+        "establish": [
+          171
+        ],
+        "baseline": [
+          173
+        ],
+        "that": [
+          174,
+          221
+        ],
+        "complements": [
+          175
+        ],
+        "datasets,": [
+          177
+        ],
+        "aiding": [
+          178
+        ],
+        "researchers": [
+          179
+        ],
+        "creating": [
+          181
+        ],
+        "secure": [
+          182
+        ],
+        "healthcare": [
+          183
+        ],
+        "systems": [
+          184
+        ],
+        "ML.": [
+          186
+        ],
+        "Beyond": [
+          187
+        ],
+        "simulating": [
+          188
+        ],
+        "we": [
+          190
+        ],
+        "capture": [
+          191
+        ],
+        "lifecycle": [
+          193
+        ],
+        "from": [
+          197
+        ],
+        "entry": [
+          199
+        ],
+        "exit": [
+          201
+        ],
+        "profiling,": [
+          203
+        ],
+        "allowing": [
+          204
+        ],
+        "classifiers": [
+          205
+        ],
+        "identify": [
+          207
+        ],
+        "device": [
+          208,
+          249
+        ],
+        "anomalies.": [
+          209
+        ],
+        "resulting": [
+          211
+        ],
+        "CICIoMT2024": [
+          212
+        ],
+        "dataset,": [
+          213
+        ],
+        "published": [
+          214
+        ],
+        "CIC": [
+          217
+        ],
+        "page,": [
+          219
+        ],
+        "demonstrates": [
+          220
+        ],
+        "can": [
+          224
+        ],
+        "classify": [
+          225
+        ],
+        "This": [
+          228
+        ],
+        "effort": [
+          229
+        ],
+        "supports": [
+          230
+        ],
+        "new": [
+          231
+        ],
+        "contributes": [
+          236
+        ],
+        "broader": [
+          239
+        ],
+        "field": [
+          240
+        ],
+        "ensuring": [
+          245
+        ],
+        "more": [
+          246
+        ],
+        "reliable": [
+          247
+        ],
+        "deployment.": [
+          250
+        ]
+      }
+    },
+    {
+      "id": "https://openalex.org/W7104590430",
+      "doi": "https://doi.org/10.1109/access.2025.3630753",
+      "title": "A Hybrid Lightweight Deep Learning-Based Intrusion Detection Approach in IoT Utilizing Feature Selection & Explainable Artificial Intelligence",
+      "publication_year": 2025,
+      "cited_by_count": 24,
+      "authorships": [
+        {
+          "author_position": "first",
+          "author": {
+            "id": "https://openalex.org/A5056859886",
+            "display_name": "Ahwar Khan",
+            "type": null,
+            "orcid": "https://orcid.org/0009-0002-9502-8235",
+            "observed_orcids": [
+              "https://orcid.org/0009-0002-9502-8235"
+            ]
+          },
+          "acted_on_behalf_of": [],
+          "institutions": [
+            {
+              "id": "https://openalex.org/I171210897",
+              "display_name": "Aligarh Muslim University",
+              "ror": "https://ror.org/03kw9gc02",
+              "country_code": "IN",
+              "type": "education",
+              "lineage": [
+                "https://openalex.org/I171210897"
+              ]
+            }
+          ],
+          "countries": [
+            "IN"
+          ],
+          "is_corresponding": false,
+          "contributor_roles": [],
+          "raw_author_name": "Ahwar Khan",
+          "raw_affiliation_strings": [
+            "Department of Computer Science, Aligarh Muslim University, Aligarh, Uttar Pradesh, India"
+          ],
+          "raw_orcid": "https://orcid.org/0009-0002-9502-8235",
+          "affiliations": [
+            {
+              "raw_affiliation_string": "Department of Computer Science, Aligarh Muslim University, Aligarh, Uttar Pradesh, India",
+              "institution_ids": [
+                "https://openalex.org/I171210897"
+              ]
+            }
+          ]
+        },
+        {
+          "author_position": "middle",
+          "author": {
+            "id": null,
+            "display_name": "Md Asdaque Hussain",
+            "type": null,
+            "orcid": "https://orcid.org/0000-0003-0258-6167",
+            "observed_orcids": [
+              "https://orcid.org/0000-0003-0258-6167"
+            ]
+          },
+          "acted_on_behalf_of": [],
+          "institutions": [
+            {
+              "id": "https://openalex.org/I4210134411",
+              "display_name": "Arab Open University",
+              "ror": "https://ror.org/02yyxkw16",
+              "country_code": "BH",
+              "type": "education",
+              "lineage": [
+                "https://openalex.org/I4210093932",
+                "https://openalex.org/I4210134411"
+              ]
+            }
+          ],
+          "countries": [
+            "BH"
+          ],
+          "is_corresponding": false,
+          "contributor_roles": [],
+          "raw_author_name": "Md Asdaque Hussain",
+          "raw_affiliation_strings": [
+            "Faculty of Computer Studies, Arab Open University, Manama, Bahrain"
+          ],
+          "raw_orcid": "https://orcid.org/0000-0003-0258-6167",
+          "affiliations": [
+            {
+              "raw_affiliation_string": "Faculty of Computer Studies, Arab Open University, Manama, Bahrain",
+              "institution_ids": [
+                "https://openalex.org/I4210134411"
+              ]
+            }
+          ]
+        },
+        {
+          "author_position": "last",
+          "author": {
+            "id": "https://openalex.org/A5001655526",
+            "display_name": "Faisal Anwer",
+            "type": null,
+            "orcid": "https://orcid.org/0000-0001-7198-704X",
+            "observed_orcids": [
+              "https://orcid.org/0000-0001-7198-704X"
+            ]
+          },
+          "acted_on_behalf_of": [],
+          "institutions": [
+            {
+              "id": "https://openalex.org/I171210897",
+              "display_name": "Aligarh Muslim University",
+              "ror": "https://ror.org/03kw9gc02",
+              "country_code": "IN",
+              "type": "education",
+              "lineage": [
+                "https://openalex.org/I171210897"
+              ]
+            }
+          ],
+          "countries": [
+            "IN"
+          ],
+          "is_corresponding": false,
+          "contributor_roles": [],
+          "raw_author_name": "Faisal Anwer",
+          "raw_affiliation_strings": [
+            "Department of Computer Science, Aligarh Muslim University, Aligarh, Uttar Pradesh, India"
+          ],
+          "raw_orcid": null,
+          "affiliations": [
+            {
+              "raw_affiliation_string": "Department of Computer Science, Aligarh Muslim University, Aligarh, Uttar Pradesh, India",
+              "institution_ids": [
+                "https://openalex.org/I171210897"
+              ]
+            }
+          ]
+        }
+      ],
+      "primary_location": {
+        "id": "doi:10.1109/access.2025.3630753",
+        "doi": "https://doi.org/10.1109/access.2025.3630753",
+        "is_oa": true,
+        "landing_page_url": "https://doi.org/10.1109/access.2025.3630753",
+        "pdf_url": null,
+        "source": {
+          "id": "https://openalex.org/S2485537415",
+          "display_name": "IEEE Access",
+          "issn_l": "2169-3536",
+          "issn": [
+            "2169-3536"
+          ],
+          "is_oa": true,
+          "is_in_doaj": true,
+          "is_core": true,
+          "is_suspected_hijacked": false,
+          "listed_in": [
+            "anvur-scientific",
+            "cwts-core",
+            "doaj",
+            "jufo-1",
+            "ki-jl-1",
+            "norway-1",
+            "oarl",
+            "poland-100",
+            "russia-white-list-1",
+            "vabb-shw"
+          ],
+          "host_organization": "https://openalex.org/P4310319808",
+          "host_organization_name": "Institute of Electrical and Electronics Engineers",
+          "host_organization_lineage": [
+            "https://openalex.org/P4310319808"
+          ],
+          "host_organization_lineage_names": [
+            "Institute of Electrical and Electronics Engineers"
+          ],
+          "type": "journal"
+        },
+        "license": "cc-by",
+        "license_id": "https://openalex.org/licenses/cc-by",
+        "version": "publishedVersion",
+        "is_accepted": true,
+        "is_published": true,
+        "raw_source_name": "IEEE Access",
+        "raw_type": "journal-article"
+      },
+      "abstract_inverted_index": {
+        "Due": [
+          0
+        ],
+        "to": [
+          1,
+          45,
+          81
+        ],
+        "the": [
+          2,
+          78,
+          91,
+          104,
+          124
+        ],
+        "resource": [
+          3
+        ],
+        "constraints": [
+          4
+        ],
+        "of": [
+          5,
+          93,
+          100,
+          106
+        ],
+        "IoT": [
+          6,
+          17,
+          29,
+          95,
+          139,
+          184
+        ],
+        "devices,": [
+          7
+        ],
+        "standard": [
+          8,
+          134
+        ],
+        "cryptographic-based": [
+          9
+        ],
+        "intrusion": [
+          10,
+          30,
+          180
+        ],
+        "detection": [
+          11,
+          181
+        ],
+        "techniques": [
+          12
+        ],
+        "are": [
+          13
+        ],
+        "ineffective": [
+          14
+        ],
+        "in": [
+          15,
+          118,
+          123,
+          182
+        ],
+        "real-world": [
+          16
+        ],
+        "environments.": [
+          18,
+          185
+        ],
+        "This": [
+          19
+        ],
+        "study": [
+          20,
+          102
+        ],
+        "presents": [
+          21
+        ],
+        "DL-IID,": [
+          22
+        ],
+        "a": [
+          23,
+          174
+        ],
+        "lightweight": [
+          24
+        ],
+        "deep": [
+          25,
+          35
+        ],
+        "learning-based": [
+          26
+        ],
+        "framework": [
+          27
+        ],
+        "for": [
+          28,
+          60,
+          179
+        ],
+        "detection.": [
+          31
+        ],
+        "The": [
+          32,
+          127
+        ],
+        "model": [
+          33,
+          79,
+          125,
+          163
+        ],
+        "integrates": [
+          34
+        ],
+        "neural": [
+          36
+        ],
+        "networks": [
+          37
+        ],
+        "(DNN)": [
+          38
+        ],
+        "with": [
+          39,
+          132,
+          150
+        ],
+        "bidirectional": [
+          40
+        ],
+        "long": [
+          41
+        ],
+        "short-term": [
+          42
+        ],
+        "memory": [
+          43,
+          69
+        ],
+        "(Bi-LSTM)": [
+          44
+        ],
+        "detect": [
+          46
+        ],
+        "complicated": [
+          47
+        ],
+        "temporal": [
+          48
+        ],
+        "and": [
+          49,
+          66,
+          120,
+          143,
+          157,
+          165,
+          176
+        ],
+        "nonlinear": [
+          50
+        ],
+        "attack": [
+          51
+        ],
+        "patterns.": [
+          52
+        ],
+        "A": [
+          53,
+          97
+        ],
+        "wrapper-based": [
+          54
+        ],
+        "genetic": [
+          55
+        ],
+        "algorithm": [
+          56
+        ],
+        "(GA)": [
+          57
+        ],
+        "is": [
+          58,
+          89,
+          103,
+          130,
+          173
+        ],
+        "employed": [
+          59
+        ],
+        "feature": [
+          61
+        ],
+        "selection,": [
+          62
+        ],
+        "eliminating": [
+          63
+        ],
+        "redundant": [
+          64
+        ],
+        "features": [
+          65
+        ],
+        "further": [
+          67
+        ],
+        "reducing": [
+          68,
+          162
+        ],
+        "consumption.": [
+          70
+        ],
+        "In": [
+          71
+        ],
+        "addition,": [
+          72
+        ],
+        "dynamic": [
+          73
+        ],
+        "quantization": [
+          74
+        ],
+        "after": [
+          75
+        ],
+        "training": [
+          76
+        ],
+        "reduces": [
+          77
+        ],
+        "size": [
+          80,
+          164
+        ],
+        "108.42": [
+          82
+        ],
+        "KB": [
+          83
+        ],
+        "while": [
+          84,
+          160
+        ],
+        "retaining": [
+          85
+        ],
+        "high": [
+          86
+        ],
+        "accuracy,": [
+          87,
+          152
+        ],
+        "which": [
+          88,
+          115
+        ],
+        "within": [
+          90
+        ],
+        "reach": [
+          92
+        ],
+        "limited": [
+          94
+        ],
+        "nodes.": [
+          96
+        ],
+        "key": [
+          98
+        ],
+        "aspect": [
+          99
+        ],
+        "this": [
+          101
+        ],
+        "application": [
+          105
+        ],
+        "XAI": [
+          107
+        ],
+        "methodology,": [
+          108
+        ],
+        "specifically": [
+          109
+        ],
+        "Local": [
+          110
+        ],
+        "Interpretable": [
+          111
+        ],
+        "Model-Agnostic": [
+          112
+        ],
+        "Explanations": [
+          113
+        ],
+        "(LIME),": [
+          114
+        ],
+        "ensures": [
+          116
+        ],
+        "transparency": [
+          117
+        ],
+        "decision-making": [
+          119
+        ],
+        "enhances": [
+          121
+        ],
+        "trust": [
+          122
+        ],
+        "predictions.": [
+          126
+        ],
+        "proposed": [
+          128
+        ],
+        "method": [
+          129
+        ],
+        "compared": [
+          131
+        ],
+        "four": [
+          133
+        ],
+        "datasets:": [
+          135
+        ],
+        "RF": [
+          136
+        ],
+        "fingerprinting": [
+          137
+        ],
+        "(450": [
+          138
+        ],
+        "devices),": [
+          140
+        ],
+        "CICIDS2017,": [
+          141
+        ],
+        "CICIoMT2024,": [
+          142
+        ],
+        "UNSW-NB15.": [
+          144
+        ],
+        "Experimental": [
+          145,
+          168
+        ],
+        "results": [
+          146,
+          169
+        ],
+        "demonstrate": [
+          147
+        ],
+        "improved": [
+          148
+        ],
+        "performance": [
+          149
+        ],
+        "99.84%": [
+          151,
+          158
+        ],
+        "100%": [
+          153
+        ],
+        "precision,": [
+          154
+        ],
+        "99.69%": [
+          155
+        ],
+        "recall,": [
+          156
+        ],
+        "F1-score,": [
+          159
+        ],
+        "significantly": [
+          161
+        ],
+        "computational": [
+          166
+        ],
+        "overhead.": [
+          167
+        ],
+        "confirm": [
+          170
+        ],
+        "that": [
+          171
+        ],
+        "DL-IID": [
+          172
+        ],
+        "viable": [
+          175
+        ],
+        "practical": [
+          177
+        ],
+        "solution": [
+          178
+        ],
+        "next-generation": [
+          183
+        ]
+      }
+    }
+  ],
+  "group_by": []
+}

@@ -1,0 +1,218 @@
+\documentclass[journal]{IEEEtran}
+
+\usepackage{cite}
+\usepackage{amsmath,amssymb,amsfonts}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{multirow}
+\usepackage{url}
+\usepackage{hyperref}
+
+\begin{document}
+
+\title{An Adaptive and Lightweight Deep Learning Framework for Robust IoT Intrusion Detection Under Evolving Network Traffic Distributions}
+
+\author{Research Team (Autonomous Research Execution Package)%
+\thanks{Companion open-science repository and reproducible logs are located in the project workspace. Foundational baseline: A. Khan, M. A. Hussain, and F. Anwer, \textit{IEEE Access}, vol. 13, pp. 192451--192466, 2025, DOI: 10.1109/ACCESS.2025.3630753.}}
+
+\maketitle
+
+\begin{abstract}
+Deep learning-based Intrusion Detection Systems (IDS) for Internet of Things (IoT) gateways face a persistent tension: edge hardware demands sub-megabyte memory footprints and sub-millisecond inference, yet live IoT network traffic continuously evolves under firmware changes, congestion, and emerging attacks. Building upon the lightweight quantized Deep Neural Network--Bidirectional Long Short-Term Memory architecture (\texttt{DL-IID}, Khan \textit{et al.}, \textit{IEEE Access}, 2025), this paper delivers four grounded contributions. First, a forensic code and reproducibility audit of the official \texttt{DL-IID} repository uncovers severe evaluation confounds---including target and identifier leakage on UNSW-NB15 and CICIDS2017, complete majority-class collapse (0.00\% benign recall) on CICIoMT2024, circular unscaled K-Means pseudo-labeling on RF Fingerprinting, double-softmax training distortion, and singleton-sequence ($T=1$) BiLSTM execution---explaining why leakage-sanitized static \texttt{DL-IID} degrades sharply under natural shifts (from 93.80\% i.i.d.\ Macro-F1 to 83.90\% on UNSW-NB15 official test with 31.65\% FPR, and to 29.43\%--54.87\% Macro-F1 on chronological CICIDS2017 days). Second, we propose \textbf{A-DL-IID}, pairing a \textbf{132.7--150.7~KB} INT8-quantized \texttt{DNN-BiLSTM} inference fast path (compressible to \textbf{94.2~KB} under full LSTM+Linear quantization) with a \textbf{label-free multi-signal drift monitor} fusing Top-$k$ Kolmogorov--Smirnov, Top-$k$ Population Stability Index, 128-d representation-space $\widehat{\mathrm{MMD}}^2$, and normalized predictive entropy ($z_H$), coupled with uncertainty-stratified budgeted querying, class-balanced reservoir experience replay, proximal-regularized FP32 shadow fine-tuning, and $<$10~ms atomic INT8 re-quantization. Third, across 340 paired five-seed prequential runs and 147 ablation runs on sanitized UNSW-NB15 and multi-day CICIDS2017 streams, \texttt{A-DL-IID} achieves 0.0\% stationary false alarms and statistically significant post-drift Macro-F1 gains over static \texttt{DL-IID}, \texttt{XGBoost}, \texttt{LightGBM}, \texttt{Random Forest}, \texttt{MLP}, and streaming \texttt{River HAT} on CICIDS2017 multi-day (\textbf{57.47\%} vs.\ 47.96\% static, $+9.51$~pp, $p=1.78\times10^{-5}$; $+2.91$~pp vs.\ supervised \texttt{Oracle ADWIN}, $p=0.0086$), UNSW-NB15 official shift (\textbf{89.75\%} vs.\ 85.37\%, $p=6.46\times10^{-5}$, using 300 labels = 1.67\% of stream), and unseen attack emergence (\textbf{88.73\%} vs.\ 84.05\%, $p=0.0076$). Fourth, LIME and KernelSHAP drift audits show stable core attributions (cosine 0.925--0.962) and stronger post-adaptation inter-explainer agreement ($\rho$: $0.335 \to 0.523$), alongside candid negative results on static GA pruning fragility ($-1.58$ to $-2.70$~pp), zero-label self-training failure ($-11.89$~pp), and sub-0.1\% 10-class attack scarcity.
+\end{abstract}
+
+\begin{IEEEkeywords}
+Adaptive intrusion detection, concept drift detection, continual learning, dynamic quantization, experience replay, explainable AI (XAI), Internet of Things (IoT) security, lightweight deep learning.
+\end{IEEEkeywords}
+
+\section{Introduction}
+The expansion of heterogeneous Internet of Things (IoT) deployments has magnified network intrusion risks while imposing strict memory, storage, and latency constraints on edge gateways~\cite{al2020survey,hussain2020ml,nguyen2022realguard,mirsky2018kitsune}. Recent lightweight IDS designs combine Deep Neural Networks (DNN) with Bidirectional Long Short-Term Memory (BiLSTM) layers and post-training INT8 dynamic quantization to achieve compact footprints~\cite{khan2025dliid,wang2023dlbilstm,jouhari2024cnn,sadhwani2025bilstm}. In particular, Khan \textit{et al.}~\cite{khan2025dliid} proposed \texttt{DL-IID}, combining a \texttt{DNN-BiLSTM} classifier, Genetic Algorithm (GA) feature selection, INT8 dynamic quantization ($\sim$108--132~KB), and LIME explainability.
+
+Despite strong offline i.i.d.\ metrics, deployed IoT traffic is fundamentally non-stationary~\cite{gama2014survey,lu2019learning,lukats2024benchmark}. Firmware updates, protocol shifts, congestion, and novel attacks induce covariate shifts, class-prior shifts, and real concept drift that silently erode frozen classifiers~\cite{komarchesqui2026survey,li2026zero,saidane2026driftcl,oladipupo2026lora}. Before building an adaptive extension, we audited the official \texttt{ahwarkhan/DL-IID} implementation and discovered ten critical code-versus-paper discrepancies---most notably target/identifier leakage on UNSW-NB15 and CICIDS2017 and majority-class collapse on CICIoMT2024. Once sanitized, static \texttt{DL-IID} drops sharply under real-world capture and multi-day shifts.
+
+We therefore investigate whether an adaptive lightweight framework (\texttt{A-DL-IID}) built upon \texttt{DL-IID} can sustain reliable detection under natural and controlled distribution shifts while preserving sub-155~KB edge footprints, minimal human labeling cost, and transparent XAI behavior.
+
+\section{Related Work}
+\subsection{Lightweight Quantized Deep IoT IDS}
+Compact deep IoT IDS approaches span multi-dimensional CNNs~\cite{ullah2021cnn}, RNN/BiLSTM models~\cite{ullah2022rnn,bakhsh2023iot}, gateway-optimized DNNs~\cite{nguyen2022realguard}, quantized \texttt{DL-BiLSTM}~\cite{wang2023dlbilstm,misrak2025quant}, feature-pruned \texttt{CNN-BiLSTM}~\cite{jouhari2024chi2,fatima2024ensemble}, SHAP-guided Kronecker distillation~\cite{benaddi2025shap}, and \texttt{DL-IID}~\cite{khan2025dliid}. Even recent 2026 works citing \texttt{DL-IID}~\cite{udurume2026xai} remain static offline models without drift monitoring or continual updating.
+
+\subsection{Concept Drift Detection and Adaptive NIDS}
+Concept drift theory distinguishes virtual/covariate shift, prior shift, and real concept drift evaluated via prequential protocols~\cite{gama2014survey,lu2019learning,hoi2021online}. Supervised error detectors such as ADWIN~\cite{bifet2007adwin} require immediate labels rarely available at the IoT edge~\cite{agrahari2022review}, motivating unsupervised feature/representation tests (KS ensembles~\cite{chu2024emncd}, EI-$k$Means~\cite{liu2021eikmeans}, MMD~\cite{xu2026mmd}). Lukats \textit{et al.}~\cite{lukats2024benchmark} showed single unsupervised detectors vary widely in sensitivity and false alarms. Recent 2024--2026 adaptive NIDS---including \texttt{AOC-IDS}~\cite{zhang2024aoc}, \texttt{ReCDA}~\cite{yang2024recda}, multi-agent online DL~\cite{soltani2024multi}, DP-Means replay~\cite{guo2025continual}, zero-touch streaming~\cite{li2026zero}, \texttt{DRIFT-CL}~\cite{saidane2026driftcl}, \texttt{GDD-MKA}~\cite{fei2026gddmka}, \texttt{HECATE-IDS}~\cite{javed2026hecate}, and LoRA-GRU~\cite{oladipupo2026lora}---either assume immediate labels or rely on heavier architectures without studying the $\sim$100--150~KB INT8 \texttt{DNN-BiLSTM} re-quantization lifecycle.
+
+\subsection{Explainability and Benchmark Rigor in NIDS}
+LIME~\cite{ribeiro2016lime} and SHAP~\cite{wang2020xai,gaspar2024lime} are standard XAI tools in NIDS~\cite{zhang2022xai,neupane2022xids}, yet most studies show static single-instance plots rather than quantitative pre-/post-adaptation attribution drift. Simultaneously, NIDS surveys~\cite{chou2021survey} and 2026 cross-dataset/adversarial studies~\cite{vitorino2023a2pm,han2021jsac,apruzzese2022realism,alajaji2026adv,alghamdi2026cross,rodriguez2026cross} highlight severe shortcut overfitting and leakage risks.
+
+\section{Research Gap}
+Comparing adversarial robustness (saturated~\cite{alajaji2026adv,apruzzese2022realism}), cross-dataset generalization (covered in 2026~\cite{alghamdi2026cross,rodriguez2026cross} and blocked by incompatible schemas across \texttt{DL-IID}'s datasets), and drift-adaptive lightweight IDS reveals four high-confidence gaps: \textbf{G1}: post-deployment adaptation and atomic INT8 re-quantization lifecycle of $\sim$100--150~KB \texttt{DNN-BiLSTM} models; \textbf{G2}: calibrated label-free multi-signal monitoring versus supervised ADWIN under strict label budgets; \textbf{G3}: impact of static offline GA pruning and class-balanced replay on minority attacks under shift; and \textbf{G4}: quantitative LIME/SHAP attribution drift across adaptation.
+
+\section{Problem Formulation}
+Given sanitized flow features $\mathcal{X} \subseteq \mathbb{R}^d$ and labels $\mathcal{Y} = \{0,\dots,C-1\}$, a chronological traffic stream $\{W_t\}_{t=0}^{T-1}$ follows time-varying joint distributions $P_t(X,Y) = P_t(Y|X)P_t(X) = P_t(X|Y)P_t(Y)$. Starting from quantized classifier $f_{\tilde{\theta}^{(0)}} = \mathcal{Q}_8(f_{\theta^{(0)}})$ trained on $\mathcal{D}_0 \sim P_0$, a label-free monitor $g(W_t; W_{\mathrm{ref}}, f_{\tilde{\theta}^{(t-1)}}) \in \{0,1\}$ observes unlabeled $W_t$ and raises alarm $a_t=1$ upon significant covariate, prior, or concept shift. Only when $a_t=1$ may the framework query at most $B_L \ll |W_t|$ verified labels $\mathcal{B}_t$, update $f_{\theta}$ using bounded replay memory $|\mathcal{M}| \le M$, and atomically re-quantize to $f_{\tilde{\theta}^{(t)}}$.
+
+\section{Proposed Methodology and System Architecture}
+Figs.~\ref{fig:orig} and~\ref{fig:prop} contrast the frozen \texttt{DL-IID} baseline with our three-plane \texttt{A-DL-IID} framework:
+\begin{enumerate}
+\item \textbf{Plane 1 (Edge Inference Fast Path):} Serves sub-millisecond predictions via the INT8 dynamically quantized \texttt{DNN-BiLSTM} ($132.7$--$150.7$~KB; $94.2$~KB full INT8), fixing \texttt{DL-IID}'s double-softmax bug and retaining all sanitized features to avoid static GA shift fragility.
+\item \textbf{Plane 2 (Label-Free Multi-Signal Drift Monitor):} Computes Top-$k$ KS, Top-$k$ PSI, unbiased 128-d representation-space RBF-$\widehat{\mathrm{MMD}}^2$, and normalized predictive entropy excursion $z_H$ against stationary-calibrated thresholds with cooldown $c_{\min}=1$.
+\item \textbf{Plane 3 (Selective Replay Adaptation Engine):} Activated strictly upon $a_t=1$. Queries $\le B_L$ samples via uncertainty-stratified sampling (60\% highest entropy + 40\% uniform random), mixes them with class-balanced reservoir replay samples ($|\mathcal{M}| \le 4{,}000$, ratio $\rho=1.5$), fine-tunes the FP32 shadow ($\sim$319~KB) with class-weighted cross-entropy plus proximal $L_2$ anchoring, and executes an atomic $<$10~ms INT8 re-quantization swap.
+\end{enumerate}
+
+\begin{figure}[!t]
+\centering
+\includegraphics[width=\linewidth]{../../results/figures/fig01_original_architecture.png}
+\caption{Baseline frozen \texttt{DL-IID} architecture (Khan \textit{et al.}, 2025).}
+\label{fig:orig}
+\end{figure}
+
+\begin{figure}[!t]
+\centering
+\includegraphics[width=\linewidth]{../../results/figures/fig02_proposed_architecture.png}
+\caption{Proposed three-plane \texttt{A-DL-IID} adaptive lightweight framework with label-free drift monitoring, class-balanced replay, and $<$10~ms atomic INT8 swap.}
+\label{fig:prop}
+\end{figure}
+
+\section{Mathematical Formulation}
+The shadow encoder $\phi_\theta: \mathbb{R}^d \to \mathbb{R}^{128}$ maps $x \in \mathbb{R}^d$ via $u_1 = \mathrm{ReLU}(W_1 x + b_1) \in \mathbb{R}^{128}$, $u_2 = \mathrm{ReLU}(W_2 u_1 + b_2) \in \mathbb{R}^{64}$, and $z = \phi_\theta(x) = [\overrightarrow{\mathrm{LSTM}}(u_2); \overleftarrow{\mathrm{LSTM}}(u_2)] \in \mathbb{R}^{128}$, yielding logits $f_\theta(x) = W_3 z + b_3$ and calibrated probabilities $p_\theta(y|x) = \mathrm{softmax}(f_\theta(x))$. Dynamic INT8 quantization maps each targeted weight tensor via $\widehat{W} = \mathrm{clip}(\mathrm{round}(W/s_W)+z_W,-128,127)$ and $\widetilde{W} = s_W(\widehat{W}-z_W)$.
+
+Plane 2 computes Top-$k$ KS ($D_{\mathrm{KS}}^{(k)}$), Top-$k$ PSI ($\mathrm{PSI}^{(k)}$), unbiased RBF-$\widehat{\mathrm{MMD}}^2(Z_{\mathrm{ref}}, Z_t)$, and entropy $z$-score $z_H(W_t)$, combining them via:
+\begin{equation}
+S(W_t) = 0.30\frac{D_{\mathrm{KS}}^{(k)}}{\tau_{\mathrm{KS}}} + 0.20\frac{\mathrm{PSI}^{(k)}}{\tau_{\mathrm{PSI}}} + 0.30\frac{\widehat{\mathrm{MMD}}^2}{\tau_{\mathrm{MMD}}} + 0.20\frac{\max(z_H,0)}{\tau_H}
+\end{equation}
+with alarm $a_t = \mathbb{I}[c_t > c_{\min} \wedge (S(W_t) \ge 1.0 \vee (\widehat{\mathrm{MMD}}^2 > \tau_{\mathrm{MMD}} \wedge (D_{\mathrm{KS}}^{(k)} > \tau_{\mathrm{KS}} \vee z_H > \tau_H)) \vee \max_m r_m \ge 1.5)]$.
+
+When $a_t=1$, on $\mathcal{U}_t = \mathcal{B}_t \cup \mathcal{R}_t$, the FP32 shadow minimizes the class-weighted proximal continual loss~\cite{masana2023cil}:
+\begin{equation}
+\mathcal{L}_{\mathrm{adapt}}(\theta) = \frac{1}{|\mathcal{U}_t|} \sum_{(x,y)\in\mathcal{U}_t} w_y \ell_{\mathrm{CE}}(f_\theta(x), y) + \frac{\lambda}{2}\|\theta - \theta^{(t-1)}\|_2^2
+\end{equation}
+where $w_y = \mathrm{clip}(|\mathcal{U}_t| / (C_{\mathrm{active}} n_y), 0.5, 5.0)$ and $\lambda = 10^{-3}$.
+
+\section{Experimental Setup and Datasets}
+Experiments execute on macOS 15.7.7 (Apple M1 Pro, 16~GB RAM) using Python 3.11.13, PyTorch 2.5.1 (\texttt{qnnpack}), scikit-learn 1.6.1, XGBoost 2.1.4, LightGBM 4.7.0, River 0.22.0, LIME 0.2.0.1, and SHAP 0.47.2, verified by 6/6 automated unit tests. Strict prequential (test-before-train) evaluation is enforced across five seeds ($[42,100,202,303,404]$, 340 comparative runs) plus 147 three-seed ablations and a 3-seed 10-class study.
+
+Datasets include: (i) \textbf{RF Fingerprinting} ($45{,}000\times 7$) for exact Phase~3 parity; (ii) \textbf{UNSW-NB15}~\cite{moustafa2015unsw} ($175{,}341$ train / $82{,}332$ official test, 42 sanitized features, 10 classes) across stationary, official capture shift, unseen attack emergence (6 withheld families), sudden, gradual, and recurring covariate streams ($N=2{,}000$, 18 windows); (iii) \textbf{CICIDS2017}~\cite{sharafaldin2018cicids} (5 chronological Parquet captures, $1.82$M flows, 78 clean features: Tue+Wed train $\to$ Thu WebAttacks $\to$ Fri DDoS $\to$ Fri PortScan); and (iv) \textbf{CICIoMT2024}~\cite{dadkhah2024ciciomt} audited via official notebook execution logs.
+
+\section{Results and Comparative Analysis}
+\subsection{Code Audit and Sanitized Static Reproduction}
+Auditing \texttt{ahwarkhan/DL-IID} exposed ten discrepancies: UNSW-NB15 retains target-copy \texttt{attack\_cat} and row-ordered \texttt{id} inside $X$ (removing them drops i.i.d.\ Acc from 99.81\% to 94.71\%, and official-test Acc to 84.77\% with 31.65\% FPR); CICIDS2017 uses only \texttt{DDoS.csv} while encoding IPs/\texttt{Flow ID}/\texttt{Timestamp}; CICIoMT2024 logs 0.00\% Benign precision/recall/F1 (100\% FPR, Macro-F1 = 0.49); RF Fingerprinting omits \texttt{header=None} and clusters unscaled features; \texttt{forward()} applies double softmax; and the BiLSTM runs with $T=1$. On chronological CICIDS2017, sanitized static \texttt{DL-IID} misses 91.71\% of Thu WebAttacks (Macro-F1 54.87\%), 47.10\% of Fri DDoS (69.34\%), and 99.96\% of Fri PortScans (29.43\%).
+
+\subsection{Detector Complementarity and Multi-Seed Comparison}
+Phase~4 established that \texttt{KS/PSI/MMD} alone missed UNSW official shift (0 alarms) while \texttt{Entropy} alone missed multi-day CICIDS2017 (0 alarms); only the Hybrid monitor detected both with 0.0\% stationary false alarms. Table~\ref{tab:comp} and Figs.~\ref{fig:f1}--\ref{fig:rec} summarize 5-seed post-drift Macro-F1 results.
+
+\begin{table*}[!t]
+\centering
+\caption{Five-Seed Post-Drift Macro-F1 (\%) [Mean $\pm$ Std] Across 7 Streaming Scenarios (340 Runs)}
+\label{tab:comp}
+\resizebox{\textwidth}{!}{
+\begin{tabular}{lccccccccr}
+\toprule
+\textbf{Scenario} & \textbf{Static DL-IID} & \textbf{XGBoost} & \textbf{LightGBM} & \textbf{RF (21.7 MB)} & \textbf{River HAT} & \textbf{Periodic ($K=4$)} & \textbf{Oracle ADWIN} & \textbf{A-DL-IID (Ours)} & \textbf{Labels / Adapts} \\
+\midrule
+UNSW Stationary (Ctrl) & 93.74$\pm$0.17 & 94.94$\pm$0.28 & 94.92$\pm$0.21 & \textbf{95.01$\pm$0.16} & 81.54$\pm$2.52 & 93.36$\pm$0.24 & 93.74$\pm$0.17 & 93.74$\pm$0.17 & 0 / 0.0 \\
+UNSW Official Shift & 85.37$\pm$0.63 & 87.08$\pm$0.31 & 87.18$\pm$0.32 & 86.14$\pm$0.38 & 71.43$\pm$0.43 & \textbf{90.15$\pm$0.21} & 89.75$\pm$0.41 & \textbf{89.75$\pm$0.41} & 300 / 1.0 \\
+UNSW Unseen Attacks & 84.05$\pm$4.44 & 78.41$\pm$1.55 & 75.25$\pm$4.95 & 78.83$\pm$1.51 & 74.19$\pm$1.53 & 88.66$\pm$2.12 & 88.73$\pm$2.90 & \textbf{88.73$\pm$2.90} & 300 / 1.0 \\
+UNSW Sudden Covariate & 66.34$\pm$21.29 & 85.43$\pm$5.37 & 85.82$\pm$6.29 & \textbf{88.09$\pm$4.60} & 72.97$\pm$5.11 & 84.23$\pm$5.35 & 87.92$\pm$2.85 & 87.92$\pm$2.85 & 300 / 1.0 \\
+UNSW Gradual Covariate & 70.17$\pm$18.63 & 85.81$\pm$4.94 & 86.31$\pm$5.61 & 88.53$\pm$3.67 & 72.72$\pm$7.22 & 88.12$\pm$2.76 & 88.52$\pm$2.11 & \textbf{90.72$\pm$0.48} & 3180 / 10.6 \\
+UNSW Recurring & 77.97$\pm$12.24 & 89.34$\pm$3.12 & 89.71$\pm$3.64 & \textbf{91.06$\pm$2.63} & 71.59$\pm$4.23 & 89.93$\pm$1.58 & 89.51$\pm$1.44 & 89.93$\pm$1.58 & 1200 / 4.0 \\
+CICIDS2017 Multi-Day & 47.96$\pm$0.76 & 48.21$\pm$0.33 & 38.99$\pm$1.65 & 48.33$\pm$0.21 & 53.42$\pm$4.75 & 54.94$\pm$1.06 & 54.56$\pm$1.66 & \textbf{57.47$\pm$0.53} & 2220 / 7.4 \\
+\bottomrule
+\end{tabular}}
+\end{table*}
+
+\begin{figure}[!t]
+\centering
+\includegraphics[width=\linewidth]{../../results/figures/fig07_f1_comparison.png}
+\caption{Five-seed post-drift Macro-F1 comparison across all seven scenarios.}
+\label{fig:f1}
+\end{figure}
+
+\begin{figure}[!t]
+\centering
+\includegraphics[width=\linewidth]{../../results/figures/fig11_adaptation_recovery_curves.png}
+\caption{Prequential Macro-F1 recovery trajectories under non-stationary streams.}
+\label{fig:rec}
+\end{figure}
+
+Paired two-sided $t$-tests confirm highly significant gains on all natural and unseen-attack shifts: on CICIDS2017 Multi-Day, \texttt{A-DL-IID} beats Static \texttt{DL-IID} ($+9.51$~pp, $d=10.75$, $p=1.78\times10^{-5}$), \texttt{XGBoost} ($+9.25$~pp, $p=4.97\times10^{-6}$), \texttt{Periodic} ($+2.53$~pp, $p=0.0186$), and supervised \texttt{Oracle ADWIN} ($+2.91$~pp, $p=0.0086$). On UNSW Official Shift, \texttt{A-DL-IID} beats Static \texttt{DL-IID} ($+4.38$~pp, $p=6.46\times10^{-5}$, cutting FPR from 28.19\% to 15.92\%) and \texttt{XGBoost} ($+2.68$~pp, $p=2.38\times10^{-4}$) using only 300 labels (1 adaptation, 0.43~s). On UNSW Unseen Attacks, \texttt{A-DL-IID} beats Static \texttt{DL-IID} ($+4.69$~pp, $p=0.0076$) and \texttt{XGBoost} ($+10.32$~pp, $p=2.18\times10^{-4}$). Under sudden/gradual covariate shifts, \texttt{A-DL-IID} wins 5/5 seeds ($+20.6$ to $+21.6$~pp) and slashes variance by $7.5\times$--$38.5\times$ (paired $t$ $p=0.0605/0.0668$ due to high static variance).
+
+\subsection{10-Class Minority-Attack Study (Honest Nuanced Finding)}
+On 10-class UNSW-NB15 official shift (3 seeds), triggered adaptation (\texttt{Oracle ADWIN} / \texttt{Multiclass Calib.}) raises Accuracy ($68.64\% \to 70.84\%/69.48\%$), Weighted-F1 ($73.41\% \to 75.39\%/74.15\%$), and Minority-4 Recall ($36.64\% \to 37.34\%/38.41\%$), but lowers Minority-4 mean F1 ($14.48\% \to 10.05\%/13.09\%$)---especially on \texttt{Worms} (0.053\% prevalence: $17.45\% \to 3.97\%$)---because 500-sample batches rarely contain ultra-rare positive instances.
+
+\section{Ablation Studies and XAI Attribution Audit}
+Across 147 three-seed ablation runs (Fig.~\ref{fig:abl}): (i) removing replay drops sudden Macro-F1 by $-1.49$~pp (FNR $6.81\% \to 9.86\%$) and recurring by $-1.13$~pp; (ii) zero-label pseudo-labeling fails ($76.86\%$ sudden, $-11.89$~pp), proving budgeted verification ($B_L=100$--$300$) is essential; (iii) offline GA pruning saves only 17.5~KB while harming adaptive F1 by $-1.58$ to $-2.70$~pp and raising FPR by $+4.6$ to $+7.6$~pp; and (iv) INT8 quantization is lossless: FP32 (319.0~KB, 85.03\% F1) $\to$ INT8 LSTM (132.7~KB, 85.03\% F1, $<$5~ms swap) $\to$ INT8 Full (94.2~KB, 85.63\% F1, $<$8~ms swap).
+
+LIME and KernelSHAP drift audits across 20 flows (Fig.~\ref{fig:xai}) confirm stable core indicators (\texttt{ct\_state\_ttl}, \texttt{sttl}, \texttt{dttl}, \texttt{service}; cosine 0.962 LIME, 0.925 SHAP) and higher post-adaptation LIME--SHAP agreement ($\rho$: $0.335 \to 0.523$, $p=3.8\times10^{-4}$; cosine: $0.661 \to 0.823$).
+
+\begin{figure}[!t]
+\centering
+\includegraphics[width=\linewidth]{../../results/figures/fig15_ablation_study_results.png}
+\caption{Multi-dimensional ablation summary (replay, zero-label failure, budget scaling, GA pruning fragility, and lossless INT8 compression).}
+\label{fig:abl}
+\end{figure}
+
+\begin{figure}[!t]
+\centering
+\includegraphics[width=\linewidth]{../../results/figures/fig12_feature_importance_xai_drift.png}
+\caption{Pre-drift vs.\ post-adaptation LIME and KernelSHAP feature attribution stability.}
+\label{fig:xai}
+\end{figure}
+
+\section{Discussion, Limitations, and Threats to Validity}
+Our results demonstrate that combining label-free multi-signal monitoring with budgeted replay and atomic INT8 re-quantization turns a fragile static edge classifier into a resilient gateway-grade IDS ($94$--$151$~KB deployed, $\sim 1.1$~MB total gateway RAM including FP32 shadow and replay buffer, $0.006$~ms pure INT8 inference, $0.044$~ms with full MMD monitoring). Key limitations include: (1) sub-0.1\% 10-class attack F1 degradation under standard budgeted sampling; (2) elevated label accumulation ($3{,}180$ labels) under continuous gradual drift without rate-limited cooldowns; (3) a $\sim 1.2$~pp GBDT advantage under pure stationarity; (4) reliance on tabular public datasets rather than live wireless IoT hardware testbeds; and (5) singleton $T=1$ BiLSTM input retained for parity with~\cite{khan2025dliid}.
+
+\section{Conclusion and Future Work}
+We audited, reproduced, and extended \texttt{DL-IID} into \texttt{A-DL-IID}, a compact ($94$--$151$~KB) drift-adaptive IoT IDS achieving 0.0\% stationary false alarms, statistically significant post-drift gains across natural and unseen-attack shifts, sub-second adaptation with $<$10~ms atomic INT8 swaps, and improved post-adaptation XAI consistency. Future work will incorporate drift-velocity cooldown throttling for gradual shifts, anomaly-guided oversampling for sub-0.1\% multi-class tail attacks, true multi-flow BiLSTM sequence windowing ($T>1$), and physical ARM gateway energy benchmarking under delayed analyst labels.
+
+\begin{thebibliography}{99}
+\bibitem{al2020survey} M. A. Al-Garadi \textit{et al.}, ``A Survey of Machine and Deep Learning Methods for Internet of Things (IoT) Security,'' \textit{IEEE Commun. Surveys Tuts.}, vol. 22, no. 3, pp. 1646--1685, 2020. DOI: 10.1109/comst.2020.2988293.
+\bibitem{hussain2020ml} F. A. Hussain \textit{et al.}, ``Machine Learning in IoT Security: Current Solutions and Future Challenges,'' \textit{IEEE Commun. Surveys Tuts.}, vol. 22, no. 3, pp. 1686--1721, 2020. DOI: 10.1109/comst.2020.2986444.
+\bibitem{nguyen2022realguard} X.-H. Nguyen \textit{et al.}, ``Realguard: A Lightweight Network Intrusion Detection System for IoT Gateways,'' \textit{Sensors}, vol. 22, no. 2, p. 432, 2022. DOI: 10.3390/s22020432.
+\bibitem{mirsky2018kitsune} Y. Mirsky \textit{et al.}, ``Kitsune: An Ensemble of Autoencoders for Online Network Intrusion Detection,'' in \textit{Proc. NDSS}, 2018. DOI: 10.14722/ndss.2018.23204.
+\bibitem{khan2025dliid} A. Khan, M. A. Hussain, and F. Anwer, ``A Hybrid Lightweight Deep Learning-Based Intrusion Detection Approach in IoT Utilizing Feature Selection \& Explainable Artificial Intelligence,'' \textit{IEEE Access}, vol. 13, pp. 192451--192466, 2025. DOI: 10.1109/access.2025.3630753.
+\bibitem{wang2023dlbilstm} Z. Wang \textit{et al.}, ``A lightweight intrusion detection method for IoT based on deep learning and dynamic quantization,'' \textit{PeerJ Comput. Sci.}, vol. 9, e1569, 2023. DOI: 10.7717/peerj-cs.1569.
+\bibitem{jouhari2024cnn} M. Jouhari and M. Guizani, ``Lightweight CNN-BiLSTM based Intrusion Detection Systems for Resource-Constrained IoT Devices,'' in \textit{Proc. IWCMC}, 2024. DOI: 10.1109/iwcmc61514.2024.10592352.
+\bibitem{sadhwani2025bilstm} S. Sadhwani \textit{et al.}, ``A hybrid BiLSTM-CNN approach for intrusion detection for IoT applications,'' \textit{Sci. Rep.}, 2025. DOI: 10.1038/s41598-025-29079-y.
+\bibitem{gama2014survey} J. Gama \textit{et al.}, ``A survey on concept drift adaptation,'' \textit{ACM Comput. Surveys}, vol. 46, no. 4, pp. 1--37, 2014. DOI: 10.1145/2523813.
+\bibitem{lu2019learning} J. Lu \textit{et al.}, ``Learning under Concept Drift: A Review,'' \textit{IEEE Trans. Knowl. Data Eng.}, vol. 31, no. 12, pp. 2346--2363, 2019. DOI: 10.1109/tkde.2018.2876857.
+\bibitem{lukats2024benchmark} D. Lukats \textit{et al.}, ``A benchmark and survey of fully unsupervised concept drift detectors on real-world data streams,'' \textit{Int. J. Data Sci. Anal.}, 2024. DOI: 10.1007/s41060-024-00620-y.
+\bibitem{komarchesqui2026survey} M. Komarchesqui \textit{et al.}, ``A Comprehensive Survey on Concept-Drift-Resilient Network Intrusion Detection Systems,'' \textit{IEEE Access}, 2026. DOI: 10.1109/access.2026.3691262.
+\bibitem{li2026zero} Z. Li, S. Wu, and X. Tong, ``Concept-Drift-Aware Continuous Learning for Zero-Touch Network Intrusion Detection,'' \textit{IEEE Access}, 2026. DOI: 10.1109/access.2026.3759121.
+\bibitem{saidane2026driftcl} S. Saidane \textit{et al.}, ``DRIFT-CL: A Continual Learning Framework with Advanced Drift Detection for Intrusion Detection in Evolving Networks,'' in \textit{Proc. IEEE WCNC}, 2026. DOI: 10.1109/wcnc65185.2026.11555139.
+\bibitem{oladipupo2026lora} O. O. Oladipupo, A. P. Ijeh, and K. Okokpujie, ``A Lightweight LoRA-Adapted GRU Autoencoder with Directional Drift Detection for Encrypted IoT Anomaly Detection,'' \textit{Computation}, vol. 14, no. 10, p. 255, 2026. DOI: 10.3390/computation14100255.
+\bibitem{ullah2021cnn} I. Ullah and Q. H. Mahmoud, ``Design and Development of a Deep Learning-Based Model for Anomaly Detection in IoT Networks,'' \textit{IEEE Access}, vol. 9, pp. 103906--103926, 2021. DOI: 10.1109/access.2021.3094024.
+\bibitem{ullah2022rnn} I. Ullah and Q. H. Mahmoud, ``Design and Development of RNN Anomaly Detection Model for IoT Networks,'' \textit{IEEE Access}, vol. 10, pp. 62722--62750, 2022. DOI: 10.1109/access.2022.3176317.
+\bibitem{bakhsh2023iot} S. A. Bakhsh \textit{et al.}, ``Enhancing IoT network security through deep learning-powered Intrusion Detection System,'' \textit{Internet of Things}, vol. 24, p. 100936, 2023. DOI: 10.1016/j.iot.2023.100936.
+\bibitem{jouhari2024chi2} M. Jouhari, H. Benaddi, and K. Ibrahimi, ``Efficient Intrusion Detection: Combining X2 Feature Selection with CNN-BiLSTM on the UNSW-NB15 Dataset,'' in \textit{Proc. WINCOM}, 2024. DOI: 10.1109/wincom62286.2024.10658099.
+\bibitem{fatima2024ensemble} M. Fatima \textit{et al.}, ``Towards Ensemble Feature Selection for Lightweight Intrusion Detection in Resource-Constrained IoT Devices,'' \textit{Future Internet}, vol. 16, no. 10, p. 368, 2024. DOI: 10.3390/fi16100368.
+\bibitem{benaddi2025shap} H. Benaddi \textit{et al.}, ``Lightweight Intrusion Detection in IoT via SHAP-Guided Feature Pruning and Knowledge-Distilled Kronecker Networks,'' in \textit{Proc. CommNet}, 2025. DOI: 10.1109/commnet68224.2025.11288887.
+\bibitem{misrak2025quant} S. F. Misrak and H. M. Melaku, ``Lightweight intrusion detection system for IoT with improved feature engineering and advanced dynamic quantization,'' \textit{Discover Internet of Things}, 2025. DOI: 10.1007/s43926-025-00203-8.
+\bibitem{udurume2026xai} M. Udurume, V. Shakhov, and I. Koo, ``Enhancing IoT network security with explainable deep learning-based intrusion detection systems,'' \textit{Sci. Rep.}, 2026. DOI: 10.1038/s41598-025-34334-3.
+\bibitem{hoi2021online} S. C. H. Hoi \textit{et al.}, ``Online learning: A comprehensive survey,'' \textit{Neurocomputing}, vol. 459, pp. 249--289, 2021. DOI: 10.1016/j.neucom.2021.04.112.
+\bibitem{bifet2007adwin} A. Bifet and R. Gavald\`a, ``Learning from Time-Changing Data with Adaptive Windowing,'' in \textit{Proc. SIAM SDM}, 2007, pp. 443--448. DOI: 10.1137/1.9781611972771.42.
+\bibitem{agrahari2022review} S. Agrahari and A. K. Singh, ``Concept Drift Detection in Data Stream Mining: A literature review,'' \textit{J. King Saud Univ. - Comput. Inf. Sci.}, vol. 34, no. 10, pp. 9523--9540, 2022. DOI: 10.1016/j.jksuci.2021.11.006.
+\bibitem{chu2024emncd} R. Chu \textit{et al.}, ``Intrusion detection in the IoT data streams using concept drift localization,'' \textit{AIMS Mathematics}, vol. 9, no. 1, 2024. DOI: 10.3934/math.2024076.
+\bibitem{liu2021eikmeans} A. Liu, J. Lu, and G. Zhang, ``Concept Drift Detection via Equal Intensity k-Means Space Partitioning,'' \textit{IEEE Trans. Cybern.}, vol. 51, no. 6, pp. 3198--3211, 2021. DOI: 10.1109/tcyb.2020.2983962.
+\bibitem{xu2026mmd} B. Xu \textit{et al.}, ``A Coordinated Continual Intrusion Detection Approach with Feature-Space MMD Drift Detection and Gradient-Matching Coresets,'' \textit{Mathematics}, vol. 14, no. 14, p. 2595, 2026. DOI: 10.3390/math14142595.
+\bibitem{zhang2024aoc} X. Zhang \textit{et al.}, ``AOC-IDS: Autonomous Online Framework with Contrastive Learning for Intrusion Detection,'' in \textit{Proc. IEEE INFOCOM}, 2024. DOI: 10.1109/infocom52122.2024.10621346.
+\bibitem{yang2024recda} S. Yang \textit{et al.}, ``ReCDA: Concept Drift Adaptation with Representation Enhancement for Network Intrusion Detection,'' in \textit{Proc. ACM KDD}, 2024. DOI: 10.1145/3637528.3672007.
+\bibitem{soltani2024multi} M. Soltani \textit{et al.}, ``A multi-agent adaptive deep learning framework for online intrusion detection,'' \textit{Cybersecurity}, vol. 7, no. 1, 2024. DOI: 10.1186/s42400-023-00199-0.
+\bibitem{guo2025continual} C. Guo \textit{et al.}, ``Continual Learning for Intrusion Detection Under Evolving Network Threats,'' \textit{Future Internet}, vol. 17, no. 10, p. 456, 2025. DOI: 10.3390/fi17100456.
+\bibitem{fei2026gddmka} Z. Fei, Y. Wang, and C. Fei, ``GDD-MKA: Gated Drift Detection and Multi-Layer Knowledge Alignment for Continual Intrusion Detection,'' in \textit{Proc. IEEE SMC}, 2026. DOI: 10.1109/smc63593.2026.11788619.
+\bibitem{javed2026hecate} M. Javed \textit{et al.}, ``HECATE-IDS: Explainable continual temporal graph learning for adaptive intrusion detection in IoT networks,'' \textit{Pervasive Mobile Comput.}, p. 102302, 2026. DOI: 10.1016/j.pmcj.2026.102302.
+\bibitem{ribeiro2016lime} M. T. Ribeiro, S. Singh, and C. Guestrin, ``Why Should I Trust You?: Explaining the Predictions of Any Classifier,'' in \textit{Proc. ACM KDD}, 2016, pp. 1135--1144. DOI: 10.1145/2939672.2939778.
+\bibitem{wang2020xai} M. Wang \textit{et al.}, ``An Explainable Machine Learning Framework for Intrusion Detection Systems,'' \textit{IEEE Access}, vol. 8, pp. 73127--73141, 2020. DOI: 10.1109/access.2020.2988359.
+\bibitem{gaspar2024lime} D. Gaspar, P. V. S. Silva, and C. Silva, ``Explainable AI for Intrusion Detection Systems: LIME and SHAP Applicability on Multi-Layer Perceptron,'' \textit{IEEE Access}, vol. 12, pp. 30164--30175, 2024. DOI: 10.1109/access.2024.3368377.
+\bibitem{zhang2022xai} Z. Zhang \textit{et al.}, ``Explainable Artificial Intelligence Applications in Cyber Security: State-of-the-Art in Research,'' \textit{IEEE Access}, vol. 10, pp. 93104--93139, 2022. DOI: 10.1109/access.2022.3204051.
+\bibitem{neupane2022xids} S. Neupane \textit{et al.}, ``Explainable Intrusion Detection Systems (X-IDS): A Survey of Current Methods, Challenges, and Opportunities,'' \textit{IEEE Access}, vol. 10, pp. 112392--112415, 2022. DOI: 10.1109/access.2022.3216617.
+\bibitem{chou2021survey} D. Chou and M. Jiang, ``A Survey on Data-driven Network Intrusion Detection,'' \textit{ACM Comput. Surveys}, vol. 54, no. 9, pp. 1--36, 2021. DOI: 10.1145/3472753.
+\bibitem{vitorino2023a2pm} J. Vitorino, I. Pra\c{c}a, and E. Maia, ``Towards adversarial realism and robust learning for IoT intrusion detection and classification,'' \textit{Ann. Telecommun.}, vol. 78, pp. 401--412, 2023. DOI: 10.1007/s12243-023-00953-y.
+\bibitem{han2021jsac} D. Han \textit{et al.}, ``Evaluating and Improving Adversarial Robustness of Machine Learning-Based Network Intrusion Detectors,'' \textit{IEEE J. Sel. Areas Commun.}, vol. 39, no. 8, pp. 2632--2647, 2021. DOI: 10.1109/jsac.2021.3087242.
+\bibitem{apruzzese2022realism} G. Apruzzese \textit{et al.}, ``Modeling Realistic Adversarial Attacks against Network Intrusion Detection Systems,'' \textit{Digit. Threats Res. Pract.}, vol. 3, no. 3, pp. 1--19, 2022. DOI: 10.1145/3469659.
+\bibitem{alajaji2026adv} A. S. Alajaji \textit{et al.}, ``Feature-Space Adversarial Robustness Evaluation of Lightweight ML-Based Intrusion Detection for IoT and Healthcare-Sensing Networks,'' \textit{IEEE Access}, 2026. DOI: 10.1109/access.2026.3732098.
+\bibitem{alghamdi2026cross} A. Alghamdi and S. Dardouri, ``Benchmarking and Cross-Dataset Evaluation of AI-Based Intrusion Detection Systems for Smart City IoT Networks,'' \textit{Computers}, vol. 15, no. 6, p. 340, 2026. DOI: 10.3390/computers15060340.
+\bibitem{rodriguez2026cross} M. Rodr\'iguez \textit{et al.}, ``A rule-based label harmonization framework for cross-dataset IoT intrusion detection,'' \textit{Internet of Things}, p. 102030, 2026. DOI: 10.1016/j.iot.2026.102030.
+\bibitem{masana2023cil} M. Masana \textit{et al.}, ``Class-Incremental Learning: Survey and Performance Evaluation on Image Classification,'' \textit{IEEE Trans. Pattern Anal. Mach. Intell.}, vol. 45, no. 5, pp. 5513--5533, 2023. DOI: 10.1109/tpami.2022.3213473.
+\bibitem{moustafa2015unsw} N. Moustafa and J. Slay, ``UNSW-NB15: a comprehensive data set for network intrusion detection systems,'' in \textit{Proc. MilCIS}, 2015, pp. 1--6. DOI: 10.1109/milcis.2015.7348942.
+\bibitem{sharafaldin2018cicids} I. Sharafaldin, A. H. Lashkari, and A. A. Ghorbani, ``Toward Generating a New Intrusion Detection Dataset and Intrusion Traffic Characterization,'' in \textit{Proc. ICISSP}, 2018, pp. 108--116. DOI: 10.5220/0006639801080116.
+\bibitem{dadkhah2024ciciomt} S. Dadkhah \textit{et al.}, ``CICIoMT2024: A benchmark dataset for multi-protocol security assessment in IoMT,'' \textit{Internet of Things}, vol. 28, p. 101351, 2024. DOI: 10.1016/j.iot.2024.101351.
+\end{thebibliography}
+
+\end{document}

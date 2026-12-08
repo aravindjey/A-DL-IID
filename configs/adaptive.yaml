@@ -1,0 +1,29 @@
+# Proposed A-DL-IID Adaptive Framework Configuration
+seed: 42
+device: cpu
+
+model:
+  hidden_size: 64
+  lstm_layers: 1
+  dropout: 0.05
+
+drift_monitor:
+  mode: "hybrid_label_free"
+  ks_threshold: 0.14
+  psi_threshold: 0.25
+  mmd_threshold: 0.035
+  entropy_z_threshold: 2.5
+  top_k: 5
+  cooldown_windows: 1
+
+adaptation:
+  label_budget_per_trigger: 300
+  replay_max_size: 4000
+  replay_ratio: 1.5
+  adapt_epochs: 6
+  adapt_batch_size: 64
+  adapt_lr: 0.0005
+  proximal_lambda: 0.001
+  selection_strategy: "uncertainty_stratified"
+  pseudo_conf_threshold: 0.90
+  quantize_linear: false

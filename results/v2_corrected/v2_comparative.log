@@ -1,0 +1,55 @@
+[2026-12-08 18:29:34,329] [v2_comparative] [INFO] Starting v2 Comparative Suite | code_hash=029fe4e5bad65c99 | seeds=[42, 100, 202, 303, 404, 505, 606, 707, 808, 909]
+[2026-12-08 18:29:35,924] [v2_comparative] [INFO] ================ SEED 42 (1/10) ================
+[2026-12-08 18:29:53,121] [v2_comparative] [INFO] UNSW_Full GA selected 9 features: ['service', 'sttl', 'sload', 'dloss', 'swin', 'stcpb', 'smean', 'ct_state_ttl', 'ct_dst_src_ltm']
+[2026-12-08 18:31:56,678] [v2_comparative] [INFO] Seed 42 UNSW_Full River HAT trained on 105204 samples (100% of train) in 24.1s
+[2026-12-08 18:33:56,850] [v2_comparative] [INFO] UNSW_Known GA selected 8 features: ['sbytes', 'rate', 'dwin', 'tcprtt', 'synack', 'ct_state_ttl', 'ct_srv_dst', 'is_sm_ips_ports']
+[2026-12-08 18:35:42,706] [v2_comparative] [INFO] Seed 42 UNSW_Known River HAT trained on 88545 samples (100% of train) in 31.2s
+[2026-12-08 18:36:49,966] [v2_comparative] [INFO] CICIDS2017 GA selected 30 features
+[2026-12-08 18:38:01,437] [v2_comparative] [INFO] Seed 42 CICIDS2017 River HAT trained on 53549 samples (100% of train) in 29.1s
+[2026-12-08 18:38:36,909] [v2_comparative] [INFO] Finished SEED 42 in 541.0s | total runs so far: 96
+[2026-12-08 18:38:36,909] [v2_comparative] [INFO] ================ SEED 100 (2/10) ================
+[2026-12-08 18:40:37,494] [v2_comparative] [INFO] Seed 100 UNSW_Full River HAT trained on 105204 samples (100% of train) in 31.6s
+[2026-12-08 18:44:18,559] [v2_comparative] [INFO] Seed 100 UNSW_Known River HAT trained on 88545 samples (100% of train) in 32.5s
+[2026-12-08 18:46:00,156] [v2_comparative] [INFO] Seed 100 CICIDS2017 River HAT trained on 53549 samples (100% of train) in 25.8s
+[2026-12-08 18:46:31,027] [v2_comparative] [INFO] Finished SEED 100 in 474.1s | total runs so far: 192
+[2026-12-08 18:46:31,027] [v2_comparative] [INFO] ================ SEED 202 (3/10) ================
+[2026-12-08 18:48:29,151] [v2_comparative] [INFO] Seed 202 UNSW_Full River HAT trained on 105204 samples (100% of train) in 36.2s
+[2026-12-08 18:52:20,414] [v2_comparative] [INFO] Seed 202 UNSW_Known River HAT trained on 88545 samples (100% of train) in 23.5s
+[2026-12-08 18:54:16,327] [v2_comparative] [INFO] Seed 202 CICIDS2017 River HAT trained on 53549 samples (100% of train) in 26.7s
+[2026-12-08 18:54:51,790] [v2_comparative] [INFO] Finished SEED 202 in 500.8s | total runs so far: 288
+[2026-12-08 18:54:51,791] [v2_comparative] [INFO] ================ SEED 303 (4/10) ================
+[2026-12-08 18:57:04,218] [v2_comparative] [INFO] Seed 303 UNSW_Full River HAT trained on 105204 samples (100% of train) in 36.1s
+[2026-12-08 19:00:43,616] [v2_comparative] [INFO] Seed 303 UNSW_Known River HAT trained on 88545 samples (100% of train) in 31.6s
+[2026-12-08 19:02:42,314] [v2_comparative] [INFO] Seed 303 CICIDS2017 River HAT trained on 53549 samples (100% of train) in 28.3s
+[2026-12-08 19:03:14,943] [v2_comparative] [INFO] Finished SEED 303 in 503.1s | total runs so far: 384
+[2026-12-08 19:03:14,943] [v2_comparative] [INFO] ================ SEED 404 (5/10) ================
+[2026-12-08 19:05:12,741] [v2_comparative] [INFO] Seed 404 UNSW_Full River HAT trained on 105204 samples (100% of train) in 25.1s
+[2026-12-08 19:08:33,133] [v2_comparative] [INFO] Seed 404 UNSW_Known River HAT trained on 88545 samples (100% of train) in 25.6s
+[2026-12-08 19:10:23,521] [v2_comparative] [INFO] Seed 404 CICIDS2017 River HAT trained on 53549 samples (100% of train) in 28.4s
+[2026-12-08 19:10:57,572] [v2_comparative] [INFO] Finished SEED 404 in 462.6s | total runs so far: 480
+[2026-12-08 19:10:57,572] [v2_comparative] [INFO] ================ SEED 505 (6/10) ================
+[2026-12-08 19:13:01,563] [v2_comparative] [INFO] Seed 505 UNSW_Full River HAT trained on 105204 samples (100% of train) in 34.9s
+[2026-12-08 19:16:27,206] [v2_comparative] [INFO] Seed 505 UNSW_Known River HAT trained on 88545 samples (100% of train) in 28.6s
+[2026-12-08 19:18:15,668] [v2_comparative] [INFO] Seed 505 CICIDS2017 River HAT trained on 53549 samples (100% of train) in 28.5s
+[2026-12-08 19:18:49,576] [v2_comparative] [INFO] Finished SEED 505 in 472.0s | total runs so far: 576
+[2026-12-08 19:18:49,576] [v2_comparative] [INFO] ================ SEED 606 (7/10) ================
+[2026-12-08 19:20:46,934] [v2_comparative] [INFO] Seed 606 UNSW_Full River HAT trained on 105204 samples (100% of train) in 33.4s
+[2026-12-08 19:24:01,609] [v2_comparative] [INFO] Seed 606 UNSW_Known River HAT trained on 88545 samples (100% of train) in 26.6s
+[2026-12-08 19:25:43,295] [v2_comparative] [INFO] Seed 606 CICIDS2017 River HAT trained on 53549 samples (100% of train) in 25.4s
+[2026-12-08 19:26:16,685] [v2_comparative] [INFO] Finished SEED 606 in 447.1s | total runs so far: 672
+[2026-12-08 19:26:16,685] [v2_comparative] [INFO] ================ SEED 707 (8/10) ================
+[2026-12-08 19:28:12,227] [v2_comparative] [INFO] Seed 707 UNSW_Full River HAT trained on 105204 samples (100% of train) in 33.6s
+[2026-12-08 19:32:30,930] [v2_comparative] [INFO] Seed 707 UNSW_Known River HAT trained on 88545 samples (100% of train) in 31.9s
+[2026-12-08 19:34:51,754] [v2_comparative] [INFO] Seed 707 CICIDS2017 River HAT trained on 53549 samples (100% of train) in 32.1s
+[2026-12-08 19:35:30,301] [v2_comparative] [INFO] Finished SEED 707 in 553.6s | total runs so far: 768
+[2026-12-08 19:35:30,301] [v2_comparative] [INFO] ================ SEED 808 (9/10) ================
+[2026-12-08 19:37:36,346] [v2_comparative] [INFO] Seed 808 UNSW_Full River HAT trained on 105204 samples (100% of train) in 24.4s
+[2026-12-08 19:41:09,175] [v2_comparative] [INFO] Seed 808 UNSW_Known River HAT trained on 88545 samples (100% of train) in 21.9s
+[2026-12-08 19:42:55,810] [v2_comparative] [INFO] Seed 808 CICIDS2017 River HAT trained on 53549 samples (100% of train) in 22.9s
+[2026-12-08 19:43:32,433] [v2_comparative] [INFO] Finished SEED 808 in 482.1s | total runs so far: 864
+[2026-12-08 19:43:32,434] [v2_comparative] [INFO] ================ SEED 909 (10/10) ================
+[2026-12-08 19:45:49,132] [v2_comparative] [INFO] Seed 909 UNSW_Full River HAT trained on 105204 samples (100% of train) in 28.8s
+[2026-12-08 19:49:35,582] [v2_comparative] [INFO] Seed 909 UNSW_Known River HAT trained on 88545 samples (100% of train) in 25.8s
+[2026-12-08 19:51:17,534] [v2_comparative] [INFO] Seed 909 CICIDS2017 River HAT trained on 53549 samples (100% of train) in 25.6s
+[2026-12-08 19:51:48,217] [v2_comparative] [INFO] Finished SEED 909 in 495.8s | total runs so far: 960
+[2026-12-08 19:51:48,675] [v2_comparative] [INFO] ALL DONE: 960 runs, 88 statistical tests, 960 manifest entries.

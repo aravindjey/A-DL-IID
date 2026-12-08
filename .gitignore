@@ -1,0 +1,21 @@
+# Python environments & caches
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+*.egg-info/
+.ipynb_checkpoints/
+
+# OS & editor artifacts
+.DS_Store
+Thumbs.db
+*.swp
+
+# Raw datasets (documented in data/README.md; too large for GitHub)
+data/raw/
+data/processed/
+
+# Third-party reference clone (cited in research/reproduction/original_code_audit.md)
+external/DL-IID/

@@ -1,0 +1,1684 @@
+{
+  "leakage_audits": [
+    {
+      "dataset_tag": "UNSW_Full",
+      "seed": 42,
+      "counts": {
+        "train": 105204,
+        "val": 17534,
+        "ref_cal": 8767,
+        "replay_init": 8767,
+        "stream_pool": 35069
+      },
+      "pairwise_overlaps": {
+        "train_x_val": 0,
+        "train_x_ref_cal": 0,
+        "train_x_replay_init": 0,
+        "train_x_stream_pool": 0,
+        "val_x_ref_cal": 0,
+        "val_x_replay_init": 0,
+        "val_x_stream_pool": 0,
+        "ref_cal_x_replay_init": 0,
+        "ref_cal_x_stream_pool": 0,
+        "replay_init_x_stream_pool": 0
+      },
+      "all_zero_overlap": true
+    },
+    {
+      "seed": 42,
+      "scenario": "UNSW_stationary",
+      "n_windows": 18,
+      "total_stream_samples": 27000,
+      "unique_stream_samples": 27000,
+      "inter_window_duplicates": 0,
+      "forbidden_split_overlaps": {
+        "train": 0,
+        "val": 0,
+        "ref_cal": 0,
+        "replay_init": 0
+      },
+      "verified_leak_free": true
+    },
+    {
+      "seed": 42,
+      "scenario": "UNSW_natural_official_shift",
+      "n_windows": 18,
+      "total_stream_samples": 27000,
+      "unique_stream_samples": 27000,
+      "inter_window_duplicates": 0,
+      "forbidden_split_overlaps": {
+        "train": 0,
+        "val": 0,
+        "ref_cal": 0,
+        "replay_init": 0
+      },
+      "verified_leak_free": true
+    },
+    {
+      "seed": 42,
+      "scenario": "UNSW_pure_sudden_covariate",
+      "n_windows": 18,
+      "total_stream_samples": 27000,
+      "unique_stream_samples": 27000,
+      "inter_window_duplicates": 0,
+      "forbidden_split_overlaps": {
+        "train": 0,
+        "val": 0,
+        "ref_cal": 0,
+        "replay_init": 0
+      },
+      "verified_leak_free": true
+    },
+    {
+      "seed": 42,
+      "scenario": "UNSW_gradual_covariate",
+      "n_windows": 18,
+      "total_stream_samples": 27000,
+      "unique_stream_samples": 27000,
+      "inter_window_duplicates": 0,
+      "forbidden_split_overlaps": {
+        "train": 0,
+        "val": 0,
+        "ref_cal": 0,
+        "replay_init": 0
+      },
+      "verified_leak_free": true
+    },
+    {
+      "seed": 42,
+      "scenario": "UNSW_recurring_regime",
+      "n_windows": 18,
+      "total_stream_samples": 27000,
+      "unique_stream_samples": 27000,
+      "inter_window_duplicates": 0,
+      "forbidden_split_overlaps": {
+        "train": 0,
+        "val": 0,
+        "ref_cal": 0,
+        "replay_init": 0
+      },
+      "verified_leak_free": true
+    },
+    {
+      "dataset_tag": "UNSW_KnownOnly",
+      "seed": 42,
+      "counts": {
+        "train": 88545,
+        "val": 14758,
+        "ref_cal": 7379,
+        "replay_init": 7379,
+        "stream_pool": 29516
+      },
+      "pairwise_overlaps": {
+        "train_x_val": 0,
+        "train_x_ref_cal": 0,
+        "train_x_replay_init": 0,
+        "train_x_stream_pool": 0,
+        "val_x_ref_cal": 0,
+        "val_x_replay_init": 0,
+        "val_x_stream_pool": 0,
+        "ref_cal_x_replay_init": 0,
+        "ref_cal_x_stream_pool": 0,
+        "replay_init_x_stream_pool": 0
+      },
+      "all_zero_overlap": true
+    },
+    {
+      "seed": 42,
+      "scenario": "UNSW_pure_unseen_attacks",
+      "n_windows": 18,
+      "total_stream_samples": 21600,
+      "unique_stream_samples": 21600,
+      "inter_window_duplicates": 0,
+      "forbidden_split_overlaps": {
+        "train": 0,
+        "val": 0,
+        "ref_cal": 0,
+        "replay_init": 0
+      },
+      "verified_leak_free": true
+    },
+    {
+      "seed": 42,
+      "scenario": "UNSW_unseen_plus_covariate",
+      "n_windows": 18,
+      "total_stream_samples": 21600,
+      "unique_stream_samples": 21600,
+      "inter_window_duplicates": 0,
+      "forbidden_split_overlaps": {
+        "train": 0,
+        "val": 0,
+        "ref_cal": 0,
+        "replay_init": 0
+      },
+      "verified_leak_free": true
+    },
+    {
+      "seed": 42,
+      "scenario": "CICIDS2017_natural_multiday",
+      "n_windows": 15,
+      "total_stream_samples": 30000,
+      "unique_stream_samples": 30000,
+      "inter_window_duplicates": 0,
+      "forbidden_split_overlaps": {
+        "train": 0,
+        "val": 0,
+        "ref_cal": 0,
+        "replay_init": 0
+      },
+      "verified_leak_free": true
+    },
+    {
+      "dataset_tag": "UNSW_Full",
+      "seed": 100,
+      "counts": {
+        "train": 105204,
+        "val": 17534,
+        "ref_cal": 8767,
+        "replay_init": 8767,
+        "stream_pool": 35069
+      },
+      "pairwise_overlaps": {
+        "train_x_val": 0,
+        "train_x_ref_cal": 0,
+        "train_x_replay_init": 0,
+        "train_x_stream_pool": 0,
+        "val_x_ref_cal": 0,
+        "val_x_replay_init": 0,
+        "val_x_stream_pool": 0,
+        "ref_cal_x_replay_init": 0,
+        "ref_cal_x_stream_pool": 0,
+        "replay_init_x_stream_pool": 0
+      },
+      "all_zero_overlap": true
+    },
+    {
+      "seed": 100,
+      "scenario": "UNSW_stationary",
+      "n_windows": 18,
+      "total_stream_samples": 27000,
+      "unique_stream_samples": 27000,
+      "inter_window_duplicates": 0,
+      "forbidden_split_overlaps": {
+        "train": 0,
+        "val": 0,
+        "ref_cal": 0,
+        "replay_init": 0
+      },
+      "verified_leak_free": true
+    },
+    {
+      "seed": 100,
+      "scenario": "UNSW_natural_official_shift",
+      "n_windows": 18,
+      "total_stream_samples": 27000,
+      "unique_stream_samples": 27000,
+      "inter_window_duplicates": 0,
+      "forbidden_split_overlaps": {
+        "train": 0,
+        "val": 0,
+        "ref_cal": 0,
+        "replay_init": 0
+      },
+      "verified_leak_free": true
+    },
+    {
+      "seed": 100,
+      "scenario": "UNSW_pure_sudden_covariate",
+      "n_windows": 18,
+      "total_stream_samples": 27000,
+      "unique_stream_samples": 27000,
+      "inter_window_duplicates": 0,
+      "forbidden_split_overlaps": {
+        "train": 0,
+        "val": 0,
+        "ref_cal": 0,
+        "replay_init": 0
+      },
+      "verified_leak_free": true
+    },
+    {
+      "seed": 100,
+      "scenario": "UNSW_gradual_covariate",
+      "n_windows": 18,
+      "total_stream_samples": 27000,
+      "unique_stream_samples": 27000,
+      "inter_window_duplicates": 0,
+      "forbidden_split_overlaps": {
+        "train": 0,
+        "val": 0,
+        "ref_cal": 0,
+        "replay_init": 0
+      },
+      "verified_leak_free": true
+    },
+    {
+      "seed": 100,
+      "scenario": "UNSW_recurring_regime",
+      "n_windows": 18,
+      "total_stream_samples": 27000,
+      "unique_stream_samples": 27000,
+      "inter_window_duplicates": 0,
+      "forbidden_split_overlaps": {
+        "train": 0,
+        "val": 0,
+        "ref_cal": 0,
+        "replay_init": 0
+      },
+      "verified_leak_free": true
+    },
+    {
+      "dataset_tag": "UNSW_KnownOnly",
+      "seed": 100,
+      "counts": {
+        "train": 88545,
+        "val": 14758,
+        "ref_cal": 7379,
+        "replay_init": 7379,
+        "stream_pool": 29516
+      },
+      "pairwise_overlaps": {
+        "train_x_val": 0,
+        "train_x_ref_cal": 0,
+        "train_x_replay_init": 0,
+        "train_x_stream_pool": 0,
+        "val_x_ref_cal": 0,
+        "val_x_replay_init": 0,
+        "val_x_stream_pool": 0,
+        "ref_cal_x_replay_init": 0,
+        "ref_cal_x_stream_pool": 0,
+        "replay_init_x_stream_pool": 0
+      },
+      "all_zero_overlap": true
+    },
+    {
+      "seed": 100,
+      "scenario": "UNSW_pure_unseen_attacks",
+      "n_windows": 18,
+      "total_stream_samples": 21600,
+      "unique_stream_samples": 21600,
+      "inter_window_duplicates": 0,
+      "forbidden_split_overlaps": {
+        "train": 0,
+        "val": 0,
+        "ref_cal": 0,
+        "replay_init": 0
+      },
+      "verified_leak_free": true
+    },
+    {
+      "seed": 100,
+      "scenario": "UNSW_unseen_plus_covariate",
+      "n_windows": 18,
+      "total_stream_samples": 21600,
+      "unique_stream_samples": 21600,
+      "inter_window_duplicates": 0,
+      "forbidden_split_overlaps": {
+        "train": 0,
+        "val": 0,
+        "ref_cal": 0,
+        "replay_init": 0
+      },
+      "verified_leak_free": true
+    },
+    {
+      "seed": 100,
+      "scenario": "CICIDS2017_natural_multiday",
+      "n_windows": 15,
+      "total_stream_samples": 30000,
+      "unique_stream_samples": 30000,
+      "inter_window_duplicates": 0,
+      "forbidden_split_overlaps": {
+        "train": 0,
+        "val": 0,
+        "ref_cal": 0,
+        "replay_init": 0
+      },
+      "verified_leak_free": true
+    },
+    {
+      "dataset_tag": "UNSW_Full",
+      "seed": 202,
+      "counts": {
+        "train": 105204,
+        "val": 17534,
+        "ref_cal": 8767,
+        "replay_init": 8767,
+        "stream_pool": 35069
+      },
+      "pairwise_overlaps": {
+        "train_x_val": 0,
+        "train_x_ref_cal": 0,
+        "train_x_replay_init": 0,
+        "train_x_stream_pool": 0,
+        "val_x_ref_cal": 0,
+        "val_x_replay_init": 0,
+        "val_x_stream_pool": 0,
+        "ref_cal_x_replay_init": 0,
+        "ref_cal_x_stream_pool": 0,
+        "replay_init_x_stream_pool": 0
+      },
+      "all_zero_overlap": true
+    },
+    {
+      "seed": 202,
+      "scenario": "UNSW_stationary",
+      "n_windows": 18,
+      "total_stream_samples": 27000,
+      "unique_stream_samples": 27000,
+      "inter_window_duplicates": 0,
+      "forbidden_split_overlaps": {
+        "train": 0,
+        "val": 0,
+        "ref_cal": 0,
+        "replay_init": 0
+      },
+      "verified_leak_free": true
+    },
+    {
+      "seed": 202,
+      "scenario": "UNSW_natural_official_shift",
+      "n_windows": 18,
+      "total_stream_samples": 27000,
+      "unique_stream_samples": 27000,
+      "inter_window_duplicates": 0,
+      "forbidden_split_overlaps": {
+        "train": 0,
+        "val": 0,
+        "ref_cal": 0,
+        "replay_init": 0
+      },
+      "verified_leak_free": true
+    },
+    {
+      "seed": 202,
+      "scenario": "UNSW_pure_sudden_covariate",
+      "n_windows": 18,
+      "total_stream_samples": 27000,
+      "unique_stream_samples": 27000,
+      "inter_window_duplicates": 0,
+      "forbidden_split_overlaps": {
+        "train": 0,
+        "val": 0,
+        "ref_cal": 0,
+        "replay_init": 0
+      },
+      "verified_leak_free": true
+    },
+    {
+      "seed": 202,
+      "scenario": "UNSW_gradual_covariate",
+      "n_windows": 18,
+      "total_stream_samples": 27000,
+      "unique_stream_samples": 27000,
+      "inter_window_duplicates": 0,
+      "forbidden_split_overlaps": {
+        "train": 0,
+        "val": 0,
+        "ref_cal": 0,
+        "replay_init": 0
+      },
+      "verified_leak_free": true
+    },
+    {
+      "seed": 202,
+      "scenario": "UNSW_recurring_regime",
+      "n_windows": 18,
+      "total_stream_samples": 27000,
+      "unique_stream_samples": 27000,
+      "inter_window_duplicates": 0,
+      "forbidden_split_overlaps": {
+        "train": 0,
+        "val": 0,
+        "ref_cal": 0,
+        "replay_init": 0
+      },
+      "verified_leak_free": true
+    },
+    {
+      "dataset_tag": "UNSW_KnownOnly",
+      "seed": 202,
+      "counts": {
+        "train": 88545,
+        "val": 14758,
+        "ref_cal": 7379,
+        "replay_init": 7379,
+        "stream_pool": 29516
+      },
+      "pairwise_overlaps": {
+        "train_x_val": 0,
+        "train_x_ref_cal": 0,
+        "train_x_replay_init": 0,
+        "train_x_stream_pool": 0,
+        "val_x_ref_cal": 0,
+        "val_x_replay_init": 0,
+        "val_x_stream_pool": 0,
+        "ref_cal_x_replay_init": 0,
+        "ref_cal_x_stream_pool": 0,
+        "replay_init_x_stream_pool": 0
+      },
+      "all_zero_overlap": true
+    },
+    {
+      "seed": 202,
+      "scenario": "UNSW_pure_unseen_attacks",
+      "n_windows": 18,
+      "total_stream_samples": 21600,
+      "unique_stream_samples": 21600,
+      "inter_window_duplicates": 0,
+      "forbidden_split_overlaps": {
+        "train": 0,
+        "val": 0,
+        "ref_cal": 0,
+        "replay_init": 0
+      },
+      "verified_leak_free": true
+    },
+    {
+      "seed": 202,
+      "scenario": "UNSW_unseen_plus_covariate",
+      "n_windows": 18,
+      "total_stream_samples": 21600,
+      "unique_stream_samples": 21600,
+      "inter_window_duplicates": 0,
+      "forbidden_split_overlaps": {
+        "train": 0,
+        "val": 0,
+        "ref_cal": 0,
+        "replay_init": 0
+      },
+      "verified_leak_free": true
+    },
+    {
+      "seed": 202,
+      "scenario": "CICIDS2017_natural_multiday",
+      "n_windows": 15,
+      "total_stream_samples": 30000,
+      "unique_stream_samples": 30000,
+      "inter_window_duplicates": 0,
+      "forbidden_split_overlaps": {
+        "train": 0,
+        "val": 0,
+        "ref_cal": 0,
+        "replay_init": 0
+      },
+      "verified_leak_free": true
+    },
+    {
+      "dataset_tag": "UNSW_Full",
+      "seed": 303,
+      "counts": {
+        "train": 105204,
+        "val": 17534,
+        "ref_cal": 8767,
+        "replay_init": 8767,
+        "stream_pool": 35069
+      },
+      "pairwise_overlaps": {
+        "train_x_val": 0,
+        "train_x_ref_cal": 0,
+        "train_x_replay_init": 0,
+        "train_x_stream_pool": 0,
+        "val_x_ref_cal": 0,
+        "val_x_replay_init": 0,
+        "val_x_stream_pool": 0,
+        "ref_cal_x_replay_init": 0,
+        "ref_cal_x_stream_pool": 0,
+        "replay_init_x_stream_pool": 0
+      },
+      "all_zero_overlap": true
+    },
+    {
+      "seed": 303,
+      "scenario": "UNSW_stationary",
+      "n_windows": 18,
+      "total_stream_samples": 27000,
+      "unique_stream_samples": 27000,
+      "inter_window_duplicates": 0,
+      "forbidden_split_overlaps": {
+        "train": 0,
+        "val": 0,
+        "ref_cal": 0,
+        "replay_init": 0
+      },
+      "verified_leak_free": true
+    },
+    {
+      "seed": 303,
+      "scenario": "UNSW_natural_official_shift",
+      "n_windows": 18,
+      "total_stream_samples": 27000,
+      "unique_stream_samples": 27000,
+      "inter_window_duplicates": 0,
+      "forbidden_split_overlaps": {
+        "train": 0,
+        "val": 0,
+        "ref_cal": 0,
+        "replay_init": 0
+      },
+      "verified_leak_free": true
+    },
+    {
+      "seed": 303,
+      "scenario": "UNSW_pure_sudden_covariate",
+      "n_windows": 18,
+      "total_stream_samples": 27000,
+      "unique_stream_samples": 27000,
+      "inter_window_duplicates": 0,
+      "forbidden_split_overlaps": {
+        "train": 0,
+        "val": 0,
+        "ref_cal": 0,
+        "replay_init": 0
+      },
+      "verified_leak_free": true
+    },
+    {
+      "seed": 303,
+      "scenario": "UNSW_gradual_covariate",
+      "n_windows": 18,
+      "total_stream_samples": 27000,
+      "unique_stream_samples": 27000,
+      "inter_window_duplicates": 0,
+      "forbidden_split_overlaps": {
+        "train": 0,
+        "val": 0,
+        "ref_cal": 0,
+        "replay_init": 0
+      },
+      "verified_leak_free": true
+    },
+    {
+      "seed": 303,
+      "scenario": "UNSW_recurring_regime",
+      "n_windows": 18,
+      "total_stream_samples": 27000,
+      "unique_stream_samples": 27000,
+      "inter_window_duplicates": 0,
+      "forbidden_split_overlaps": {
+        "train": 0,
+        "val": 0,
+        "ref_cal": 0,
+        "replay_init": 0
+      },
+      "verified_leak_free": true
+    },
+    {
+      "dataset_tag": "UNSW_KnownOnly",
+      "seed": 303,
+      "counts": {
+        "train": 88545,
+        "val": 14758,
+        "ref_cal": 7379,
+        "replay_init": 7379,
+        "stream_pool": 29516
+      },
+      "pairwise_overlaps": {
+        "train_x_val": 0,
+        "train_x_ref_cal": 0,
+        "train_x_replay_init": 0,
+        "train_x_stream_pool": 0,
+        "val_x_ref_cal": 0,
+        "val_x_replay_init": 0,
+        "val_x_stream_pool": 0,
+        "ref_cal_x_replay_init": 0,
+        "ref_cal_x_stream_pool": 0,
+        "replay_init_x_stream_pool": 0
+      },
+      "all_zero_overlap": true
+    },
+    {
+      "seed": 303,
+      "scenario": "UNSW_pure_unseen_attacks",
+      "n_windows": 18,
+      "total_stream_samples": 21600,
+      "unique_stream_samples": 21600,
+      "inter_window_duplicates": 0,
+      "forbidden_split_overlaps": {
+        "train": 0,
+        "val": 0,
+        "ref_cal": 0,
+        "replay_init": 0
+      },
+      "verified_leak_free": true
+    },
+    {
+      "seed": 303,
+      "scenario": "UNSW_unseen_plus_covariate",
+      "n_windows": 18,
+      "total_stream_samples": 21600,
+      "unique_stream_samples": 21600,
+      "inter_window_duplicates": 0,
+      "forbidden_split_overlaps": {
+        "train": 0,
+        "val": 0,
+        "ref_cal": 0,
+        "replay_init": 0
+      },
+      "verified_leak_free": true
+    },
+    {
+      "seed": 303,
+      "scenario": "CICIDS2017_natural_multiday",
+      "n_windows": 15,
+      "total_stream_samples": 30000,
+      "unique_stream_samples": 30000,
+      "inter_window_duplicates": 0,
+      "forbidden_split_overlaps": {
+        "train": 0,
+        "val": 0,
+        "ref_cal": 0,
+        "replay_init": 0
+      },
+      "verified_leak_free": true
+    },
+    {
+      "dataset_tag": "UNSW_Full",
+      "seed": 404,
+      "counts": {
+        "train": 105204,
+        "val": 17534,
+        "ref_cal": 8767,
+        "replay_init": 8767,
+        "stream_pool": 35069
+      },
+      "pairwise_overlaps": {
+        "train_x_val": 0,
+        "train_x_ref_cal": 0,
+        "train_x_replay_init": 0,
+        "train_x_stream_pool": 0,
+        "val_x_ref_cal": 0,
+        "val_x_replay_init": 0,
+        "val_x_stream_pool": 0,
+        "ref_cal_x_replay_init": 0,
+        "ref_cal_x_stream_pool": 0,
+        "replay_init_x_stream_pool": 0
+      },
+      "all_zero_overlap": true
+    },
+    {
+      "seed": 404,
+      "scenario": "UNSW_stationary",
+      "n_windows": 18,
+      "total_stream_samples": 27000,
+      "unique_stream_samples": 27000,
+      "inter_window_duplicates": 0,
+      "forbidden_split_overlaps": {
+        "train": 0,
+        "val": 0,
+        "ref_cal": 0,
+        "replay_init": 0
+      },
+      "verified_leak_free": true
+    },
+    {
+      "seed": 404,
+      "scenario": "UNSW_natural_official_shift",
+      "n_windows": 18,
+      "total_stream_samples": 27000,
+      "unique_stream_samples": 27000,
+      "inter_window_duplicates": 0,
+      "forbidden_split_overlaps": {
+        "train": 0,
+        "val": 0,
+        "ref_cal": 0,
+        "replay_init": 0
+      },
+      "verified_leak_free": true
+    },
+    {
+      "seed": 404,
+      "scenario": "UNSW_pure_sudden_covariate",
+      "n_windows": 18,
+      "total_stream_samples": 27000,
+      "unique_stream_samples": 27000,
+      "inter_window_duplicates": 0,
+      "forbidden_split_overlaps": {
+        "train": 0,
+        "val": 0,
+        "ref_cal": 0,
+        "replay_init": 0
+      },
+      "verified_leak_free": true
+    },
+    {
+      "seed": 404,
+      "scenario": "UNSW_gradual_covariate",
+      "n_windows": 18,
+      "total_stream_samples": 27000,
+      "unique_stream_samples": 27000,
+      "inter_window_duplicates": 0,
+      "forbidden_split_overlaps": {
+        "train": 0,
+        "val": 0,
+        "ref_cal": 0,
+        "replay_init": 0
+      },
+      "verified_leak_free": true
+    },
+    {
+      "seed": 404,
+      "scenario": "UNSW_recurring_regime",
+      "n_windows": 18,
+      "total_stream_samples": 27000,
+      "unique_stream_samples": 27000,
+      "inter_window_duplicates": 0,
+      "forbidden_split_overlaps": {
+        "train": 0,
+        "val": 0,
+        "ref_cal": 0,
+        "replay_init": 0
+      },
+      "verified_leak_free": true
+    },
+    {
+      "dataset_tag": "UNSW_KnownOnly",
+      "seed": 404,
+      "counts": {
+        "train": 88545,
+        "val": 14758,
+        "ref_cal": 7379,
+        "replay_init": 7379,
+        "stream_pool": 29516
+      },
+      "pairwise_overlaps": {
+        "train_x_val": 0,
+        "train_x_ref_cal": 0,
+        "train_x_replay_init": 0,
+        "train_x_stream_pool": 0,
+        "val_x_ref_cal": 0,
+        "val_x_replay_init": 0,
+        "val_x_stream_pool": 0,
+        "ref_cal_x_replay_init": 0,
+        "ref_cal_x_stream_pool": 0,
+        "replay_init_x_stream_pool": 0
+      },
+      "all_zero_overlap": true
+    },
+    {
+      "seed": 404,
+      "scenario": "UNSW_pure_unseen_attacks",
+      "n_windows": 18,
+      "total_stream_samples": 21600,
+      "unique_stream_samples": 21600,
+      "inter_window_duplicates": 0,
+      "forbidden_split_overlaps": {
+        "train": 0,
+        "val": 0,
+        "ref_cal": 0,
+        "replay_init": 0
+      },
+      "verified_leak_free": true
+    },
+    {
+      "seed": 404,
+      "scenario": "UNSW_unseen_plus_covariate",
+      "n_windows": 18,
+      "total_stream_samples": 21600,
+      "unique_stream_samples": 21600,
+      "inter_window_duplicates": 0,
+      "forbidden_split_overlaps": {
+        "train": 0,
+        "val": 0,
+        "ref_cal": 0,
+        "replay_init": 0
+      },
+      "verified_leak_free": true
+    },
+    {
+      "seed": 404,
+      "scenario": "CICIDS2017_natural_multiday",
+      "n_windows": 15,
+      "total_stream_samples": 30000,
+      "unique_stream_samples": 30000,
+      "inter_window_duplicates": 0,
+      "forbidden_split_overlaps": {
+        "train": 0,
+        "val": 0,
+        "ref_cal": 0,
+        "replay_init": 0
+      },
+      "verified_leak_free": true
+    },
+    {
+      "dataset_tag": "UNSW_Full",
+      "seed": 505,
+      "counts": {
+        "train": 105204,
+        "val": 17534,
+        "ref_cal": 8767,
+        "replay_init": 8767,
+        "stream_pool": 35069
+      },
+      "pairwise_overlaps": {
+        "train_x_val": 0,
+        "train_x_ref_cal": 0,
+        "train_x_replay_init": 0,
+        "train_x_stream_pool": 0,
+        "val_x_ref_cal": 0,
+        "val_x_replay_init": 0,
+        "val_x_stream_pool": 0,
+        "ref_cal_x_replay_init": 0,
+        "ref_cal_x_stream_pool": 0,
+        "replay_init_x_stream_pool": 0
+      },
+      "all_zero_overlap": true
+    },
+    {
+      "seed": 505,
+      "scenario": "UNSW_stationary",
+      "n_windows": 18,
+      "total_stream_samples": 27000,
+      "unique_stream_samples": 27000,
+      "inter_window_duplicates": 0,
+      "forbidden_split_overlaps": {
+        "train": 0,
+        "val": 0,
+        "ref_cal": 0,
+        "replay_init": 0
+      },
+      "verified_leak_free": true
+    },
+    {
+      "seed": 505,
+      "scenario": "UNSW_natural_official_shift",
+      "n_windows": 18,
+      "total_stream_samples": 27000,
+      "unique_stream_samples": 27000,
+      "inter_window_duplicates": 0,
+      "forbidden_split_overlaps": {
+        "train": 0,
+        "val": 0,
+        "ref_cal": 0,
+        "replay_init": 0
+      },
+      "verified_leak_free": true
+    },
+    {
+      "seed": 505,
+      "scenario": "UNSW_pure_sudden_covariate",
+      "n_windows": 18,
+      "total_stream_samples": 27000,
+      "unique_stream_samples": 27000,
+      "inter_window_duplicates": 0,
+      "forbidden_split_overlaps": {
+        "train": 0,
+        "val": 0,
+        "ref_cal": 0,
+        "replay_init": 0
+      },
+      "verified_leak_free": true
+    },
+    {
+      "seed": 505,
+      "scenario": "UNSW_gradual_covariate",
+      "n_windows": 18,
+      "total_stream_samples": 27000,
+      "unique_stream_samples": 27000,
+      "inter_window_duplicates": 0,
+      "forbidden_split_overlaps": {
+        "train": 0,
+        "val": 0,
+        "ref_cal": 0,
+        "replay_init": 0
+      },
+      "verified_leak_free": true
+    },
+    {
+      "seed": 505,
+      "scenario": "UNSW_recurring_regime",
+      "n_windows": 18,
+      "total_stream_samples": 27000,
+      "unique_stream_samples": 27000,
+      "inter_window_duplicates": 0,
+      "forbidden_split_overlaps": {
+        "train": 0,
+        "val": 0,
+        "ref_cal": 0,
+        "replay_init": 0
+      },
+      "verified_leak_free": true
+    },
+    {
+      "dataset_tag": "UNSW_KnownOnly",
+      "seed": 505,
+      "counts": {
+        "train": 88545,
+        "val": 14758,
+        "ref_cal": 7379,
+        "replay_init": 7379,
+        "stream_pool": 29516
+      },
+      "pairwise_overlaps": {
+        "train_x_val": 0,
+        "train_x_ref_cal": 0,
+        "train_x_replay_init": 0,
+        "train_x_stream_pool": 0,
+        "val_x_ref_cal": 0,
+        "val_x_replay_init": 0,
+        "val_x_stream_pool": 0,
+        "ref_cal_x_replay_init": 0,
+        "ref_cal_x_stream_pool": 0,
+        "replay_init_x_stream_pool": 0
+      },
+      "all_zero_overlap": true
+    },
+    {
+      "seed": 505,
+      "scenario": "UNSW_pure_unseen_attacks",
+      "n_windows": 18,
+      "total_stream_samples": 21600,
+      "unique_stream_samples": 21600,
+      "inter_window_duplicates": 0,
+      "forbidden_split_overlaps": {
+        "train": 0,
+        "val": 0,
+        "ref_cal": 0,
+        "replay_init": 0
+      },
+      "verified_leak_free": true
+    },
+    {
+      "seed": 505,
+      "scenario": "UNSW_unseen_plus_covariate",
+      "n_windows": 18,
+      "total_stream_samples": 21600,
+      "unique_stream_samples": 21600,
+      "inter_window_duplicates": 0,
+      "forbidden_split_overlaps": {
+        "train": 0,
+        "val": 0,
+        "ref_cal": 0,
+        "replay_init": 0
+      },
+      "verified_leak_free": true
+    },
+    {
+      "seed": 505,
+      "scenario": "CICIDS2017_natural_multiday",
+      "n_windows": 15,
+      "total_stream_samples": 30000,
+      "unique_stream_samples": 30000,
+      "inter_window_duplicates": 0,
+      "forbidden_split_overlaps": {
+        "train": 0,
+        "val": 0,
+        "ref_cal": 0,
+        "replay_init": 0
+      },
+      "verified_leak_free": true
+    },
+    {
+      "dataset_tag": "UNSW_Full",
+      "seed": 606,
+      "counts": {
+        "train": 105204,
+        "val": 17534,
+        "ref_cal": 8767,
+        "replay_init": 8767,
+        "stream_pool": 35069
+      },
+      "pairwise_overlaps": {
+        "train_x_val": 0,
+        "train_x_ref_cal": 0,
+        "train_x_replay_init": 0,
+        "train_x_stream_pool": 0,
+        "val_x_ref_cal": 0,
+        "val_x_replay_init": 0,
+        "val_x_stream_pool": 0,
+        "ref_cal_x_replay_init": 0,
+        "ref_cal_x_stream_pool": 0,
+        "replay_init_x_stream_pool": 0
+      },
+      "all_zero_overlap": true
+    },
+    {
+      "seed": 606,
+      "scenario": "UNSW_stationary",
+      "n_windows": 18,
+      "total_stream_samples": 27000,
+      "unique_stream_samples": 27000,
+      "inter_window_duplicates": 0,
+      "forbidden_split_overlaps": {
+        "train": 0,
+        "val": 0,
+        "ref_cal": 0,
+        "replay_init": 0
+      },
+      "verified_leak_free": true
+    },
+    {
+      "seed": 606,
+      "scenario": "UNSW_natural_official_shift",
+      "n_windows": 18,
+      "total_stream_samples": 27000,
+      "unique_stream_samples": 27000,
+      "inter_window_duplicates": 0,
+      "forbidden_split_overlaps": {
+        "train": 0,
+        "val": 0,
+        "ref_cal": 0,
+        "replay_init": 0
+      },
+      "verified_leak_free": true
+    },
+    {
+      "seed": 606,
+      "scenario": "UNSW_pure_sudden_covariate",
+      "n_windows": 18,
+      "total_stream_samples": 27000,
+      "unique_stream_samples": 27000,
+      "inter_window_duplicates": 0,
+      "forbidden_split_overlaps": {
+        "train": 0,
+        "val": 0,
+        "ref_cal": 0,
+        "replay_init": 0
+      },
+      "verified_leak_free": true
+    },
+    {
+      "seed": 606,
+      "scenario": "UNSW_gradual_covariate",
+      "n_windows": 18,
+      "total_stream_samples": 27000,
+      "unique_stream_samples": 27000,
+      "inter_window_duplicates": 0,
+      "forbidden_split_overlaps": {
+        "train": 0,
+        "val": 0,
+        "ref_cal": 0,
+        "replay_init": 0
+      },
+      "verified_leak_free": true
+    },
+    {
+      "seed": 606,
+      "scenario": "UNSW_recurring_regime",
+      "n_windows": 18,
+      "total_stream_samples": 27000,
+      "unique_stream_samples": 27000,
+      "inter_window_duplicates": 0,
+      "forbidden_split_overlaps": {
+        "train": 0,
+        "val": 0,
+        "ref_cal": 0,
+        "replay_init": 0
+      },
+      "verified_leak_free": true
+    },
+    {
+      "dataset_tag": "UNSW_KnownOnly",
+      "seed": 606,
+      "counts": {
+        "train": 88545,
+        "val": 14758,
+        "ref_cal": 7379,
+        "replay_init": 7379,
+        "stream_pool": 29516
+      },
+      "pairwise_overlaps": {
+        "train_x_val": 0,
+        "train_x_ref_cal": 0,
+        "train_x_replay_init": 0,
+        "train_x_stream_pool": 0,
+        "val_x_ref_cal": 0,
+        "val_x_replay_init": 0,
+        "val_x_stream_pool": 0,
+        "ref_cal_x_replay_init": 0,
+        "ref_cal_x_stream_pool": 0,
+        "replay_init_x_stream_pool": 0
+      },
+      "all_zero_overlap": true
+    },
+    {
+      "seed": 606,
+      "scenario": "UNSW_pure_unseen_attacks",
+      "n_windows": 18,
+      "total_stream_samples": 21600,
+      "unique_stream_samples": 21600,
+      "inter_window_duplicates": 0,
+      "forbidden_split_overlaps": {
+        "train": 0,
+        "val": 0,
+        "ref_cal": 0,
+        "replay_init": 0
+      },
+      "verified_leak_free": true
+    },
+    {
+      "seed": 606,
+      "scenario": "UNSW_unseen_plus_covariate",
+      "n_windows": 18,
+      "total_stream_samples": 21600,
+      "unique_stream_samples": 21600,
+      "inter_window_duplicates": 0,
+      "forbidden_split_overlaps": {
+        "train": 0,
+        "val": 0,
+        "ref_cal": 0,
+        "replay_init": 0
+      },
+      "verified_leak_free": true
+    },
+    {
+      "seed": 606,
+      "scenario": "CICIDS2017_natural_multiday",
+      "n_windows": 15,
+      "total_stream_samples": 30000,
+      "unique_stream_samples": 30000,
+      "inter_window_duplicates": 0,
+      "forbidden_split_overlaps": {
+        "train": 0,
+        "val": 0,
+        "ref_cal": 0,
+        "replay_init": 0
+      },
+      "verified_leak_free": true
+    },
+    {
+      "dataset_tag": "UNSW_Full",
+      "seed": 707,
+      "counts": {
+        "train": 105204,
+        "val": 17534,
+        "ref_cal": 8767,
+        "replay_init": 8767,
+        "stream_pool": 35069
+      },
+      "pairwise_overlaps": {
+        "train_x_val": 0,
+        "train_x_ref_cal": 0,
+        "train_x_replay_init": 0,
+        "train_x_stream_pool": 0,
+        "val_x_ref_cal": 0,
+        "val_x_replay_init": 0,
+        "val_x_stream_pool": 0,
+        "ref_cal_x_replay_init": 0,
+        "ref_cal_x_stream_pool": 0,
+        "replay_init_x_stream_pool": 0
+      },
+      "all_zero_overlap": true
+    },
+    {
+      "seed": 707,
+      "scenario": "UNSW_stationary",
+      "n_windows": 18,
+      "total_stream_samples": 27000,
+      "unique_stream_samples": 27000,
+      "inter_window_duplicates": 0,
+      "forbidden_split_overlaps": {
+        "train": 0,
+        "val": 0,
+        "ref_cal": 0,
+        "replay_init": 0
+      },
+      "verified_leak_free": true
+    },
+    {
+      "seed": 707,
+      "scenario": "UNSW_natural_official_shift",
+      "n_windows": 18,
+      "total_stream_samples": 27000,
+      "unique_stream_samples": 27000,
+      "inter_window_duplicates": 0,
+      "forbidden_split_overlaps": {
+        "train": 0,
+        "val": 0,
+        "ref_cal": 0,
+        "replay_init": 0
+      },
+      "verified_leak_free": true
+    },
+    {
+      "seed": 707,
+      "scenario": "UNSW_pure_sudden_covariate",
+      "n_windows": 18,
+      "total_stream_samples": 27000,
+      "unique_stream_samples": 27000,
+      "inter_window_duplicates": 0,
+      "forbidden_split_overlaps": {
+        "train": 0,
+        "val": 0,
+        "ref_cal": 0,
+        "replay_init": 0
+      },
+      "verified_leak_free": true
+    },
+    {
+      "seed": 707,
+      "scenario": "UNSW_gradual_covariate",
+      "n_windows": 18,
+      "total_stream_samples": 27000,
+      "unique_stream_samples": 27000,
+      "inter_window_duplicates": 0,
+      "forbidden_split_overlaps": {
+        "train": 0,
+        "val": 0,
+        "ref_cal": 0,
+        "replay_init": 0
+      },
+      "verified_leak_free": true
+    },
+    {
+      "seed": 707,
+      "scenario": "UNSW_recurring_regime",
+      "n_windows": 18,
+      "total_stream_samples": 27000,
+      "unique_stream_samples": 27000,
+      "inter_window_duplicates": 0,
+      "forbidden_split_overlaps": {
+        "train": 0,
+        "val": 0,
+        "ref_cal": 0,
+        "replay_init": 0
+      },
+      "verified_leak_free": true
+    },
+    {
+      "dataset_tag": "UNSW_KnownOnly",
+      "seed": 707,
+      "counts": {
+        "train": 88545,
+        "val": 14758,
+        "ref_cal": 7379,
+        "replay_init": 7379,
+        "stream_pool": 29516
+      },
+      "pairwise_overlaps": {
+        "train_x_val": 0,
+        "train_x_ref_cal": 0,
+        "train_x_replay_init": 0,
+        "train_x_stream_pool": 0,
+        "val_x_ref_cal": 0,
+        "val_x_replay_init": 0,
+        "val_x_stream_pool": 0,
+        "ref_cal_x_replay_init": 0,
+        "ref_cal_x_stream_pool": 0,
+        "replay_init_x_stream_pool": 0
+      },
+      "all_zero_overlap": true
+    },
+    {
+      "seed": 707,
+      "scenario": "UNSW_pure_unseen_attacks",
+      "n_windows": 18,
+      "total_stream_samples": 21600,
+      "unique_stream_samples": 21600,
+      "inter_window_duplicates": 0,
+      "forbidden_split_overlaps": {
+        "train": 0,
+        "val": 0,
+        "ref_cal": 0,
+        "replay_init": 0
+      },
+      "verified_leak_free": true
+    },
+    {
+      "seed": 707,
+      "scenario": "UNSW_unseen_plus_covariate",
+      "n_windows": 18,
+      "total_stream_samples": 21600,
+      "unique_stream_samples": 21600,
+      "inter_window_duplicates": 0,
+      "forbidden_split_overlaps": {
+        "train": 0,
+        "val": 0,
+        "ref_cal": 0,
+        "replay_init": 0
+      },
+      "verified_leak_free": true
+    },
+    {
+      "seed": 707,
+      "scenario": "CICIDS2017_natural_multiday",
+      "n_windows": 15,
+      "total_stream_samples": 30000,
+      "unique_stream_samples": 30000,
+      "inter_window_duplicates": 0,
+      "forbidden_split_overlaps": {
+        "train": 0,
+        "val": 0,
+        "ref_cal": 0,
+        "replay_init": 0
+      },
+      "verified_leak_free": true
+    },
+    {
+      "dataset_tag": "UNSW_Full",
+      "seed": 808,
+      "counts": {
+        "train": 105204,
+        "val": 17534,
+        "ref_cal": 8767,
+        "replay_init": 8767,
+        "stream_pool": 35069
+      },
+      "pairwise_overlaps": {
+        "train_x_val": 0,
+        "train_x_ref_cal": 0,
+        "train_x_replay_init": 0,
+        "train_x_stream_pool": 0,
+        "val_x_ref_cal": 0,
+        "val_x_replay_init": 0,
+        "val_x_stream_pool": 0,
+        "ref_cal_x_replay_init": 0,
+        "ref_cal_x_stream_pool": 0,
+        "replay_init_x_stream_pool": 0
+      },
+      "all_zero_overlap": true
+    },
+    {
+      "seed": 808,
+      "scenario": "UNSW_stationary",
+      "n_windows": 18,
+      "total_stream_samples": 27000,
+      "unique_stream_samples": 27000,
+      "inter_window_duplicates": 0,
+      "forbidden_split_overlaps": {
+        "train": 0,
+        "val": 0,
+        "ref_cal": 0,
+        "replay_init": 0
+      },
+      "verified_leak_free": true
+    },
+    {
+      "seed": 808,
+      "scenario": "UNSW_natural_official_shift",
+      "n_windows": 18,
+      "total_stream_samples": 27000,
+      "unique_stream_samples": 27000,
+      "inter_window_duplicates": 0,
+      "forbidden_split_overlaps": {
+        "train": 0,
+        "val": 0,
+        "ref_cal": 0,
+        "replay_init": 0
+      },
+      "verified_leak_free": true
+    },
+    {
+      "seed": 808,
+      "scenario": "UNSW_pure_sudden_covariate",
+      "n_windows": 18,
+      "total_stream_samples": 27000,
+      "unique_stream_samples": 27000,
+      "inter_window_duplicates": 0,
+      "forbidden_split_overlaps": {
+        "train": 0,
+        "val": 0,
+        "ref_cal": 0,
+        "replay_init": 0
+      },
+      "verified_leak_free": true
+    },
+    {
+      "seed": 808,
+      "scenario": "UNSW_gradual_covariate",
+      "n_windows": 18,
+      "total_stream_samples": 27000,
+      "unique_stream_samples": 27000,
+      "inter_window_duplicates": 0,
+      "forbidden_split_overlaps": {
+        "train": 0,
+        "val": 0,
+        "ref_cal": 0,
+        "replay_init": 0
+      },
+      "verified_leak_free": true
+    },
+    {
+      "seed": 808,
+      "scenario": "UNSW_recurring_regime",
+      "n_windows": 18,
+      "total_stream_samples": 27000,
+      "unique_stream_samples": 27000,
+      "inter_window_duplicates": 0,
+      "forbidden_split_overlaps": {
+        "train": 0,
+        "val": 0,
+        "ref_cal": 0,
+        "replay_init": 0
+      },
+      "verified_leak_free": true
+    },
+    {
+      "dataset_tag": "UNSW_KnownOnly",
+      "seed": 808,
+      "counts": {
+        "train": 88545,
+        "val": 14758,
+        "ref_cal": 7379,
+        "replay_init": 7379,
+        "stream_pool": 29516
+      },
+      "pairwise_overlaps": {
+        "train_x_val": 0,
+        "train_x_ref_cal": 0,
+        "train_x_replay_init": 0,
+        "train_x_stream_pool": 0,
+        "val_x_ref_cal": 0,
+        "val_x_replay_init": 0,
+        "val_x_stream_pool": 0,
+        "ref_cal_x_replay_init": 0,
+        "ref_cal_x_stream_pool": 0,
+        "replay_init_x_stream_pool": 0
+      },
+      "all_zero_overlap": true
+    },
+    {
+      "seed": 808,
+      "scenario": "UNSW_pure_unseen_attacks",
+      "n_windows": 18,
+      "total_stream_samples": 21600,
+      "unique_stream_samples": 21600,
+      "inter_window_duplicates": 0,
+      "forbidden_split_overlaps": {
+        "train": 0,
+        "val": 0,
+        "ref_cal": 0,
+        "replay_init": 0
+      },
+      "verified_leak_free": true
+    },
+    {
+      "seed": 808,
+      "scenario": "UNSW_unseen_plus_covariate",
+      "n_windows": 18,
+      "total_stream_samples": 21600,
+      "unique_stream_samples": 21600,
+      "inter_window_duplicates": 0,
+      "forbidden_split_overlaps": {
+        "train": 0,
+        "val": 0,
+        "ref_cal": 0,
+        "replay_init": 0
+      },
+      "verified_leak_free": true
+    },
+    {
+      "seed": 808,
+      "scenario": "CICIDS2017_natural_multiday",
+      "n_windows": 15,
+      "total_stream_samples": 30000,
+      "unique_stream_samples": 30000,
+      "inter_window_duplicates": 0,
+      "forbidden_split_overlaps": {
+        "train": 0,
+        "val": 0,
+        "ref_cal": 0,
+        "replay_init": 0
+      },
+      "verified_leak_free": true
+    },
+    {
+      "dataset_tag": "UNSW_Full",
+      "seed": 909,
+      "counts": {
+        "train": 105204,
+        "val": 17534,
+        "ref_cal": 8767,
+        "replay_init": 8767,
+        "stream_pool": 35069
+      },
+      "pairwise_overlaps": {
+        "train_x_val": 0,
+        "train_x_ref_cal": 0,
+        "train_x_replay_init": 0,
+        "train_x_stream_pool": 0,
+        "val_x_ref_cal": 0,
+        "val_x_replay_init": 0,
+        "val_x_stream_pool": 0,
+        "ref_cal_x_replay_init": 0,
+        "ref_cal_x_stream_pool": 0,
+        "replay_init_x_stream_pool": 0
+      },
+      "all_zero_overlap": true
+    },
+    {
+      "seed": 909,
+      "scenario": "UNSW_stationary",
+      "n_windows": 18,
+      "total_stream_samples": 27000,
+      "unique_stream_samples": 27000,
+      "inter_window_duplicates": 0,
+      "forbidden_split_overlaps": {
+        "train": 0,
+        "val": 0,
+        "ref_cal": 0,
+        "replay_init": 0
+      },
+      "verified_leak_free": true
+    },
+    {
+      "seed": 909,
+      "scenario": "UNSW_natural_official_shift",
+      "n_windows": 18,
+      "total_stream_samples": 27000,
+      "unique_stream_samples": 27000,
+      "inter_window_duplicates": 0,
+      "forbidden_split_overlaps": {
+        "train": 0,
+        "val": 0,
+        "ref_cal": 0,
+        "replay_init": 0
+      },
+      "verified_leak_free": true
+    },
+    {
+      "seed": 909,
+      "scenario": "UNSW_pure_sudden_covariate",
+      "n_windows": 18,
+      "total_stream_samples": 27000,
+      "unique_stream_samples": 27000,
+      "inter_window_duplicates": 0,
+      "forbidden_split_overlaps": {
+        "train": 0,
+        "val": 0,
+        "ref_cal": 0,
+        "replay_init": 0
+      },
+      "verified_leak_free": true
+    },
+    {
+      "seed": 909,
+      "scenario": "UNSW_gradual_covariate",
+      "n_windows": 18,
+      "total_stream_samples": 27000,
+      "unique_stream_samples": 27000,
+      "inter_window_duplicates": 0,
+      "forbidden_split_overlaps": {
+        "train": 0,
+        "val": 0,
+        "ref_cal": 0,
+        "replay_init": 0
+      },
+      "verified_leak_free": true
+    },
+    {
+      "seed": 909,
+      "scenario": "UNSW_recurring_regime",
+      "n_windows": 18,
+      "total_stream_samples": 27000,
+      "unique_stream_samples": 27000,
+      "inter_window_duplicates": 0,
+      "forbidden_split_overlaps": {
+        "train": 0,
+        "val": 0,
+        "ref_cal": 0,
+        "replay_init": 0
+      },
+      "verified_leak_free": true
+    },
+    {
+      "dataset_tag": "UNSW_KnownOnly",
+      "seed": 909,
+      "counts": {
+        "train": 88545,
+        "val": 14758,
+        "ref_cal": 7379,
+        "replay_init": 7379,
+        "stream_pool": 29516
+      },
+      "pairwise_overlaps": {
+        "train_x_val": 0,
+        "train_x_ref_cal": 0,
+        "train_x_replay_init": 0,
+        "train_x_stream_pool": 0,
+        "val_x_ref_cal": 0,
+        "val_x_replay_init": 0,
+        "val_x_stream_pool": 0,
+        "ref_cal_x_replay_init": 0,
+        "ref_cal_x_stream_pool": 0,
+        "replay_init_x_stream_pool": 0
+      },
+      "all_zero_overlap": true
+    },
+    {
+      "seed": 909,
+      "scenario": "UNSW_pure_unseen_attacks",
+      "n_windows": 18,
+      "total_stream_samples": 21600,
+      "unique_stream_samples": 21600,
+      "inter_window_duplicates": 0,
+      "forbidden_split_overlaps": {
+        "train": 0,
+        "val": 0,
+        "ref_cal": 0,
+        "replay_init": 0
+      },
+      "verified_leak_free": true
+    },
+    {
+      "seed": 909,
+      "scenario": "UNSW_unseen_plus_covariate",
+      "n_windows": 18,
+      "total_stream_samples": 21600,
+      "unique_stream_samples": 21600,
+      "inter_window_duplicates": 0,
+      "forbidden_split_overlaps": {
+        "train": 0,
+        "val": 0,
+        "ref_cal": 0,
+        "replay_init": 0
+      },
+      "verified_leak_free": true
+    },
+    {
+      "seed": 909,
+      "scenario": "CICIDS2017_natural_multiday",
+      "n_windows": 15,
+      "total_stream_samples": 30000,
+      "unique_stream_samples": 30000,
+      "inter_window_duplicates": 0,
+      "forbidden_split_overlaps": {
+        "train": 0,
+        "val": 0,
+        "ref_cal": 0,
+        "replay_init": 0
+      },
+      "verified_leak_free": true
+    }
+  ]
+}

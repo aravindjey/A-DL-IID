@@ -1,0 +1,42 @@
+[2026-12-08 11:34:07,268] [phase7_comparative] [INFO] ================ SEED 42 ================
+[2026-12-08 11:35:53,352] [phase7_comparative] [INFO] [UNSW_stationary | seed=42] Static=0.9357 | Periodic=0.9315 | Oracle=0.9357 | A-DL-IID=0.9357 (labels=0, adapts=0)
+[2026-12-08 11:36:04,008] [phase7_comparative] [INFO] [UNSW_natural_official_shift | seed=42] Static=0.8449 | Periodic=0.8995 | Oracle=0.8929 | A-DL-IID=0.8929 (labels=300, adapts=1)
+[2026-12-08 11:36:15,241] [phase7_comparative] [INFO] [UNSW_sudden_covariate | seed=42] Static=0.7276 | Periodic=0.8429 | Oracle=0.8726 | A-DL-IID=0.8726 (labels=300, adapts=1)
+[2026-12-08 11:36:29,313] [phase7_comparative] [INFO] [UNSW_gradual_covariate | seed=42] Static=0.7514 | Periodic=0.8832 | Oracle=0.8985 | A-DL-IID=0.9065 (labels=3000, adapts=10)
+[2026-12-08 11:36:40,936] [phase7_comparative] [INFO] [UNSW_recurring_regime | seed=42] Static=0.8138 | Periodic=0.9036 | Oracle=0.8979 | A-DL-IID=0.9036 (labels=1200, adapts=4)
+[2026-12-08 11:38:23,070] [phase7_comparative] [INFO] ================ SEED 100 ================
+[2026-12-08 11:40:02,336] [phase7_comparative] [INFO] [UNSW_stationary | seed=100] Static=0.9359 | Periodic=0.9315 | Oracle=0.9359 | A-DL-IID=0.9359 (labels=0, adapts=0)
+[2026-12-08 11:40:13,712] [phase7_comparative] [INFO] [UNSW_natural_official_shift | seed=100] Static=0.8600 | Periodic=0.9005 | Oracle=0.8989 | A-DL-IID=0.8989 (labels=300, adapts=1)
+[2026-12-08 11:40:24,033] [phase7_comparative] [INFO] [UNSW_sudden_covariate | seed=100] Static=0.8631 | Periodic=0.8944 | Oracle=0.9058 | A-DL-IID=0.9058 (labels=300, adapts=1)
+[2026-12-08 11:40:36,894] [phase7_comparative] [INFO] [UNSW_gradual_covariate | seed=100] Static=0.8773 | Periodic=0.9022 | Oracle=0.9064 | A-DL-IID=0.9067 (labels=3000, adapts=10)
+[2026-12-08 11:40:47,711] [phase7_comparative] [INFO] [UNSW_recurring_regime | seed=100] Static=0.8979 | Periodic=0.9122 | Oracle=0.9086 | A-DL-IID=0.9122 (labels=1200, adapts=4)
+[2026-12-08 11:42:23,415] [phase7_comparative] [INFO] ================ SEED 202 ================
+[2026-12-08 11:44:04,997] [phase7_comparative] [INFO] [UNSW_stationary | seed=202] Static=0.9394 | Periodic=0.9371 | Oracle=0.9394 | A-DL-IID=0.9394 (labels=0, adapts=0)
+[2026-12-08 11:44:17,231] [phase7_comparative] [INFO] [UNSW_natural_official_shift | seed=202] Static=0.8495 | Periodic=0.9039 | Oracle=0.9004 | A-DL-IID=0.9004 (labels=300, adapts=1)
+[2026-12-08 11:44:28,696] [phase7_comparative] [INFO] [UNSW_sudden_covariate | seed=202] Static=0.6539 | Periodic=0.8507 | Oracle=0.8840 | A-DL-IID=0.8840 (labels=300, adapts=1)
+[2026-12-08 11:44:43,080] [phase7_comparative] [INFO] [UNSW_gradual_covariate | seed=202] Static=0.6968 | Periodic=0.8738 | Oracle=0.8572 | A-DL-IID=0.9041 (labels=3300, adapts=11)
+[2026-12-08 11:44:55,108] [phase7_comparative] [INFO] [UNSW_recurring_regime | seed=202] Static=0.7724 | Periodic=0.8969 | Oracle=0.8959 | A-DL-IID=0.8969 (labels=1200, adapts=4)
+[2026-12-08 11:46:26,617] [phase7_comparative] [INFO] ================ SEED 303 ================
+[2026-12-08 11:48:06,868] [phase7_comparative] [INFO] [UNSW_stationary | seed=303] Static=0.9388 | Periodic=0.9347 | Oracle=0.9388 | A-DL-IID=0.9388 (labels=0, adapts=0)
+[2026-12-08 11:48:18,875] [phase7_comparative] [INFO] [UNSW_natural_official_shift | seed=303] Static=0.8557 | Periodic=0.9000 | Oracle=0.8936 | A-DL-IID=0.8936 (labels=300, adapts=1)
+[2026-12-08 11:48:30,507] [phase7_comparative] [INFO] [UNSW_sudden_covariate | seed=303] Static=0.7653 | Periodic=0.8701 | Oracle=0.8996 | A-DL-IID=0.8996 (labels=300, adapts=1)
+[2026-12-08 11:48:43,735] [phase7_comparative] [INFO] [UNSW_gradual_covariate | seed=303] Static=0.7930 | Periodic=0.9082 | Oracle=0.8951 | A-DL-IID=0.9155 (labels=3300, adapts=11)
+[2026-12-08 11:48:56,282] [phase7_comparative] [INFO] [UNSW_recurring_regime | seed=303] Static=0.8382 | Periodic=0.9106 | Oracle=0.9023 | A-DL-IID=0.9106 (labels=1200, adapts=4)
+[2026-12-08 11:50:36,211] [phase7_comparative] [INFO] ================ SEED 404 ================
+[2026-12-08 11:52:17,909] [phase7_comparative] [INFO] [UNSW_stationary | seed=404] Static=0.9372 | Periodic=0.9334 | Oracle=0.9372 | A-DL-IID=0.9372 (labels=0, adapts=0)
+[2026-12-08 11:52:28,888] [phase7_comparative] [INFO] [UNSW_natural_official_shift | seed=404] Static=0.8584 | Periodic=0.9038 | Oracle=0.9020 | A-DL-IID=0.9020 (labels=300, adapts=1)
+[2026-12-08 11:52:39,962] [phase7_comparative] [INFO] [UNSW_sudden_covariate | seed=404] Static=0.3072 | Periodic=0.7535 | Oracle=0.8339 | A-DL-IID=0.8339 (labels=300, adapts=1)
+[2026-12-08 11:52:53,768] [phase7_comparative] [INFO] [UNSW_gradual_covariate | seed=404] Static=0.3901 | Periodic=0.8387 | Oracle=0.8685 | A-DL-IID=0.9033 (labels=3300, adapts=11)
+[2026-12-08 11:53:05,150] [phase7_comparative] [INFO] [UNSW_recurring_regime | seed=404] Static=0.5764 | Periodic=0.8733 | Oracle=0.8709 | A-DL-IID=0.8733 (labels=1200, adapts=4)
+[2026-12-08 11:54:37,627] [phase7_comparative] [INFO] Running UNSW-NB15 10-class minority-attack adaptation study across 5 seeds...
+[2026-12-08 11:55:12,188] [phase7_comparative] [INFO] UNSW 10-Class [seed=42 Static_DL_IID_10Class]: macro_f1=0.4505 minority4_f1=0.1343 minority4_rec=0.3751 adapts=0
+[2026-12-08 11:55:17,114] [phase7_comparative] [INFO] UNSW 10-Class [seed=42 A_DL_IID_10Class]: macro_f1=0.4505 minority4_f1=0.1343 minority4_rec=0.3751 adapts=0
+[2026-12-08 11:55:51,677] [phase7_comparative] [INFO] UNSW 10-Class [seed=100 Static_DL_IID_10Class]: macro_f1=0.4643 minority4_f1=0.1730 minority4_rec=0.5205 adapts=0
+[2026-12-08 11:55:56,453] [phase7_comparative] [INFO] UNSW 10-Class [seed=100 A_DL_IID_10Class]: macro_f1=0.4643 minority4_f1=0.1730 minority4_rec=0.5205 adapts=0
+[2026-12-08 11:56:31,974] [phase7_comparative] [INFO] UNSW 10-Class [seed=202 Static_DL_IID_10Class]: macro_f1=0.4655 minority4_f1=0.1985 minority4_rec=0.3369 adapts=0
+[2026-12-08 11:56:36,855] [phase7_comparative] [INFO] UNSW 10-Class [seed=202 A_DL_IID_10Class]: macro_f1=0.4655 minority4_f1=0.1985 minority4_rec=0.3369 adapts=0
+[2026-12-08 11:57:11,940] [phase7_comparative] [INFO] UNSW 10-Class [seed=303 Static_DL_IID_10Class]: macro_f1=0.4238 minority4_f1=0.0834 minority4_rec=0.3288 adapts=0
+[2026-12-08 11:57:16,638] [phase7_comparative] [INFO] UNSW 10-Class [seed=303 A_DL_IID_10Class]: macro_f1=0.4238 minority4_f1=0.0834 minority4_rec=0.3288 adapts=0
+[2026-12-08 11:57:51,311] [phase7_comparative] [INFO] UNSW 10-Class [seed=404 Static_DL_IID_10Class]: macro_f1=0.4414 minority4_f1=0.1595 minority4_rec=0.4180 adapts=0
+[2026-12-08 11:57:56,152] [phase7_comparative] [INFO] UNSW 10-Class [seed=404 A_DL_IID_10Class]: macro_f1=0.4414 minority4_f1=0.1595 minority4_rec=0.4180 adapts=0
+[2026-12-08 11:57:56,311] [phase7_comparative] [INFO] Saved 340 comparative runs and 42 statistical tests.

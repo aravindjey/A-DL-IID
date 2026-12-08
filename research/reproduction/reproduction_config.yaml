@@ -1,0 +1,49 @@
+# Frozen Reproduction Configuration (Phase 3)
+# Mirrors configs/baseline.yaml for auditability in research/reproduction/
+experiment_name: "phase3_dliid_baseline_reproduction"
+seed: 42
+device: "cpu"
+foundational_paper_doi: "10.1109/ACCESS.2025.3630753"
+original_repo: "https://github.com/ahwarkhan/DL-IID"
+original_repo_commit: "ba9fd74c85992f2441677068d14b7b056ae11f90"
+
+datasets:
+  rf_fingerprinting:
+    csv_path: "data/raw/rf_fingerprinting/7_features/datatest_final_maha_450_test_1.csv"
+    ga_selected_indices: [0, 4]
+  unsw_nb15:
+    train_path: "data/raw/unsw_nb15/UNSW_NB15_training-set.csv"
+    test_path: "data/raw/unsw_nb15/UNSW_NB15_testing-set.csv"
+  cicids2017:
+    ddos_path: "data/raw/cicids2017/Friday-WorkingHours-Afternoon-DDos.pcap_ISCX.csv.parquet"
+    tuesday_path: "data/raw/cicids2017/Tuesday-WorkingHours.pcap_ISCX.csv.parquet"
+    wednesday_path: "data/raw/cicids2017/Wednesday-workingHours.pcap_ISCX.csv.parquet"
+    thursday_web_path: "data/raw/cicids2017/Thursday-WorkingHours-Morning-WebAttacks.pcap_ISCX.csv.parquet"
+    friday_portscan_path: "data/raw/cicids2017/Friday-WorkingHours-Afternoon-PortScan.pcap_ISCX.csv.parquet"
+
+model:
+  hidden_size: 64
+  lstm_layers: 1
+  dropout: 0.0
+
+training:
+  rf_epochs_all: 20
+  rf_epochs_ga: 50
+  unsw_epochs: 15
+  cicids_epochs: 12
+  batch_size_original: 64
+  batch_size_clean: 256
+  lr_original: 0.0001
+  lr_clean: 0.001
+
+ga:
+  pop_size: 20
+  n_generations: 15
+  crossover_prob: 0.8
+  mutation_prob: 0.05
+  parsimony_weight: 0.15
+
+outputs:
+  results_csv: "research/reproduction/baseline_results.csv"
+  histories_json: "results/logs/reproduction_histories.json"
+  checkpoints_dir: "results/checkpoints/baseline"

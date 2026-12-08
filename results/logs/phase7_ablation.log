@@ -1,0 +1,3 @@
+[2026-12-08 12:02:46,929] [phase7_ablation] [INFO] Running Phase 5/8 LIME & KernelSHAP Pre-Drift vs Post-Adaptation XAI Audit...
+[2026-12-08 12:02:52,841] [phase7_ablation] [INFO] XAI Audit complete: LIME pre->post rho=0.637 jaccard=0.54 | SHAP pre->post rho=0.318 jaccard=0.54 | LIME vs SHAP post rho=0.523
+[2026-12-08 12:12:02,255] [phase7_ablation] [INFO] Saved 147 ablation runs and XAI audit.

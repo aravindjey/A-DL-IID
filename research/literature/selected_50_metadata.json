@@ -1,0 +1,652 @@
+[
+  {
+    "openalex_id": "https://openalex.org/W2282821441",
+    "doi": "10.1145/2939672.2939778",
+    "title": "\"Why Should I Trust You?\": Explaining the Predictions of Any Classifier",
+    "authors": "Marco T\u00falio Ribeiro; Sameer Singh; Carlos Guestrin",
+    "year": 2016,
+    "venue": "ACM SIGKDD Conference on Knowledge Discovery and Data Mining (KDD)",
+    "cited_by_count": 29580,
+    "abstract": "Despite widespread adoption, machine learning models remain mostly black boxes. Understanding the reasons behind predictions is, however, quite important in assessing trust, which is fundamental if one plans to take action based on a prediction, or when choosing whether to deploy a new model. Such understanding also provides insights into the model, which can be used to transform an untrustworthy model or prediction into a trustworthy one. In this work, we propose LIME, a novel explanation technique that explains the predictions of any classifier in an interpretable and faithful manner, by learning an interpretable model locally varound the prediction. We also propose a method to explain models by presenting representative individual predictions and their explanations in a non-redundant way, framing the task as a submodular optimization problem. We demonstrate the flexibility of these methods by explaining different models for text (e.g. random forests) and image classification (e.g. neural networks). We show the utility of explanations via novel experiments, both simulated and with human subjects, on various scenarios that require trust: deciding if one should trust a prediction, choosing between models, improving an untrustworthy classifier, and identifying why a classifier should not be trusted."
+  },
+  {
+    "openalex_id": "https://openalex.org/W2789828921",
+    "doi": "10.5220/0006639801080116",
+    "title": "Toward Generating a New Intrusion Detection Dataset and Intrusion Traffic Characterization",
+    "authors": "Iman Sharafaldin; Arash Habibi Lashkari; Ali Akbar Ghorbani",
+    "year": 2018,
+    "venue": "International Conference on Information Systems Security and Privacy (ICISSP)",
+    "cited_by_count": 7913,
+    "abstract": "With exponential growth in the size of computer networks and developed applications, the significant increasing of the potential damage that can be caused by launching attacks is becoming obvious. Meanwhile, Intrusion Detection Systems (IDSs) and Intrusion Prevention Systems (IPSs) are one of the most important defense tools against the sophisticated and ever-growing network attacks. Due to the lack of adequate dataset, anomaly-based approaches in intrusion detection systems are suffering from accurate deployment, analysis and evaluation. There exist a number of such datasets such as DARPA98, KDD99, ISC2012, and ADFA13 that have been used by the researchers to evaluate the performance of their proposed intrusion detection and intrusion prevention approaches. Based on our study over eleven available datasets since 1998, many such datasets are out of date and unreliable to use. Some of these datasets suffer from lack of traffic diversity and volumes, some of them do not cover the variety of attacks, while others anonymized packet information and payload which cannot reflect the current trends, or they lack feature set and metadata. This paper produces a reliable dataset that contains benign and seven common attack network flows, which meets real world criteria and is publicly avaliable. Consequently, the paper evaluates the performance of a comprehensive set of network traffic features and machine learning algorithms to indicate the best set of features for detecting the certain attack categories."
+  },
+  {
+    "openalex_id": "https://openalex.org/W2296509296",
+    "doi": "10.1109/milcis.2015.7348942",
+    "title": "UNSW-NB15: a comprehensive data set for network intrusion detection systems (UNSW-NB15 network data set)",
+    "authors": "Nour Moustafa; Jill Slay",
+    "year": 2015,
+    "venue": "Military Communications and Information Systems Conference",
+    "cited_by_count": 6655,
+    "abstract": "One of the major research challenges in this field is the unavailability of a comprehensive network based data set which can reflect modern network traffic scenarios, vast varieties of low footprint intrusions and depth structured information about the network traffic. Evaluating network intrusion detection systems research efforts, KDD98, KDDCUP99 and NSLKDD benchmark data sets were generated a decade ago. However, numerous current studies showed that for the current network threat environment, these data sets do not inclusively reflect network traffic and modern low footprint attacks. Countering the unavailability of network benchmark data set challenges, this paper examines a UNSW-NB15 data set creation. This data set has a hybrid of the real modern normal and the contemporary synthesized attack activities of the network traffic. Existing and novel methods are utilised to generate the features of the UNSWNB15 data set. This data set is available for research purposes and can be accessed from the link."
+  },
+  {
+    "openalex_id": "https://openalex.org/W2099419573",
+    "doi": "10.1145/2523813",
+    "title": "A survey on concept drift adaptation",
+    "authors": "Jo\u00e3o Manuel Portela da Gama; Indr\u0117 \u017dliobait\u0117; Albert Bifet; Mykola Pechenizkiy; Abdelhamid Bouchachia",
+    "year": 2014,
+    "venue": "ACM Computing Surveys",
+    "cited_by_count": 6001,
+    "abstract": "Concept drift primarily refers to an online supervised learning scenario when the relation between the input data and the target variable changes over time. Assuming a general knowledge of supervised learning in this article, we characterize adaptive learning processes; categorize existing strategies for handling concept drift; overview the most representative, distinct, and popular techniques and algorithms; discuss evaluation methodology of adaptive algorithms; and present a set of illustrative applications. The survey covers the different facets of concept drift in an integrated way to reflect on the existing scattered state of the art. Thus, it aims at providing a comprehensive introduction to the concept drift adaptation for researchers, industry analysts, and practitioners."
+  },
+  {
+    "openalex_id": "https://openalex.org/W2898017895",
+    "doi": "10.1109/tkde.2018.2876857",
+    "title": "Learning under Concept Drift: A Review",
+    "authors": "Jie L\u00fc; Anjin Liu; Fan Dong; Feng Gu; Jo\u00e3o Manuel Portela da Gama; Guangquan Zhang",
+    "year": 2018,
+    "venue": "IEEE Transactions on Knowledge and Data Engineering",
+    "cited_by_count": 2898,
+    "abstract": "Concept drift describes unforeseeable changes in the underlying distribution of streaming data overtime. Concept drift research involves the development of methodologies and techniques for drift detection, understanding, and adaptation. Data analysis has revealed that machine learning in a concept drift environment will result in poor learning results if the drift is not addressed. To help researchers identify which research topics are significant and how to apply related techniques in data analysis tasks, it is necessary that a high quality, instructive review of current research developments and trends in the concept drift field is conducted. In addition, due to the rapid development of concept drift in recent years, the methodologies of learning under concept drift have become noticeably systematic, unveiling a framework which has not been mentioned in literature. This paper reviews over 130 high quality publications in concept drift related research areas, analyzes up-to-date developments in methodologies and techniques, and establishes a framework of learning under concept drift including three main components: concept drift detection, concept drift understanding, and concept drift adaptation. This paper lists and discusses 10 popular synthetic datasets and 14 publicly available benchmark datasets used for evaluating the performance of learning algorithms aiming at handling concept drift. Also, concept drift related research directions are covered and discussed. By providing state-of-the-art knowledge, this survey will directly support researchers in their understanding of research developments in the field of learning under concept drift."
+  },
+  {
+    "openalex_id": "https://openalex.org/W2143991132",
+    "doi": "10.1137/1.9781611972771.42",
+    "title": "Learning from Time-Changing Data with Adaptive Windowing",
+    "authors": "Albert Bifet; Ricard Gavald\u00e0",
+    "year": 2007,
+    "venue": "SIAM International Conference on Data Mining",
+    "cited_by_count": 2698,
+    "abstract": "We present a new approach for dealing with distribution change and concept drift when learning from data sequences that may vary with time. We use sliding windows whose size, instead of being fixed a priori, is recomputed online according to the rate of change observed from the data in the window itself. This delivers the user or programmer from having to guess a time-scale for change. Contrary to many related works, we provide rigorous guarantees of performance, as bounds on the rates of false positives and false negatives. Using ideas from data stream algorithmics, we develop a time- and memory-efficient version of this algorithm, called ADWIN2. We show how to combine ADWIN2 with the Na\u00efve Bayes (NB) predictor, in two ways: one, using it to monitor the error rate of the current model and declare when revision is necessary and, two, putting it inside the NB predictor to maintain up-to-date estimations of conditional probabilities in the data. We test our approach using synthetic and real data streams and compare them to both fixed-size and variable-size window strategies with good results."
+  },
+  {
+    "openalex_id": "https://openalex.org/W2787957674",
+    "doi": "10.14722/ndss.2018.23204",
+    "title": "Kitsune: An Ensemble of Autoencoders for Online Network Intrusion Detection",
+    "authors": "Yisroel Mirsky; Tomer Doitshman; Yuval Elovici; Asaf Shabtai",
+    "year": 2018,
+    "venue": "Network and Distributed System Security Symposium",
+    "cited_by_count": 2215,
+    "abstract": "Neural networks have become an increasingly popular solution for network intrusion detection systems (NIDS). Their capability of learning complex patterns and behaviors make them a suitable solution for differentiating between normal traffic and network attacks. However, a drawback of neural networks is the amount of resources needed to train them. Many network gateways and routers devices, which could potentially host an NIDS, simply do not have the memory or processing power to train and sometimes even execute such models. More importantly, the existing neural network solutions are trained in a supervised manner. Meaning that an expert must label the network traffic and update the model manually from time to time. In this paper, we present Kitsune: a plug and play NIDS which can learn to detect attacks on the local network, without supervision, and in an efficient online manner. Kitsune's core algorithm (KitNET) uses an ensemble of neural networks called autoencoders to collectively differentiate between normal and abnormal traffic patterns. KitNET is supported by a feature extraction framework which efficiently tracks the patterns of every network channel. Our evaluations show that Kitsune can detect various attacks with a performance comparable to offline anomaly detectors, even on a Raspberry PI. This demonstrates that Kitsune can be a practical and economic NIDS."
+  },
+  {
+    "openalex_id": "https://openalex.org/W4402035331",
+    "doi": "10.1016/j.iot.2024.101351",
+    "title": "CICIoMT2024: A benchmark dataset for multi-protocol security assessment in IoMT",
+    "authors": "Sajjad Dadkhah; Euclides Carlos Pinto Neto; Raphael Ferreira; Reginald Chukwuka Molokwu; Somayeh Sadeghi; Ali Akbar Ghorbani",
+    "year": 2024,
+    "venue": "Internet of Things",
+    "cited_by_count": 399,
+    "abstract": "The Internet of Things (IoT) is increasingly integrated into daily life, particularly in healthcare, through the Internet of Medical Things (IoMT). IoMT devices support services like continuous health monitoring but raise significant cybersecurity concerns due to their vulnerability to various attacks. The complexity and data volume of IoMT network traffic requires advanced methods to enhance security and reliability. Machine Learning (ML) offers techniques to detect, prevent, and mitigate cyberattacks. However, existing benchmark datasets lack essential features for robust IoMT security solutions, such as a reduced number of real devices, a limited variety of attacks, and a lack of extensive profiling. We propose a realistic benchmark dataset for IoMT security solutions development and evaluation to address these gaps. We executed 18 attacks on an IoMT testbed with 40 devices (25 real and 15 simulated), using protocols like Wi-Fi, MQTT, and Bluetooth. Supporting technologies, including dedicated network traffic collectors and a Faraday Cage, ensured data quality. The attacks fall into five categories: DDoS , DoS , Recon, MQTT, and spoofing. We aim to establish a baseline that complements existing datasets, aiding researchers in creating secure healthcare systems using ML. Beyond simulating attacks, we capture the lifecycle of IoMT devices from network entry to exit through profiling, allowing classifiers to identify device anomalies. The resulting CICIoMT2024 dataset, published on the CIC dataset page, demonstrates that various methods can classify IoMT cyberattacks. This effort supports new IoMT security solutions and contributes to the broader field of cybersecurity in healthcare, ensuring more reliable IoMT device deployment."
+  },
+  {
+    "openalex_id": "https://openalex.org/W7104590430",
+    "doi": "10.1109/access.2025.3630753",
+    "title": "A Hybrid Lightweight Deep Learning-Based Intrusion Detection Approach in IoT Utilizing Feature Selection & Explainable Artificial Intelligence",
+    "authors": "Ahwar Khan; Md Asdaque Hussain; Faisal Anwer",
+    "year": 2025,
+    "venue": "IEEE Access",
+    "cited_by_count": 24,
+    "abstract": "Due to the resource constraints of IoT devices, standard cryptographic-based intrusion detection techniques are ineffective in real-world IoT environments. This study presents DL-IID, a lightweight deep learning-based framework for IoT intrusion detection. The model integrates deep neural networks (DNN) with bidirectional long short-term memory (Bi-LSTM) to detect complicated temporal and nonlinear attack patterns. A wrapper-based genetic algorithm (GA) is employed for feature selection, eliminating redundant features and further reducing memory consumption. In addition, dynamic quantization after training reduces the model size to 108.42 KB while retaining high accuracy, which is within the reach of limited IoT nodes. A key aspect of this study is the application of XAI methodology, specifically Local Interpretable Model-Agnostic Explanations (LIME), which ensures transparency in decision-making and enhances trust in the model predictions. The proposed method is compared with four standard datasets: RF fingerprinting (450 IoT devices), CICIDS2017, CICIoMT2024, and UNSW-NB15. Experimental results demonstrate improved performance with 99.84% accuracy, 100% precision, 99.69% recall, and 99.84% F1-score, while significantly reducing model size and computational overhead. Experimental results confirm that DL-IID is a viable and practical solution for intrusion detection in next-generation IoT environments."
+  },
+  {
+    "openalex_id": "https://openalex.org/W7164899358",
+    "doi": "10.1109/wcnc65185.2026.11555139",
+    "title": "DRIFT-CL: A Continual Learning Framework with Advanced Drift Detection for Intrusion Detection in Evolving Networks",
+    "authors": "Samia Saidane; Francesco Telch; Kussai Shahin; Fabrizio Granelli",
+    "year": 2026,
+    "venue": "IEEE Wireless Communications and Networking Conference",
+    "cited_by_count": 0,
+    "abstract": "Traditional static intrusion detection systems (IDS) struggle with concept drift and catastrophic forgetting in evolving network environments. This paper proposes DRIFT-CL, a driftaware continual learning framework for IDS that integrates: (1) a real-time drift detection mechanism monitoring loss, accuracy, and confidence; (2) an importance-weighted experience replay to prioritize rare attacks; and (3) an interpretable neural architecture with attention for feature importance analysis. Evaluations on InSDN, DNN-EdgeIIoT, and CICDDoS2019 demonstrate backward forgetting below 2.4 % and high detection accuracy (99 % on InSDN, 68-82% on IoT datasets), with robust performance under simulated concept drift, making DRIFT-CL suitable for real-world network security deployment."
+  },
+  {
+    "openalex_id": "https://openalex.org/W7239753729",
+    "doi": "10.1109/smc63593.2026.11788619",
+    "title": "GDD-MKA: Gated Drift Detection and Multi-Layer Knowledge Alignment for Continual Intrusion Detection",
+    "authors": "Zhanbo Fei; Yong Wang; Chaoqun Fei",
+    "year": 2026,
+    "venue": "Conference proceedings/Conference proceedings - IEEE International Conference on Systems, Man, and Cybernetics",
+    "cited_by_count": 0,
+    "abstract": "As network threat landscapes continue to evolve, static Intrusion Detection Systems (IDS) struggle to effectively handle concept drift. Although continual learning techniques have been adopted to improve dynamic adaptability, existing methods are still constrained by the stability-plasticity dilemma. They cannot accurately distinguish virtual drift caused by normal traffic fluctuations from real concept drift induced by novel attacks, which easily leads to catastrophic forgetting and increased false alarm rates. To address these issues, this paper proposes GDD-MKA, an uncertainty-aware adaptive continual learning framework. First, a Gated Drift Detection (GDD) engine is designed, which uses a cascaded decision mechanism combining statistical tests and a lightweight semantic adversarial classifier (Lite-MCD) to filter virtual drift and locate real feature mutation points. Second, a Multi-Layer Knowledge Alignment (MKA) strategy is introduced to construct multi-dimensional distillation constraints on logical output, feature, and relational manifold layers, thereby alleviating catastrophic forgetting. Meanwhile, an uncertainty-aware dynamic memory rehearsal mechanism and high-confidence pseudo-label defense are established to reduce confirmation bias during prediction. Streaming experiments on the NSL-KDD and UNSW-NB15 datasets show that the proposed framework outperforms existing baselines on multiple metrics. It improves detection precision while maintaining a high recall rate, achieving F1-scores of 0.9228 and 0.9153 on the two datasets respectively. The framework can provide a feasible solution for the iterative update of IDS in dynamic network environments."
+  },
+  {
+    "openalex_id": "https://openalex.org/W4396558173",
+    "doi": "10.1186/s42400-023-00199-0",
+    "title": "A multi-agent adaptive deep learning framework for online intrusion detection",
+    "authors": "Mahdi Soltani; Khashayar Khajavi; Mahdi Jafari Siavoshani; Amir Hossein Jahangir",
+    "year": 2024,
+    "venue": "Cybersecurity",
+    "cited_by_count": 91,
+    "abstract": "The network security analyzers use intrusion detection systems (IDSes) to distinguish malicious traffic from benign ones. The deep learning-based (DL-based) IDSes are proposed to auto-extract high-level features and eliminate the time-consuming and costly signature extraction process. However, this new generation of IDSes still needs to overcome a number of challenges to be employed in practical environments. One of the main issues of an applicable IDS is facing traffic concept drift, which manifests itself as new (i.e. , zero-day) attacks, in addition to the changing behavior of benign users/applications. Furthermore, a practical DL-based IDS needs to be conformed to a distributed (i.e. , multi-sensor) architecture in order to yield more accurate detections, create a collective attack knowledge based on the observations of different sensors, and also handle big data challenges for supporting high throughput networks. This paper proposes a novel multi-agent network intrusion detection framework to address the above shortcomings, considering a more practical scenario (i.e., online adaptable IDSes). This framework employs continual deep anomaly detectors for adapting each agent to the changing attack/benign patterns in its local traffic. In addition, a federated learning approach is proposed for sharing and exchanging local knowledge between different agents. Furthermore, the proposed framework implements sequential packet labeling for each flow, which provides an attack probability score for the flow by gradually observing each flow packet and updating its estimation. We evaluate the proposed framework by employing different deep models (including CNN-based and LSTM-based) over the CIC-IDS2017 and CSE-CIC-IDS2018 datasets. Through extensive evaluations and experiments, we show that the proposed distributed framework is well adapted to the traffic concept drift. More precisely, our results indicate that the CNN-based models are well suited for continually adapting to the traffic concept drift (i.e. , achieving an average detection rate of above 95% while needing just 128 new flows for the updating phase), and the LSTM-based models are a good candidate for sequential packet labeling in practical online IDSes (i.e. , detecting intrusions by just observing their first 15 packets)."
+  },
+  {
+    "openalex_id": "https://openalex.org/W7169733359",
+    "doi": "10.3390/math14142595",
+    "title": "A Coordinated Continual Intrusion Detection Approach with Feature-Space MMD Drift Detection and Gradient-Matching Coresets",
+    "authors": "Bo Xu; Rui Shi; Qiang Yang; Tao Zhang; Hong Huang; Feixiang Zhao; et al.",
+    "year": 2026,
+    "venue": "Mathematics",
+    "cited_by_count": 1,
+    "abstract": "Network intrusion detection systems (NIDSs) deployed in dynamic environments face concept drift from evolving attacks and traffic patterns, causing model reliability to degrade over time. Continual learning (CL) offers an adaptive solution, yet many methods misalign drift detection, memory updating, and optimization: drift is often judged with low-dimensional statistics, while adaptation occurs in representation space, limiting consistency under buffer constraints. To address concept drift in non-stationary network traffic and catastrophic forgetting during online intrusion detection updates, we propose a continual-learning framework built upon SSF that combines feature-space Gaussian-kernel Maximum Mean Discrepancy (MMD) drift detection with gradient-matching coresets for memory admission. The proposed framework retains strategic forgetting and steady-state distillation while replacing low-dimensional drift tests with feature-space MMD and mask-based selection with gradient-matching coresets, thereby improving incremental updates under a limited memory budget. On NSL-KDD and UNSW-NB15 under a unified multi-seed streaming protocol, the proposed method improves detection performance and knowledge retention. Experimental results demonstrate that gradient-matching coreset selection is the primary contributor to the observed performance improvements, while the effectiveness of MMD-based drift scheduling and strategic forgetting depends on the underlying data distribution and drift-trigger threshold. The proposed framework employs batch-level MMD scheduling to coordinate memory admission and online optimization, providing a practical path toward robust continual intrusion detection."
+  },
+  {
+    "openalex_id": "https://openalex.org/W7223279289",
+    "doi": "10.1016/j.pmcj.2026.102302",
+    "title": "HECATE-IDS: Explainable continual temporal graph learning for adaptive intrusion detection in IoT networks",
+    "authors": "Muhammad Javed; Muhammad Usman Ghani; Hamid Masood Khan; Fida Muhammad Khan; Muhammad Hammad Nawaz; Mazen Farid; et al.",
+    "year": 2026,
+    "venue": "Pervasive and Mobile Computing",
+    "cited_by_count": 0,
+    "abstract": "The rapid expansion of Internet of Things (IoT) networks has increased exposure to complex, distributed, and continuously evolving cyber threats. Although deep learning-based intrusion detection systems (IDSs) achieve high detection performance, many existing approaches rely on static traffic representations, centralized training, limited interpretability, and fixed attack distributions, reducing their effectiveness against unseen attacks, concept drift, and dynamic IoT communication behavior. This study proposes HECATE-IDS, a Hierarchical Explainable Continual Adaptive Temporal Graph Evolution framework that models IoT traffic as time-indexed cyber-behavior graphs and integrates hierarchical sparse graph-transformer learning, continual neural memory, meta-transfer drift adaptation, intrinsic graph-based threat-dependency explainability, and federated edge consensus learning. Dynamic representation captures evolving communication links, behavioral features, interaction strengths, anomaly relevance, and temporal persistence across successive observation intervals. The Explainable Causal Decision Engine provides model-intrinsic explanation evidence from sparse-attention relevance, anomaly-propagation strength, and temporally persistent graph relations without external post-hoc explainers. The framework separates local Detector Units from a central Correlation Unit, enabling local sensing, graph analysis, adaptation, explanation, and training while raw traffic remains local. HECATE-IDS is evaluated on ToN-IoT, BoTIoT, MQTTIoT, and CICIoT2023. Across five independent runs, it achieves 99.73 \u00b1 0.04 % accuracy, 99.63 \u00b1 0.05 % precision, 99.62 \u00b1 0.05 % recall, and 99.62 \u00b1 0.04 % F1-score. Under the zero-day protocol, it achieves 99.02% accuracy, 98.88% drift-adaptation performance, and a 1.34% forgetting rate. Ablation confirms complementary module contributions. Federated evaluation uses eight non-IID clients over 30 rounds, with a 4.8 MB update size and 13.7 ms average inference latency per sample. These results demonstrate statistically stable, adaptive, interpretable, and distributed intrusion detection."
+  },
+  {
+    "openalex_id": "https://openalex.org/W4414874273",
+    "doi": "10.3390/fi17100456",
+    "title": "Continual Learning for Intrusion Detection Under Evolving Network Threats",
+    "authors": "Chaoqun Guo; Xinshuo Li; Jubao Cheng; Shunjie Yang; Huiquan Gong",
+    "year": 2025,
+    "venue": "Future Internet",
+    "cited_by_count": 26,
+    "abstract": "In the face of ever-evolving cyber threats, modern intrusion detection systems (IDS) must achieve long-term adaptability without sacrificing performance on previously encountered attacks. Traditional IDS approaches often rely on static training assumptions, making them prone to forgetting old patterns, underperforming in label-scarce conditions, and struggling with imbalanced class distributions as new attacks emerge. To overcome these limitations, we present a continual learning framework tailored for adaptive intrusion detection. Unlike prior methods, our approach is designed to operate under real-world network conditions characterized by high-dimensional, sparse traffic data and task-agnostic learning sequences. The framework combines three core components: a clustering-based memory strategy that selectively retains informative historical samples using DP-Means; multi-level knowledge distillation that aligns current and previous model states at output and intermediate feature levels; and a meta-learning-driven class reweighting mechanism that dynamically adjusts to shifting attack distributions. Empirical evaluations on benchmark intrusion detection datasets demonstrate the framework\u2019s ability to maintain high detection accuracy while effectively mitigating forgetting. Notably, it delivers reliable performance in continually changing environments where the availability of labeled data is limited, making it well-suited for real-world cybersecurity systems."
+  },
+  {
+    "openalex_id": "https://openalex.org/W4401862932",
+    "doi": "10.1145/3637528.3672007",
+    "title": "ReCDA: Concept Drift Adaptation with Representation Enhancement for Network Intrusion Detection",
+    "authors": "Shuo Yang; Xinran Zheng; Jinze Li; Jinfeng Xu; Xingjun Wang; Edith C.\u2010H. Ngai",
+    "year": 2024,
+    "venue": "ACM SIGKDD Conference on Knowledge Discovery and Data Mining (KDD)",
+    "cited_by_count": 49,
+    "abstract": "The deployment of learning-based models to detect malicious activities in network traffic flows is significantly challenged by concept drift. With evolving attack technology and dynamic attack behaviors, the underlying data distribution of recently arrived traffic flows deviates from historical empirical distributions over time. Existing approaches depend on a significant amount of labeled drifting samples to facilitate the deep model to handle concept drift, which faces labor-intensive manual labeling and the risk of label noise. In this paper, we propose ReCDA, a Concept Drift Adaptation method with Representation enhancement, which consists of a self-supervised representation enhancement stage and a weakly-supervised classifier tuning stage. Specifically, in the initial stage, ReCDA introduces drift-aware perturbation and representation alignment to facilitate the model in acquiring robust representations from drift-aware and drift-invariant perspectives. Moreover, in the subsequent stage, a meticulously crafted instructive sampling strategy and a robust representation constraint encourage the model to learn discriminative knowledge about benign and malicious activities during fine-tuning, thereby enhancing performance further. We conduct comprehensive evaluations on several benchmark datasets under varying degrees of concept drift. The experiment results demonstrate the superior adaptability and robustness of the proposed method."
+  },
+  {
+    "openalex_id": "https://openalex.org/W7241956031",
+    "doi": "10.1109/access.2026.3759121",
+    "title": "Concept-Drift-Aware Continuous Learning for Zero-Touch Network Intrusion Detection",
+    "authors": "Zhe Li; Sheng Wu; Xinglin Tong",
+    "year": 2026,
+    "venue": "IEEE Access",
+    "cited_by_count": 0,
+    "abstract": "Zero-touch network security demands intrusion detection that adapts to continuously evolving traffic without manual retraining. We frame network intrusion detection as concept-drift-aware continuous learning and ask whether streaming models can match periodically retrained batch models under a leak-free protocol. On two public benchmarks, CICIDS2017 and the 5G Network Intrusion Detection Dataset, we quantify drift through segment-level label divergence and feature stability, and we evaluate five River streaming classifiers under prequential test-then-train evaluation with five seeds, fused drift detection using the Drift Detection Method, Early Drift Detection Method, and Adaptive Windowing, and a leakage-sanitized automated machine learning upper bound. We find that concept drift is severe and time-dependent: a frozen model drops to 0.8652/0.6623 prequential accuracy, whereas adaptive random forest and leveraging bagging recover to 0.9891/0.9963 \u2014 within one percentage point of the best batch models (0.9979/0.9992) with sub-millisecond latency. The three detectors also fire at pairwise Jaccard = 0, confirming that fusion maximizes drift coverage, and adversarial training restores attacked accuracy to 0.9975\u20130.9979. These findings provide the first leakage-audited streaming-versus-batch evidence that continuous learning \u2014 rather than periodic retraining \u2014 should be the primary approach for zero-touch network intrusion detection, and we release all artifacts with a 14-item gap audit."
+  },
+  {
+    "openalex_id": "https://openalex.org/W7170065246",
+    "doi": "10.1109/ecti-con68836.2026.11608989",
+    "title": "Adaptive Lightweight and Explainable IoT Intrusion Detection under Concept Drift toward Blockchain-Assisted Trust Management",
+    "authors": "Pitpimon Choorod; Khanista Namee; Karn Na Sritha; Nuttapun Nakpong",
+    "year": 2026,
+    "venue": "International Conference on Electrical Engineering/Electronics, Computer, Telecommunications and Information Technology (ECTI-CON)",
+    "cited_by_count": 0,
+    "abstract": "The rapid growth of the Internet of Things (IoT) has introduced serious security challenges, especially in environments where devices have limited computation power, memory, and energy. These constraints make many traditional intrusion detection methods difficult to deploy in practice. In addition, IoT traffic may change over time, which can reduce model reliability when data conditions differ from those seen during training. This paper presents a lightweight and explainable IoT intrusion detection framework with trust-oriented scoring and a future direction toward blockchain-assisted trust management. The main contribution is the integration of three practical elements in one framework: lightweight tree-based detection, probability-derived trust-oriented scoring, and robustness evaluation under changed data conditions. The trust score provides a simple indicator that can support higher-level monitoring and security decision making beyond a hard class label. Experiments on the TON_IoT dataset were conducted under both a standard random-split setting and a shifted-condition setting. Under the standard setting, XGBoost achieved the best overall performance, with an accuracy of 0.9986, an F1-score of 0.9991, and an average inference time of 0.002685 ms/sample. Under the shifted-condition setting, performance decreased for all models, while Random Forest provided the best overall balance, with an accuracy of 0.8348 and an F1-score of 0.9016. Since the shifted-condition setting is used here as a practical robustness test rather than a full temporal drift evaluation, the results should be interpreted with appropriate caution. Overall, the findings show that lightweight AI can support practical IoT intrusion detection and trust-aware monitoring, while adaptive strategies remain important under changing traffic conditions."
+  },
+  {
+    "openalex_id": "https://openalex.org/W4403400523",
+    "doi": "10.3390/fi16100368",
+    "title": "Towards Ensemble Feature Selection for Lightweight Intrusion Detection in Resource-Constrained IoT Devices",
+    "authors": "Mahawish Fatima; Osama M. Hussain Rehman; Ibrahim M. H. Rahman; Aisha Ajmal; Simon Jigwan Park",
+    "year": 2024,
+    "venue": "Future Internet",
+    "cited_by_count": 88,
+    "abstract": "The emergence of smart technologies and the wide adoption of the Internet of Things (IoT) have revolutionized various sectors, yet they have also introduced significant security challenges due to the extensive attack surface they present. In recent years, many efforts have been made to minimize the attack surface. However, most IoT devices are resource-constrained with limited processing power, memory storage, and energy sources. Such devices lack the sufficient means for running existing resource-hungry security solutions, which in turn makes it challenging to secure IoT networks from sophisticated attacks. Feature Selection (FS) approaches in Machine Learning enabled Intrusion Detection Systems (IDS) have gained considerable attention in recent years for having the potential to detect sophisticated cyber-attacks while adhering to the resource limitations issues in IoT networks. Apropos of that, several researchers proposed FS-enabled IDS for IoT networks with a focus on lightweight security solutions. This work presents a comprehensive study discussing FS-enabled lightweight IDS tailored for resource-constrained IoT devices, with a special focus on the emerging Ensemble Feature Selection (EFS) techniques, portraying a new direction for the research community to inspect. The research aims to pave the way for the effective design of futuristic FS/EFS-enabled lightweight IDS for IoT networks, addressing the critical need for robust security measures in the face of resource limitations."
+  },
+  {
+    "openalex_id": "https://openalex.org/W4389617183",
+    "doi": "10.3934/math.2024076",
+    "title": "Intrusion detection in the IoT data streams using concept drift localization",
+    "authors": "Renjie Chu; Peiyuan Jin; Hanli Qiao; Quanxi Feng",
+    "year": 2023,
+    "venue": "AIMS Mathematics",
+    "cited_by_count": 37,
+    "abstract": "With the widespread application of smart devices, the security of internet of things (IoT) systems faces entirely new challenges. The IoT data stream operates in a non-stationary, dynamic environment, making it prone to concept drift. This paper focused on addressing the issue of concept drift in data streams, with a key emphasis on introducing an innovative drift detection method-ensemble multiple non-parametric concept localization detectors, abbreviated as EMNCD. EMNCD employs an ensemble of non-parametric statistical methods, including the Kolmogorov-Smirnov, Wilcoxon rank sum and Mann-Kendall tests. By comparing sample distributions within a sliding window, EMNCD accurately detects concept drift, achieving precise localization of drift points, and enhancing overall detection reliability. Experimental results demonstrated the superior performance of EMNCD compared to classical methods on artificial datasets. Simultaneously, to enhance the robustness of data stream processing, we presented an online anomaly detection method based on the isolation forest (iForest). Additionally, we proposedwhale optimization algorithm (WOA)-extreme gradient boosting (XGBoost), a drift adaptation model employing XGBoost as a base classifier. This model dynamically updates using drift points detected by EMNCD and fine-tunes parameters through the WOA. Real-world applications on the edge-industrial IoTset (IIoTset) intrusion dataset explore the impact of concept drift on intrusion detection, where IIoT is a subclass of IoT. In summary, this paper focused on EMNCD, introducing innovative approaches for drift detection, anomaly detection, and drift adaptation. The research provided practical and viable solutions to address concept drift in data streams, enhancing security in IoT systems."
+  },
+  {
+    "openalex_id": "https://openalex.org/W4414157027",
+    "doi": "10.3390/iot6030053",
+    "title": "Trustworthy Adaptive AI for Real-Time Intrusion Detection in Industrial IoT Security",
+    "authors": "Mohammad Al Rawajbeh; M. Amala Jayanthi; Lakshmana Kumar Ramasamy; Firoz Khan",
+    "year": 2025,
+    "venue": "IoT",
+    "cited_by_count": 70,
+    "abstract": "Traditional security methods fail to match the speed of evolving threats because Industrial Internet of Things (IIoT) technologies have become more widely adopted. A lightweight adaptive AI-based intrusion detection system (IDS) for IIoT environments is presented in this paper. The proposed system detects cyber threats in real time through an ensemble of online learning models that also adapt to changing network behavior. The system implements SHAP (SHapley Additive exPlanations) for model prediction explanations to allow human operators to verify and understand alert causes while addressing the essential need for trust and transparency. The system validation was performed using the ToN_IoT and Bot-IoT benchmark datasets. The proposed system detects threats with 96.4% accuracy while producing 2.1% false positives and requiring 35 ms on average for detection on edge devices with limited resources. Security analysts can understand model decisions through SHAP analysis because packet size and protocol type and device activity patterns strongly affect model predictions. The system underwent testing on a Raspberry Pi 5-based IIoT testbed to evaluate its deployability in real-world scenarios through emulation of practical edge environments with constrained computational resources. The research unites real-time adaptability with explainability and low-latency performance in an IDS framework specifically designed for industrial IoT security. The solution provides a scalable method to boost cyber resilience in manufacturing, together with energy and critical infrastructure sectors. By enabling fast, interpretable, and low-latency intrusion detection directly on edge devices, this solution enhances cyber resilience in critical sectors such as manufacturing, energy, and infrastructure, where timely and trustworthy threat responses are essential to maintaining operational continuity and safety."
+  },
+  {
+    "openalex_id": "https://openalex.org/W7222936220",
+    "doi": "10.3390/computation14100255",
+    "title": "A Lightweight LoRA-Adapted GRU Autoencoder with Directional Drift Detection for Encrypted IoT Anomaly Detection",
+    "authors": "Olufunke Oyejoke Oladipupo; Adaora Princess Ijeh; Kennedy Okokpujie",
+    "year": 2026,
+    "venue": "Computation",
+    "cited_by_count": 0,
+    "abstract": "Internet of Things (IoT) traffic shifts as device communication patterns evolve, potentially reducing the reliability of static intrusion detectors. Existing drift monitors detect distributional changes but do not inherently distinguish shifts requiring model adaptation from those warranting security alerts. This paper proposes an unsupervised framework for encrypted IoT traffic using a unidirectional gated recurrent unit (GRU) autoencoder trained on benign flows. Two Page\u2013Hinkley (PH) statistics monitor reconstruction error: PH-UP triggers low-rank adaptation (LoRA), while PH-DOWN raises an alert without adaptation. Following adaptation, the detection threshold is recalibrated using an unlabelled window. On the CIC IoT-DIAD 2024 dataset, the static detector achieved an F1 score of 0.9518 and a false-positive rate (FPR) of 1.11%. Under synthetic covariate shift, its F1 score fell to 0.7241 (FPR: 55.7%), while Rank-8 LoRA achieved 0.9550 (FPR: 1.45%). Across five random seeds, the adapted system achieved an F1 score of 0.9438 \u00b1 0.0207, but performance on the original traffic fell to 0.9239 \u00b1 0.0415. PH-UP detected the simulated shift, while PH-DOWN raised an alert on a simulated brute-force error window. Evaluation was limited to one dataset, constructed error streams, and cloud central processing unit (CPU) experiments; adaptive-evasion attacks and edge hardware remain unevaluated."
+  },
+  {
+    "openalex_id": "https://openalex.org/W7117162334",
+    "doi": "10.1109/commnet68224.2025.11288887",
+    "title": "Lightweight Intrusion Detection in IoT via SHAP-Guided Feature Pruning and Knowledge-Distilled Kronecker Networks",
+    "authors": "Hafsa Benaddi; Mohammed Jouhari; Nouha Laamech; Anas Motii; Khalil Ibrahimi",
+    "year": 2025,
+    "venue": "International Conference on Advanced Communication Technologies and Networking (CommNet)",
+    "cited_by_count": 14,
+    "abstract": "The widespread deployment of Internet of Things (IoT) devices requires intrusion detection systems (IDS) with high accuracy while operating under strict resource constraints. Conventional deep learning IDS are often too large and computationally intensive for edge deployment. We propose a lightweight IDS that combines SHAP-guided feature pruning with knowledge-distilled Kronecker networks. A high-capacity teacher model identifies the most relevant features through SHAP explanations, and a compressed student leverages Kronecker-structured layers to minimize parameters while preserving discriminative inputs. Knowledge distillation transfers softened decision boundaries from teacher to student, improving generalization under compression. Experiments on the TON IOT dataset show that the student is nearly three orders of magnitude smaller than the teacher yet sustains macro-F1 above 0.986 with millisecond-level inference latency. The results demonstrate that explainability-driven pruning and structured compression can jointly enable scalable, low-latency, and energy-efficient IDS for heterogeneous IoT environments."
+  },
+  {
+    "openalex_id": "https://openalex.org/W4400728141",
+    "doi": "10.1109/iwcmc61514.2024.10592352",
+    "title": "Lightweight CNN-BiLSTM based Intrusion Detection Systems for Resource-Constrained IoT Devices",
+    "authors": "Mohammed Jouhari; Mohsen Guizani",
+    "year": 2024,
+    "venue": "International Wireless Communications and Mobile Computing Conference (IWCMC)",
+    "cited_by_count": 122,
+    "abstract": "Intrusion Detection Systems (IDSs) have played a significant role in detecting and preventing cyber-attacks within traditional computing systems. It is not surprising that the same technology is being applied to secure Internet of Things (IoT) networks from cyber threats. The limited computational resources available on IoT devices make it challenging to deploy conventional computing-based IDSs. The IDSs designed for IoT environments must also demonstrate high classification performance, utilize low-complexity models, and be of a small size. Despite significant progress in IoT-based intrusion detection, developing models that both achieve high classification performance and maintain reduced complexity remains challenging. In this study, we propose a hybrid CNN architecture composed of a lightweight CNN and bidirectional LSTM (BiLSTM) to enhance the performance of IDS on the UNSW-NB15 dataset. The proposed model is specifically designed to run onboard resource-constrained IoT devices and meet their computation capability requirements. Despite the complexity of designing a model that fits the requirements of IoT devices and achieves higher accuracy, our proposed model outperforms the existing research efforts in the literature by achieving an accuracy of 97.28% for binary classification and 96.91% for multiclassification."
+  },
+  {
+    "openalex_id": "https://openalex.org/W4402262347",
+    "doi": "10.1109/wincom62286.2024.10658099",
+    "title": "Efficient Intrusion Detection: Combining X2 Feature Selection with CNN-BiLSTM on the UNSW-NB15 Dataset",
+    "authors": "Mohammed Jouhari; Hafsa Benaddi; Khalil Ibrahimi",
+    "year": 2024,
+    "venue": "International Conference on Wireless Networks and Mobile Communications (WINCOM)",
+    "cited_by_count": 44,
+    "abstract": "Intrusion Detection Systems (IDSs) have played a significant role in the detection and prevention of cyber-attacks in traditional computing systems. It is not surprising that this technology is now being applied to secure Internet of Things (IoT) networks against cyber threats. However, the limited computational resources available on IoT devices pose a challenge for deploying conventional computing-based IDSs. IDSs designed for IoT environments must demonstrate high classification performance, and utilize low-complexity models. Developing intrusion detection models in the field of IoT has seen significant advancements. However, achieving a balance between high classification performance and reduced complexity remains a challenging endeavor. In this research, we present an effective IDS model that addresses this issue by combining a lightweight Convolutional Neural Network (CNN) with bidirectional Long Short-Term Memory (BiLSTM). Additionally, we employ feature selection techniques to minimize the number of features inputted into the model, thereby reducing its complexity. This approach renders the proposed model highly suitable for resource-constrained IoT devices, ensuring it meets their computation capability requirements. Creating a model that meets the demands of IoT devices and attains enhanced precision is a challenging task. However, our suggested model outperforms previous works in the literature by attaining a remarkable accuracy rate of 97.90% within a prediction time of 1.1 seconds for binary classification. Furthermore, it achieves an accuracy rate of 97.09% within a prediction time of 2.10 seconds for multiclassification."
+  },
+  {
+    "openalex_id": "https://openalex.org/W4417166750",
+    "doi": "10.1038/s41598-025-29079-y",
+    "title": "A hybrid BiLSTM-CNN approach for intrusion detection for IoT applications",
+    "authors": "Sapna Sadhwani; Mohammed Abdul Hafeez Khan; Raja Muthalagu; Pranav Mothabhau Pawar; K. Suresh",
+    "year": 2025,
+    "venue": "Scientific Reports",
+    "cited_by_count": 51,
+    "abstract": "Intrusions in computer networks have increased significantly in recent times and network security mechanisms are not being developed at the same pace as intrusion attacks are evolving. Therefore, a need has arisen to improve intrusion detection systems (IDS) to make networks secure. This research focuses on anomaly-based IDS for security attacks. In this research, deep learning techniques such as Bi-directional Long Short-Term Memory (Bi-LSTM) and Convolutional Neural Networks (CNN) are implemented and subsequently used to design a novel hybrid BiLSTM-CNN IDS for the Internet of Things (IoT) over UNSW-NB15 dataset. The proposed hybrid model is created by utilizing the advantages of both the BiLSTM and the CNN's abilities to extract temporal and spatial features respectively. The models are run on GPU and CPU to illustrate their efficacy and match real-world IoT network communication behavior. The Deep Learning (DL) models are assessed on various aspects like Precision, Sensitivity, F1-Score, Miscalculation Rate, False Positive Rate, False Negative Rate, and Matthews Correlation Coefficient to evaluate the model's robustness. The findings revealed that the hybrid model surpassed the BiLSTM and CNN models in all aspects for binary classification. Additionally, the proposed model is compared with the cutting-edge existing approaches in terms of different performance metrics and proven to be better than state-of-the-art models."
+  },
+  {
+    "openalex_id": "https://openalex.org/W4386963944",
+    "doi": "10.7717/peerj-cs.1569",
+    "title": "A lightweight intrusion detection method for IoT based on deep learning and dynamic quantization",
+    "authors": "Zhendong Wang; Hui Chen; Shuxin Yang; Xiao Yao Luo; Dahai Li; Junling Wang",
+    "year": 2023,
+    "venue": "PeerJ Computer Science",
+    "cited_by_count": 201,
+    "abstract": "Intrusion detection ensures that IoT can protect itself against malicious intrusions in extensive and intricate network traffic data. In recent years, deep learning has been extensively and effectively employed in IoT intrusion detection. However, the limited computing power and storage space of IoT devices restrict the feasibility of deploying resource-intensive intrusion detection systems on them. This article introduces the DL-BiLSTM lightweight IoT intrusion detection model. By combining deep neural networks (DNNs) and bidirectional long short-term memory networks (BiLSTMs), the model enables nonlinear and bidirectional long-distance feature extraction of complex network information. This capability allows the system to capture complex patterns and behaviors related to cyber-attacks, thus enhancing detection performance. To address the resource constraints of IoT devices, the model utilizes the incremental principal component analysis (IPCA) algorithm for feature dimensionality reduction. Additionally, dynamic quantization is employed to trim the specified cell structure of the model, thereby reducing the computational burden on IoT devices while preserving accurate detection capability. The experimental results on the benchmark datasets CIC IDS2017, N-BaIoT, and CICIoT2023 demonstrate that DL-BiLSTM surpasses traditional deep learning models and cutting-edge detection techniques in terms of detection performance, while maintaining a lower model complexity."
+  },
+  {
+    "openalex_id": "https://openalex.org/W4206490792",
+    "doi": "10.3390/s22020432",
+    "title": "Realguard: A Lightweight Network Intrusion Detection System for IoT Gateways",
+    "authors": "Xuan-Ha Nguyen; Xuan-Duong Nguyen; Hoang-Hai Huynh; Kim-Hung Le",
+    "year": 2022,
+    "venue": "Sensors",
+    "cited_by_count": 200,
+    "abstract": "Cyber security has become increasingly challenging due to the proliferation of the Internet of things (IoT), where a massive number of tiny, smart devices push trillion bytes of data to the Internet. However, these devices possess various security flaws resulting from the lack of defense mechanisms and hardware security support, therefore making them vulnerable to cyber attacks. In addition, IoT gateways provide very limited security features to detect such threats, especially the absence of intrusion detection methods powered by deep learning. Indeed, deep learning models require high computational power that exceeds the capacity of these gateways. In this paper, we introduce Realguard, an DNN-based network intrusion detection system (NIDS) directly operated on local gateways to protect IoT devices within the network. The superiority of our proposal is that it can accurately detect multiple cyber attacks in real time with a small computational footprint. This is achieved by a lightweight feature extraction mechanism and an efficient attack detection model powered by deep neural networks. Our evaluations on practical datasets indicate that Realguard could detect ten types of attacks (e.g., port scan, Botnet, and FTP-Patator) in real time with an average accuracy of 99.57%, whereas the best of our competitors is 98.85%. Furthermore, our proposal effectively operates on resource-constraint gateways (Raspberry PI) at a high packet processing rate reported about 10.600 packets per second."
+  },
+  {
+    "openalex_id": "https://openalex.org/W4409801214",
+    "doi": "10.3390/s25092725",
+    "title": "Research on Intrusion Detection Method Based on Transformer and CNN-BiLSTM in Internet of Things",
+    "authors": "Chunhui Zhang; Jian Li; Naile Wang; Dejun Zhang",
+    "year": 2025,
+    "venue": "Sensors",
+    "cited_by_count": 148,
+    "abstract": "With the widespread deployment of Internet of Things (IoT) devices, their complex network environments and open communication modes have made them prime targets for cyberattacks. Traditional Intrusion Detection Systems (IDS) face challenges in handling complex attack types, data imbalance, and feature extraction difficulties in IoT environments. Accurately detecting abnormal traffic in IoT has become increasingly critical. To address the limitation of single models in comprehensively capturing the diverse features of IoT traffic, this paper proposes a hybrid model based on CNN-BiLSTM-Transformer, which better handles complex features and long-sequence dependencies in intrusion detection. To address the issue of data class imbalance, the Borderline-SMOTE method is introduced to enhance the model's ability to recognize minority class attack samples. To tackle the problem of redundant features in the original dataset, a comprehensive feature selection strategy combining XGBoost, Chi-square (Chi2), and Mutual Information is adopted to ensure the model focuses on the most discriminative features. Experimental validation demonstrates that the proposed method achieves 99.80% accuracy on the CIC-IDS 2017 dataset and 97.95% accuracy on the BoT-IoT dataset, significantly outperforming traditional intrusion detection methods, proving its efficiency and accuracy in detecting abnormal traffic in IoT environments."
+  },
+  {
+    "openalex_id": "https://openalex.org/W4414461509",
+    "doi": "10.1007/s43926-025-00203-8",
+    "title": "Lightweight intrusion detection system for IoT with improved feature engineering and advanced dynamic quantization",
+    "authors": "Semachew Fasika Misrak; Henock Mulugeta Melaku",
+    "year": 2025,
+    "venue": "Discover Internet of Things",
+    "cited_by_count": 38,
+    "abstract": "In recent years, IoT devices have surged globally, enhancing businesses, industries, and daily life. Nevertheless, IoT devices are not immune to cyber attacks. On the contrary, their limited memory and processing power make them more susceptible to malicious attacks. Therefore, developing a lightweight yet efficient attack detection is a critical issue for IoT systems. This research proposes an efficient lightweight hybrid deep learning model (DNN-BiLSTM) to detect and classify attacks in an IoT system utilizing improved feature engineering and advanced quantization. Although leveraging hybrid deep learning model that combines DNN and BiLSTM facilitates the extraction of intricate network features in a nonlinear and bidirectional manner, aiding in the identification of complex attack patterns and behaviors, tailoring this for IoT devices remains challenging. To address the constraints inherent to IoT devices, this research incorporates improved feature engineering techniques, specifically Redundancy-Adjusted Logistic Mutual Information Feature Selection (RAL-MIFS) with a two-stage Incremental Principal Component Analysis (IPCA) algorithm. Additionally, advanced quantization techniques, including Quantization Aware Training (QAT) and Post-Training Dynamic Quantization (PTDQ), alongside advanced Optuna for hyperparameter optimization, are utilized to enhance computational efficiency without compromising detection accuracy. Experimental evaluations were conducted on the CIC-IDS2017 and CIC-IoT2023 datasets to assess the performance of a quantized DNN-BiLSTMQ model. The model demonstrated competitive detection accuracy and computational efficiency compared to state-of-the-art methods, including autoencoder + ensamble learning, LNN and CNN-BiLSTM. Using the CIC-IDS2017 dataset, a detection accuracy of 99.73% is achieved with a model size of just 25.6 KB, while on the CIC-IoT2023 dataset, the achieved a detection accuracy is 93.95% with a model size of 31.3 KB. These results highlight the potential of quantized DNN-BiLSTMQ model for efficient and accurate cyber attack detection on IoT systems."
+  },
+  {
+    "openalex_id": "https://openalex.org/W4200217704",
+    "doi": "10.1016/j.jksuci.2021.11.006",
+    "title": "Concept Drift Detection in Data Stream Mining : A literature review",
+    "authors": "Supriya Agrahari; Anil Kumar Singh",
+    "year": 2021,
+    "venue": "Journal of King Saud University - Computer and Information Sciences",
+    "cited_by_count": 360,
+    "abstract": "In recent years, the availability of time series streaming information has been growing enormously. Learning from real-time data has been receiving increasingly more attention since the last decade. Online learning encounters the change in the distribution of data while extracting considerable information from data streams. Hidden data contexts, which are not known to the learning algorithms, are known as concept drift. Classifier classifies incoming instances using past training instances of the data stream. The accuracy of the classifier deteriorates because of the concept drift. The traditional classifiers are not expected to learn the patterns in a non-stationary distribution of data. For any real-time use, the classifier needs to detect the concept drift and adapts over time. In the real-time scenario, we have to deal with semi-supervised and unsupervised data, which provide no or fewer labeled data. The motivation behind this paper is to introduce a survey identified with a broad categorization of concept drift detectors with their key points, limitations, and advantages. Eventually, the article suggests research trends, research challenges, and future work. The adaptive mechanisms are also incorporated in this survey."
+  },
+  {
+    "openalex_id": "https://openalex.org/W7202248375",
+    "doi": "10.3390/s26165117",
+    "title": "Hybrid Intrusion Detection System with Real-Time Concept Drift Detection for Enhanced IoT Security",
+    "authors": "Muath A. Obaidat; Meryem Abouali; Aneeza Shakeel",
+    "year": 2026,
+    "venue": "Sensors",
+    "cited_by_count": 4,
+    "abstract": "The rapid deployment of Internet of Things (IoT) devices across smart cities, healthcare systems, industrial automation, transportation networks, smart grids, and cyber-physical infrastructures has expanded the modern cyberattack surface. IoT devices are often constrained by limited processing capacity, memory, battery power, and communication bandwidth, making conventional security mechanisms difficult to deploy consistently at scale. Intrusion detection systems (IDSs) provide an important defensive layer; however, many machine-learning-based IDSs are developed under static assumptions and may experience performance degradation as traffic distributions evolve due to firmware changes, device onboarding, protocol updates, user behavior variation, or adaptive attacks. This paper presents a hybrid IDS framework that integrates supervised Random Forest classification, unsupervised Isolation Forest anomaly monitoring, and Kolmogorov-Smirnov (KS)-based concept drift monitoring. In the experimental pipeline, Isolation Forest is trained exclusively on benign traffic to ensure that the anomaly detector models normal behavior rather than an attack-dominated training distribution. The evaluation uses a large-scale chronologically sampled subset of the CICIoT2023 dataset containing 3,890,621 records while preserving the natural class distribution of 2.35% benign traffic and 97.65% attack traffic. The chronological 80/20 train/test split is established first at the file level, followed by systematic sampling within each split to reduce the risk of leakage across the evaluation boundary. On the 746,094-record test set, the proposed hybrid IDS achieved 99.73% accuracy, 99.89% precision, 99.83% recall, 99.86% F1-score, and a false positive rate of 4.77%. The corresponding confusion matrix contains TN = 16,683, FP = 836, FN = 1205, and TP = 727,370, yielding 95.23% specificity and 97.53% balanced accuracy. Standalone Random Forest marginally outperformed the hybrid model in raw accuracy and false positive rate; therefore, the contribution of the proposed framework is centered on deployment-oriented anomaly monitoring, drift awareness, and generalization rather than absolute superiority in static classification metrics. A leave-one-attack-family-out experiment withholding MITM-ArpSpoofing from training showed that the hybrid model detected 85.26% of the unseen attack-family samples, compared with 85.18% for Random Forest alone and 7.05% for Isolation Forest alone. These findings provide initial evidence of generalization to one held-out attack family but should not be interpreted as proof of broad zero-day detection capability. The framework is therefore positioned as a competitive IDS that combines supervised detection with anomaly monitoring and concept drift awareness for deployment-oriented IoT security."
+  },
+  {
+    "openalex_id": "https://openalex.org/W3017897307",
+    "doi": "10.1109/tcyb.2020.2983962",
+    "title": "Concept Drift Detection via Equal Intensity k-Means Space Partitioning",
+    "authors": "Anjin Liu; Jie L\u00fc; Guangquan Zhang",
+    "year": 2020,
+    "venue": "IEEE Transactions on Cybernetics",
+    "cited_by_count": 112,
+    "abstract": "The data stream poses additional challenges to statistical classification tasks because distributions of the training and target samples may differ as time passes. Such a distribution change in streaming data is called concept drift. Numerous histogram-based distribution change detection methods have been proposed to detect drift. Most histograms are developed on the grid-based or tree-based space partitioning algorithms which makes the space partitions arbitrary, unexplainable, and may cause drift blind spots. There is a need to improve the drift detection accuracy for the histogram-based methods with the unsupervised setting. To address this problem, we propose a cluster-based histogram, called equal intensity k -means space partitioning (EI-kMeans). In addition, a heuristic method to improve the sensitivity of drift detection is introduced. The fundamental idea of improving the sensitivity is to minimize the risk of creating partitions in distribution offset regions. Pearson's chi-square test is used as the statistical hypothesis test so that the test statistics remain independent of the sample distribution. The number of bins and their shapes, which strongly influence the ability to detect drift, are determined dynamically from the sample based on an asymptotic constraint in the chi-square test. Accordingly, three algorithms are developed to implement concept drift detection, including a greedy centroids initialization algorithm, a cluster amplify-shrink algorithm, and a drift detection algorithm. For drift adaptation, we recommend retraining the learner if a drift is detected. The results of experiments on the synthetic and real-world datasets demonstrate the advantages of EI-kMeans and show its efficacy in detecting concept drift."
+  },
+  {
+    "openalex_id": "https://openalex.org/W7160502132",
+    "doi": "10.1109/access.2026.3691262",
+    "title": "A Comprehensive Survey on Concept-Drift-Resilient Network Intrusion Detection Systems",
+    "authors": "Mateus Komarchesqui; Vitor Gabriel da Silva Ruffo; Daniel Matheus Brand\u00e3o Lent; Vin\u00edcius Ferreira Schiavon; Matheus Riki Nakanishi; Gustavo Hideyuki Kitamura Nishikawa; et al.",
+    "year": 2026,
+    "venue": "IEEE Access",
+    "cited_by_count": 12,
+    "abstract": "The evolution of computer networks for service provision, through new devices and architectures, renders past traffic patterns obsolete. The shift in the statistical properties of data is known as concept drift (CD) and is bound to affect automated pattern recognition-based systems. Network intrusion detection systems (NIDS) are widely studied security solutions that model and monitor network traffic behavior, alerting when malicious activities are detected. The lack of adaptability to evolving networks renders NIDS ineffective over time, leading to operational instability and increased vulnerability. In this survey, we aim to present an empirical literature review on state-of-the-art CD-resilient NIDS. The essential steps involved in developing such systems are comprehensively examined: benchmark datasets, NIDS development, drift detection and adaptation, and dynamic performance evaluation. An increasing trend in academic output has underscored the critical importance of this evolving field since 2022. We support its research by identifying open issues and highlighting future investigation directions."
+  },
+  {
+    "openalex_id": "https://openalex.org/W4401898187",
+    "doi": "10.1007/s41060-024-00620-y",
+    "title": "A benchmark and survey of fully unsupervised concept drift detectors on real-world data streams",
+    "authors": "Daniel Lukats; Oliver Zielinski; Axel Hahn; Frederic Theodor Stahl",
+    "year": 2024,
+    "venue": "International Journal of Data Science and Analytics",
+    "cited_by_count": 111,
+    "abstract": "Concept drift detection techniques can be used to discover substantial changes of the patterns encoded in data streams in real-time. If left unaddressed, these changes can render deployed machine learning models unreliable because their training data no longer matches the patterns present in the data stream. Most algorithms proposed in the literature depend on the immediate availability of ground truth class labels. This is unrealistic for many applications due to the associated cost of labeling. Therefore, this study reviews the availability of fully unsupervised concept drift detectors, which can operate entirely without labeled data. Ten algorithms are analyzed in terms of architectural choices, core ideas and assumptions about data because they fulfilled several inclusion criteria designed to ensure faithful and reliable implementations. Seven of these algorithms are evaluated with common concept drift detection metrics on eleven real-world data streams; the remaining three performed too slow or depended on chance. Based on the results of these experiments, three concept drift detectors\u2014 Discriminative Drift Detector , Image-Based Drift Detector and Semi-Parametric Log-Likelihood \u2014can be recommended depending on the desired target metric. This study further reveals issues with the evaluation metrics Mean Time Ratio and lift-per-drift . Finally, it highlights open research challenges."
+  },
+  {
+    "openalex_id": "https://openalex.org/W4401508391",
+    "doi": "10.1109/infocom52122.2024.10621346",
+    "title": "AOC-IDS: Autonomous Online Framework with Contrastive Learning for Intrusion Detection",
+    "authors": "Xinchen Zhang; Running Zhao; Zhihan Jiang; Zhicong Sun; Yulong Ding; Edith C.\u2010H. Ngai; et al.",
+    "year": 2024,
+    "venue": "IEEE Conference on Computer Communications (INFOCOM)",
+    "cited_by_count": 72,
+    "abstract": "The rapid expansion of the Internet of Things (IoT) has raised increasing concern about targeted cyber attacks. Previous research primarily focused on static Intrusion Detection Systems (IDSs), which employ offline training to safeguard IoT systems. However, such static IDSs struggle with real-world scenarios where IoT system behaviors and attack strategies can undergo rapid evolution, necessitating dynamic and adaptable IDSs. In response to this challenge, we propose AOC-IDS, a novel online IDS that features an autonomous anomaly detection module (ADM) and a labor-free online framework for continual adaptation. In order to enhance data comprehension, the ADM employs an Autoencoder (AE) with a tailored Cluster Repelling Contrastive (CRC) loss function to generate distinctive representation from limited or incrementally incoming data in the online setting. Moreover, to reduce the burden of manual labeling, our online framework leverages pseudo-labels automatically generated from the decision-making process in the ADM to facilitate periodic updates of the ADM. The elimination of human intervention for labeling and decision-making boosts the system\u2019s compatibility and adaptability in the online setting to remain synchronized with dynamic environments. Experimental validation using the NSL-KDD and UNSW-NB15 datasets demonstrates the superior performance and adaptability of AOC-IDS, surpassing the state-of-the-art solutions. The code is released at https://github.com/xinchen930/AOC-IDS."
+  },
+  {
+    "openalex_id": "https://openalex.org/W4323346399",
+    "doi": "10.1007/s12243-023-00953-y",
+    "title": "Towards adversarial realism and robust learning for IoT intrusion detection and classification",
+    "authors": "Jo\u00e3o Vitorino; Isabel Pra\u00e7a; Eva Maia",
+    "year": 2023,
+    "venue": "Annals of Telecommunications",
+    "cited_by_count": 84,
+    "abstract": "The internet of things (IoT) faces tremendous security challenges. Machine learning models can be used to tackle the growing number of cyber-attack variations targeting IoT systems, but the increasing threat posed by adversarial attacks restates the need for reliable defense strategies. This work describes the types of constraints required for a realistic adversarial cyber-attack example and proposes a methodology for a trustworthy adversarial robustness analysis with a realistic adversarial evasion attack vector. The proposed methodology was used to evaluate three supervised algorithms, random forest (RF), extreme gradient boosting (XGB), and light gradient boosting machine (LGBM), and one unsupervised algorithm, isolation forest (IFOR). Constrained adversarial examples were generated with the adaptative perturbation pattern method (A2PM), and evasion attacks were performed against models created with regular and adversarial training. Even though RF was the least affected in binary classification, XGB consistently achieved the highest accuracy in multi-class classification. The obtained results evidence the inherent susceptibility of tree-based algorithms and ensembles to adversarial evasion attacks and demonstrate the benefits of adversarial training and a security-by-design approach for a more robust IoT network intrusion detection and cyber-attack classification."
+  },
+  {
+    "openalex_id": "https://openalex.org/W3111088413",
+    "doi": "10.1109/jsac.2021.3087242",
+    "title": "Evaluating and Improving Adversarial Robustness of Machine Learning-Based Network Intrusion Detectors",
+    "authors": "Dongqi Han; Zhiliang Wang; Ying Chun Zhong; Wenqi Chen; Jiahai Yang; Shuqiang Lu; et al.",
+    "year": 2021,
+    "venue": "IEEE Journal on Selected Areas in Communications",
+    "cited_by_count": 304,
+    "abstract": "Machine learning (ML), especially deep learning (DL) techniques have been increasingly used in anomaly-based network intrusion detection systems (NIDS). However, ML/DL has shown to be extremely vulnerable to adversarial attacks, especially in such security-sensitive systems. Many adversarial attacks have been proposed to evaluate the robustness of ML-based NIDSs. Unfortunately, existing attacks mostly focused on feature-space and/or white-box attacks, which make impractical assumptions in real-world scenarios, leaving the study on practical gray/black-box attacks largely unexplored. To bridge this gap, we conduct the first systematic study of the gray/black-box traffic-space adversarial attacks to evaluate the robustness of ML-based NIDSs. Our work outperforms previous ones in the following aspects: (i) practical -the proposed attack can automatically mutate original traffic with extremely limited knowledge and affordable overhead while preserving its functionality; (ii) generic -the proposed attack is effective for evaluating the robustness of various NIDSs using diverse ML/DL models and non-payload-based features; (iii) explainable -we propose an explanation method for the fragile robustness of ML-based NIDSs. Based on this, we also propose a defense scheme against adversarial attacks to improve system robustness. We extensively evaluate the robustness of various NIDSs using diverse feature sets and ML/DL models. Experimental results show our attack is effective (e.g., >97% evasion rate in half cases for Kitsune, a state-of-the-art NIDS) with affordable execution cost and the proposed defense method can effectively mitigate such attacks (evasion rate is reduced by >50% in most cases)."
+  },
+  {
+    "openalex_id": "https://openalex.org/W3168146198",
+    "doi": "10.1145/3469659",
+    "title": "Modeling Realistic Adversarial Attacks against Network Intrusion Detection Systems",
+    "authors": "Giovanni Apruzzese; Mauro Andreolini; Luca Ferretti; Mirco Marchetti; Michele Colajanni",
+    "year": 2022,
+    "venue": "Digital Threats Research and Practice",
+    "cited_by_count": 311,
+    "abstract": "The incremental diffusion of machine learning algorithms in supporting cybersecurity is creating novel defensive opportunities but also new types of risks. Multiple researches have shown that machine learning methods are vulnerable to adversarial attacks that create tiny perturbations aimed at decreasing the effectiveness of detecting threats. We observe that existing literature assumes threat models that are inappropriate for realistic cybersecurity scenarios, because they consider opponents with complete knowledge about the cyber detector or that can freely interact with the target systems. By focusing on Network Intrusion Detection Systems based on machine learning, we identify and model the real capabilities and circumstances required by attackers to carry out feasible and successful adversarial attacks. We then apply our model to several adversarial attacks proposed in literature and highlight the limits and merits that can result in actual adversarial attacks. The contributions of this article can help hardening defensive systems by letting cyber defenders address the most critical and real issues and can benefit researchers by allowing them to devise novel forms of adversarial attacks based on realistic threat models."
+  },
+  {
+    "openalex_id": "https://openalex.org/W7211970039",
+    "doi": "10.1109/access.2026.3732098",
+    "title": "Feature-Space Adversarial Robustness Evaluation of Lightweight ML-Based Intrusion Detection for IoT and Healthcare-Sensing Networks",
+    "authors": "Abdulaziz Saleh Alajaji; Rawan Alharbi; Mohammad Mehedi Hassan; Mohammed Almukaynizi",
+    "year": 2026,
+    "venue": "IEEE Access",
+    "cited_by_count": 1,
+    "abstract": "Machine learning (ML)-based Network Intrusion Detection Systems (NIDS) are increasingly deployed in IoT and healthcare-sensing networks. Reported robustness depends on how it is measured: evaluations relying on attacks transferred from a surrogate cannot separate a robust decision boundary from a merely dissimilar one, and computational cost is rarely reported alongside accuracy. This paper contributes an evaluation protocol rather than a new attack or defense. Four primary lightweight classifiers (logistic regression, linear SVM, random forest, and a compact MLP), together with two supplementary gradient-boosted targets (XGBoost and LightGBM), are assessed on CSE-CIC-IDS2018, TON_IoT, and WUSTL-EHMS-2020, a healthcare benchmark pairing network-flow features with patient biometrics. Surrogate-based gradient attacks (FGSM, PGD, C&W) are paired with a direct decision-based HopSkipJump baseline and with gradient attacks computed on the linear models themselves, separating transfer effects from direct vulnerability. Training-time hardening, adversarial training for the MLP and surrogate-augmented retraining for the classical models, is compared with randomized smoothing. All perturbations are generated in standardized feature space, so reported values are upper bounds on realizable evasion, not executable packet-level attacks. A complementary evaluation freezes protocol- and physiologically constrained features to bound that gap. Every attack family raises the false-negative rate above 0.78 on multiple model\u2013dataset pairs, spanning three orders of magnitude where the clean rate is near zero. Classical models retain higher accuracy under transferred attacks but drop sharply under direct attack, so transfer-only evaluation overestimates their robustness. Adversarial training yields more consistent gains than randomized smoothing at greater training cost. Healthcare-sensing findings rest on a single benchmark and are reported as such. Robustness, transferability, false-negative rate, and inference cost need to be evaluated jointly."
+  },
+  {
+    "openalex_id": "https://openalex.org/W4413349856",
+    "doi": "10.1109/access.2025.3600984",
+    "title": "Adversarial Challenges in Network Intrusion Detection Systems: Research Insights and Future Prospects",
+    "authors": "Sabrine Ennaji; Fabio De Gaspari; Dorjan Hitaj; Alicia K Bidi; Luigi Vincenzo Mancini",
+    "year": 2025,
+    "venue": "IEEE Access",
+    "cited_by_count": 145,
+    "abstract": "Machine learning has brought significant advances in cybersecurity, particularly in the development of Intrusion Detection Systems (IDS). These improvements are mainly attributed to the ability of machine learning algorithms to identify complex relationships between features and effectively generalize to unseen data. Deep neural networks, in particular, contributed to this progress by enabling the analysis of large amounts of training data, significantly enhancing detection performance. However, machine learning models remain vulnerable to adversarial attacks, where carefully crafted input data can mislead the model into making incorrect predictions. While adversarial threats in unstructured data, such as images and text, have been extensively studied, their impact on structured data like network traffic is less explored. This survey aims to address this gap by providing a comprehensive review of machine learning-based Network Intrusion Detection Systems (NIDS) and analyzing their susceptibility to adversarial attacks, with a specific focus on evasion attacks due to their prevalence and real-world relevance. We critically examine existing research in NIDS, highlighting key trends, strengths, and limitations, while identifying areas that require further exploration. We also provide practical recommendations for adapting adversarial strategies to network-specific constraints. Additionally, we discuss emerging challenges in the field and offer insights for the development of more robust and resilient NIDS. In summary, this paper not only enhances the understanding of adversarial attacks and defenses in NIDS but also connects theoretical and practical perspectives, providing actionable guidance for future research to improve the robustness of machine learning models in cybersecurity applications."
+  },
+  {
+    "openalex_id": "https://openalex.org/W3205985117",
+    "doi": "10.1145/3472753",
+    "title": "A Survey on Data-driven Network Intrusion Detection",
+    "authors": "Dylan Chou; Meng Jiang",
+    "year": 2021,
+    "venue": "ACM Computing Surveys",
+    "cited_by_count": 277,
+    "abstract": "Data-driven network intrusion detection (NID) has a tendency towards minority attack classes compared to normal traffic. Many datasets are collected in simulated environments rather than real-world networks. These challenges undermine the performance of intrusion detection machine learning models by fitting machine learning models to unrepresentative \u201csandbox\u201d datasets. This survey presents a taxonomy with eight main challenges and explores common datasets from 1999 to 2020. Trends are analyzed on the challenges in the past decade and future directions are proposed on expanding NID into cloud-based environments, devising scalable models for large network data, and creating labeled datasets collected in real-world networks."
+  },
+  {
+    "openalex_id": "https://openalex.org/W7151801175",
+    "doi": "10.1371/journal.pone.0346801",
+    "title": "A transfer-aware, deployment-oriented evaluation framework for NetFlow-based intrusion detection systems (TAN-IDS)",
+    "authors": "Dung Ha Thanh",
+    "year": 2026,
+    "venue": "PLoS ONE",
+    "cited_by_count": 8,
+    "abstract": "Machine learning-based Intrusion Detection Systems (IDS) often report high detection accuracy under controlled, single-dataset evaluation, yet experience severe performance degradation when deployed in unseen network environments due to domain shift. To bridge this gap between laboratory benchmarking and real-world deployment, this paper presents TAN-IDS, a transfer-aware and deployment-oriented evaluation framework for NetFlow-based intrusion detection. Rather than proposing a new detection model, TAN-IDS contributes a methodological evaluation framework that unifies heterogeneous traffic datasets under a compact 8-dimensional NetFlow feature interface. This constrained representation supports interoperable and deployment-realistic evaluation across datasets collected in different network settings, enabling performance degradation to be more reliably attributed to domain shift rather than feature-space incompatibilities. Within this unified interface, TAN-IDS formalizes key deployment conditions as explicit evaluation scenarios, including in-dataset evaluation, direct cross-dataset transfer, mixed-domain training, and lightweight target-domain fine-tuning. Extensive experiments conducted within the proposed evaluation framework, using representative machine learning models and neural architectures, including a lightweight Transformer-based control model, show that strong in-dataset performance does not translate to cross-dataset robustness and that increased model complexity alone is insufficient to mitigate domain shift. In contrast, domain-aware training strategies are effective: mixed-domain training improves generalization, while fine-tuning with only 5% labeled target-domain data substantially recovers attack-class recall and F1-macro, exceeding 95% in several scenarios. Overall, TAN-IDS provides a reproducible, deployment-centric evaluation framework that reveals robustness limitations overlooked by benchmark-centric IDS evaluation."
+  },
+  {
+    "openalex_id": "https://openalex.org/W7221548805",
+    "doi": "10.1109/tccn.2026.3741946",
+    "title": "Deployment-Oriented Network Intrusion Detection System Via Unsupervised Domain Adaptation",
+    "authors": "Davide Di Monda; Furqan Rustam; Islam Obaidat; Antonio Pescap\u00e8; Anca Delia Jurcut",
+    "year": 2026,
+    "venue": "IEEE Transactions on Cognitive Communications and Networking",
+    "cited_by_count": 0,
+    "abstract": "Deploying Network Intrusion Detection Systems (NIDS) across heterogeneous network domains is challenging due to (i) architectural, protocol, and threat variability, (ii) the cost associated with acquiring labeled traffic data. To address these issues, we proposeSec-CDAN, a deployment-oriented Unsupervised Domain Adaptation (UDA) framework for cross-domain NIDS. Unlike prior works, our framework answers to three real-world requirements at once: (i) cross-domain adaptation from a labeled source domain to an unlabeled one (target) while preserving source knowledge, (ii) compatibility with modern encrypted traffic through raw, per-packet representations, and (iii) deployability under resource and latency constraints. Sec-CDANadapts Transformer-based embedding and Conditional Domain Adversarial Learning to the operational constraints of intrusion detection, namely encrypted traffic, early-flow classification, and low-latency deployment. It first learns robust representations from early traffic flows from labeled source data and then aligns source and target domains while retaining a source objective during adaptation. We evaluateSec-CDANon benchmark datasets spanning traditional IP, IoT, and SDN domains, as well as on a real-time testbed with live traffic, which provides near-deployment fidelity while ensuring experimental control. We compareSec-CDANagainst a wide set of UDA approaches and ML & DL baselines. Results show thatSec-CDANimproves the F1-score on unlabeled target domains by$\\boldsymbol {13}$percentage points ($\\boldsymbol {\\mathrm {pp}}$) over the best UDA competitor and by$\\boldsymbol {23~\\mathrm {pp}}$over the best non-UDA baseline, with a worst-case source-domain decrease of$\\boldsymbol {1.12~\\mathrm {pp}}$. We further perform explainability-driven analyses to deepenSec-CDANdecision-making logic. Source code is publicly available."
+  },
+  {
+    "openalex_id": "https://openalex.org/W4320341434",
+    "doi": "10.1016/j.cose.2023.103106",
+    "title": "Generalizing intrusion detection for heterogeneous networks: A stacked-unsupervised federated learning approach",
+    "authors": "Gustavo de Carvalho Bertoli; Louren\u00e7o Alves Pereira; Osamu Saotome; Aldri Luiz dos Santos",
+    "year": 2023,
+    "venue": "Computers & Security",
+    "cited_by_count": 137,
+    "abstract": ""
+  },
+  {
+    "openalex_id": "https://openalex.org/W7170171081",
+    "doi": "10.1016/j.iot.2026.102030",
+    "title": "A rule-based label harmonization framework for cross-dataset IoT intrusion detection",
+    "authors": "Mar\u00eda Rodr\u00edguez; Lorena Mehavilla; \u00c1lvaro Alesanco; J. Garc\u00eda",
+    "year": 2026,
+    "venue": "Internet of Things",
+    "cited_by_count": 7,
+    "abstract": "Machine learning (ML) has become a dominant approach for intrusion detection in Internet of Things (IoT) networks, yet most studies evaluate models within a single dataset, overlooking generalization across heterogeneous environments. This work revisits that challenge through a systematic cross-dataset evaluation using three public datasets: CIC-IoT-2023, IoT-23, and IoTID20. When trained and tested within the same dataset, models achieved near-perfect accuracy (average F1 > 0.99); however, performance degraded sharply when models trained on one dataset were tested on a different one (average F1 < 0.50 except for Multi-Layer Perceptron. Combining multiple datasets into a unified training corpus restored high accuracy (average F1 > 0.99) however, these results must be interpreted with caution, as consistent labeling remains essential for reliable cross-dataset evaluation. These findings highlight the fragility of current Intrusion Detection System (IDS) models to domain shifts and the promise of dataset fusion for enhancing generalization. We introduce a reproducible framework that harmonizes heterogeneous datasets through rule-based labeling grounded in Zeek\u2019s standardized flow features and MITRE ATT&CK / CAPEC semantics. This replaces manual relabeling with a systematic, extensible procedure, enabling diverse traffic to be transformed into interoperable annotations. Labels are assigned by behavioral characteristics rather than dataset-specific categories, allowing discovery of previously unlabeled malicious activity. A proof of concept with three smart-home environments demonstrated the framework: models maintained near-perfect performance when trained on individual or unified datasets (average F1 > 0.99). Overall, unified rule-based labeling enables scalable dataset reuse, improves cross-dataset generalization, and fosters interpretable, data-centric ML for IoT intrusion detection."
+  },
+  {
+    "openalex_id": "https://openalex.org/W4382281941",
+    "doi": "10.3390/s23135941",
+    "title": "CICIoT2023: A Real-Time Dataset and Benchmark for Large-Scale Attacks in IoT Environment",
+    "authors": "Euclides Carlos Pinto Neto; Sajjad Dadkhah; Raphael Ferreira; Alireza Zohourian; Rongxing Lu; Ali Akbar Ghorbani",
+    "year": 2023,
+    "venue": "Sensors",
+    "cited_by_count": 1902,
+    "abstract": "Nowadays, the Internet of Things (IoT) concept plays a pivotal role in society and brings new capabilities to different industries. The number of IoT solutions in areas such as transportation and healthcare is increasing and new services are under development. In the last decade, society has experienced a drastic increase in IoT connections. In fact, IoT connections will increase in the next few years across different areas. Conversely, several challenges still need to be faced to enable efficient and secure operations (e.g., interoperability, security, and standards). Furthermore, although efforts have been made to produce datasets composed of attacks against IoT devices, several possible attacks are not considered. Most existing efforts do not consider an extensive network topology with real IoT devices. The main goal of this research is to propose a novel and extensive IoT attack dataset to foster the development of security analytics applications in real IoT operations. To accomplish this, 33 attacks are executed in an IoT topology composed of 105 devices. These attacks are classified into seven categories, namely DDoS, DoS, Recon, Web-based, brute force, spoofing, and Mirai. Finally, all attacks are executed by malicious IoT devices targeting other IoT devices. The dataset is available on the CIC Dataset website."
+  },
+  {
+    "openalex_id": "https://openalex.org/W3093410479",
+    "doi": "10.1002/ett.4150",
+    "title": "Network intrusion detection system: A systematic study of machine learning and deep learning approaches",
+    "authors": "Zeeshan Ahmad; Adnan Shahid Khan; Cheah Wai Shiang; Johari Abdullah; Farhan Ahmad",
+    "year": 2020,
+    "venue": "Transactions on Emerging Telecommunications Technologies",
+    "cited_by_count": 1815,
+    "abstract": "The rapid advances in the internet and communication fields have resulted in a huge increase in the network size and the corresponding data. As a result, many novel attacks are being generated and have posed challenges for network security to accurately detect intrusions. Furthermore, the presence of the intruders with the aim to launch various attacks within the network cannot be ignored. An intrusion detection system (IDS) is one such tool that prevents the network from possible intrusions by inspecting the network traffic, to ensure its confidentiality, integrity, and availability. Despite enormous efforts by the researchers, IDS still faces challenges in improving detection accuracy while reducing false alarm rates and in detecting novel intrusions. Recently, machine learning (ML) and deep learning (DL)\u2010based IDS systems are being deployed as potential solutions to detect intrusions across the network in an efficient manner. This article first clarifies the concept of IDS and then provides the taxonomy based on the notable ML and DL techniques adopted in designing network\u2010based IDS (NIDS) systems. A comprehensive review of the recent NIDS\u2010based articles is provided by discussing the strengths and limitations of the proposed solutions. Then, recent trends and advancements of ML and DL\u2010based NIDS are provided in terms of the proposed methodology, evaluation metrics, and dataset selection. Using the shortcomings of the proposed methods, we highlighted various research challenges and provided the future scope for the research in improving ML and DL\u2010based NIDS."
+  },
+  {
+    "openalex_id": "https://openalex.org/W2885012953",
+    "doi": "10.1109/comst.2020.2988293",
+    "title": "A Survey of Machine and Deep Learning Methods for Internet of Things (IoT) Security",
+    "authors": "Mohammed Ali Al-Garadi; Amr Mahmoud Salem Mohamed; Abdulla Khalid Al-Ali; Xiaojiang Du; Ihsan Ali; Mohsen Guizani",
+    "year": 2020,
+    "venue": "IEEE Communications Surveys & Tutorials",
+    "cited_by_count": 1802,
+    "abstract": "The Internet of Things (IoT) integrates billions of smart devices that can communicate with one another with minimal human intervention. IoT is one of the fastest developing fields in the history of computing, with an estimated 50 billion devices by the end of 2020. However, the crosscutting nature of IoT systems and the multidisciplinary components involved in the deployment of such systems have introduced new security challenges. Implementing security measures, such as encryption, authentication, access control, network and application security for IoT devices and their inherent vulnerabilities is ineffective. Therefore, existing security methods should be enhanced to effectively secure the IoT ecosystem. Machine learning and deep learning (ML/DL) have advanced considerably over the last few years, and machine intelligence has transitioned from laboratory novelty to practical machinery in several important applications. Consequently, ML/DL methods are important in transforming the security of IoT systems from merely facilitating secure communication between devices to security-based intelligence systems. The goal of this work is to provide a comprehensive survey of ML methods and recent advances in DL methods that can be used to develop enhanced security methods for IoT systems. IoT security threats that are related to inherent or newly introduced threats are presented, and various potential IoT system attack surfaces and the possible threats related to each surface are discussed. We then thoroughly review ML/DL methods for IoT security and present the opportunities, advantages and shortcomings of each method. We discuss the opportunities and challenges involved in applying ML/DL to IoT security. These opportunities and challenges can serve as potential future research directions."
+  },
+  {
+    "openalex_id": "https://openalex.org/W4226319939",
+    "doi": "10.1109/access.2022.3165809",
+    "title": "Edge-IIoTset: A New Comprehensive Realistic Cyber Security Dataset of IoT and IIoT Applications for Centralized and Federated Learning",
+    "authors": "Mohamed Amine Ferrag; Othmane Friha; Djallel Hamouda; Leandros A. Maglaras; Helge Janicke",
+    "year": 2022,
+    "venue": "IEEE Access",
+    "cited_by_count": 1682,
+    "abstract": "In this paper, we propose a new comprehensive realistic cyber security dataset of IoT and IIoT applications, called Edge-IIoTset, which can be used by machine learning-based intrusion detection systems in two different modes, namely, centralized and federated learning. Specifically, the dataset has been generated using a purpose-built IoT/IIoT testbed with a large representative set of devices, sensors, protocols and cloud/edge configurations. The IoT data are generated from various IoT devices (more than 10 types) such as Low-cost digital sensors for sensing temperature and humidity, Ultrasonic sensor, Water level detection sensor, pH Sensor Meter, Soil Moisture sensor, Heart Rate Sensor, Flame Sensor, etc.). Furthermore, we identify and analyze fourteen attacks related to IoT and IIoT connectivity protocols, which are categorized into five threats, including, DoS/DDoS attacks, Information gathering, Man in the middle attacks, Injection attacks, and Malware attacks. In addition, we extract features obtained from different sources, including alerts, system resources, logs, network traffic, and propose new 61 features with high correlations from 1176 found features. After processing and analyzing the proposed realistic cyber security dataset, we provide a primary exploratory data analysis and evaluate the performance of machine learning approaches (i.e., traditional machine learning as well as deep learning) in both centralized and federated learning modes. The Edge-IIoTset dataset can be publicly accessed fromhttp://ieee-dataport.org/8939."
+  },
+  {
+    "openalex_id": "https://openalex.org/W3085955590",
+    "doi": "10.1109/access.2020.3022862",
+    "title": "TON_IoT Telemetry Dataset: A New Generation Dataset of IoT and IIoT for Data-Driven Intrusion Detection Systems",
+    "authors": "Abdullah Alsaedi; Nour Moustafa; Zahir Tari; Abdun Naser Mahmood; Adnan Anwar",
+    "year": 2020,
+    "venue": "IEEE Access",
+    "cited_by_count": 1290,
+    "abstract": "Although the Internet of Things (IoT) can increase efficiency and productivity through intelligent and remote management, it also increases the risk of cyber-attacks. The potential threats to IoT applications and the need to reduce risk have recently become an interesting research topic. It is crucial that effective Intrusion Detection Systems (IDSs) tailored to IoT applications be developed. Such IDSs require an updated and representative IoT dataset for training and evaluation. However, there is a lack of benchmark IoT and IIoT datasets for assessing IDSs-enabled IoT systems. This paper addresses this issue and proposes a new data-driven IoT/IIoT dataset with the ground truth that incorporates a label feature indicating normal and attack classes, as well as a type feature indicating the sub-classes of attacks targeting IoT/IIoT applications for multi-classification problems. The proposed dataset, which is named TON_IoT, includes Telemetry data of IoT/IIoT services, as well as Operating Systems logs and Network traffic of IoT network, collected from a realistic representation of a medium-scale network at the Cyber Range and IoT Labs at the UNSW Canberra (Australia). This paper also describes the proposed dataset of the Telemetry data of IoT/IIoT services and their characteristics. TON_IoT has various advantages that are currently lacking in the state-of-the-art datasets: i) it has various normal and attack events for different IoT/IIoT services, and ii) it includes heterogeneous data sources. We evaluated the performance of several popular Machine Learning (ML) methods and a Deep Learning model in both binary and multi-class classification problems for intrusion detection purposes using the proposed Telemetry dataset."
+  },
+  {
+    "openalex_id": "https://openalex.org/W2938707507",
+    "doi": "10.1109/comst.2020.2986444",
+    "title": "Machine Learning in IoT Security: Current Solutions and Future Challenges",
+    "authors": "Fatima Ali Hussain; Rasheed Hussain; Syed Ali Hassan; Ekram Hossain",
+    "year": 2020,
+    "venue": "IEEE Communications Surveys & Tutorials",
+    "cited_by_count": 1154,
+    "abstract": "The future Internet of Things (IoT) will have a deep economical, commercial and social impact on our lives. The participating nodes in IoT networks are usually resource-constrained, which makes them luring targets for cyber attacks. In this regard, extensive efforts have been made to address the security and privacy issues in IoT networks primarily through traditional cryptographic approaches. However, the unique characteristics of IoT nodes render the existing solutions insufficient to encompass the entire security spectrum of the IoT networks. Machine Learning (ML) and Deep Learning (DL) techniques, which are able to provide embedded intelligence in the IoT devices and networks, can be leveraged to cope with different security problems. In this paper, we systematically review the security requirements, attack vectors, and the current security solutions for the IoT networks. We then shed light on the gaps in these security solutions that call for ML and DL approaches. Finally, we discuss in detail the existing ML and DL solutions for addressing different security problems in IoT networks. We also discuss several future research directions for ML- and DL-based IoT security."
+  },
+  {
+    "openalex_id": "https://openalex.org/W4295854586",
+    "doi": "10.1109/access.2022.3204051",
+    "title": "Explainable Artificial Intelligence Applications in Cyber Security: State-of-the-Art in Research",
+    "authors": "Zhibo Zhang; Hussam Al Hamadi; Ernesto Damiani; Chan Yeob Yeun; Fatma Taher",
+    "year": 2022,
+    "venue": "IEEE Access",
+    "cited_by_count": 700,
+    "abstract": "This survey presents a comprehensive review of current literature on Explainable Artificial Intelligence (XAI) methods for cyber security applications. Due to the rapid development of Internet-connected systems and Artificial Intelligence in recent years, Artificial Intelligence including Machine Learning and Deep Learning has been widely utilized in the fields of cyber security including intrusion detection, malware detection, and spam filtering. However, although Artificial Intelligence-based approaches for the detection and defense of cyber attacks and threats are more advanced and efficient compared to the conventional signature-based and rule-based cyber security strategies, most Machine Learning-based techniques and Deep Learning-based techniques are deployed in the \u201cblack-box\u201d manner, meaning that security experts and customers are unable to explain how such procedures reach particular conclusions. The deficiencies of transparencies and interpretability of existing Artificial Intelligence techniques would decrease human users\u2019 confidence in the models utilized for the defense against cyber attacks, especially in current situations where cyber attacks become increasingly diverse and complicated. Therefore, it is essential to apply XAI in the establishment of cyber security models to create more explainable models while maintaining high accuracy and allowing human users to comprehend, trust, and manage the next generation of cyber defense mechanisms. Although there are papers reviewing Artificial Intelligence applications in cyber security areas and the vast literature on applying XAI in many fields including healthcare, financial services, and criminal justice, the surprising fact is that there are currently no survey research articles that concentrate on XAI applications in cyber security. Therefore, the motivation behind the survey is to bridge the research gap by presenting a detailed and up-to-date survey of XAI approaches applicable to issues in the cyber security field. Our work is the first to propose a clear roadmap for navigating the XAI literature in the context of applications in cyber security."
+  },
+  {
+    "openalex_id": "https://openalex.org/W3185244527",
+    "doi": "10.1109/access.2021.3097247",
+    "title": "Deep Learning-Based Intrusion Detection Systems: A Systematic Review",
+    "authors": "Jan L\u00e1nsk\u00fd; Saqib Ali; Mokhtar Mohammadi; Mohammed Kamal Majeed; Sarkhel H. Taher Karim; Shima Rashidi; et al.",
+    "year": 2021,
+    "venue": "IEEE Access",
+    "cited_by_count": 469,
+    "abstract": "Nowadays, the ever-increasing complication and severity of security attacks on computer networks have inspired security researchers to incorporate different machine learning methods to protect the organizations' data and reputation. Deep learning is one of the exciting techniques which recently are vastly employed by the IDS or intrusion detection systems to increase their performance in securing the computer networks and hosts. This survey article focuses on the deep learning-based intrusion detection schemes and puts forward an in-depth survey and classification of these schemes. It first presents the primary background concepts about IDS architecture and various deep learning techniques. It then classifies these schemes according to the type of deep learning methods utilized in each of them. It describes how deep learning networks are utilized in the intrusion detection process to recognize intrusions accurately. Finally, a complete analysis of the investigated IDS frameworks is provided, and concluding remarks and future directions are highlighted."
+  },
+  {
+    "openalex_id": "https://openalex.org/W4285106051",
+    "doi": "10.1109/access.2022.3176317",
+    "title": "Design and Development of RNN Anomaly Detection Model for IoT Networks",
+    "authors": "Imtiaz Ullah; Qusay H. Mahmoud",
+    "year": 2022,
+    "venue": "IEEE Access",
+    "cited_by_count": 362,
+    "abstract": "Cybersecurity is important today because of the increasing growth of the Internet of Things (IoT), which has resulted in a variety of attacks on computer systems and networks. As the number of various IoT devices and services grows, cyber security will become an increasingly difficult issue to manage. Malicious traffic identification using deep learning techniques has emerged as a key component of network-based intrusion detection systems (IDS). Deep learning methods have been a research focus in network intrusion detection. A recurrent neural network is useful in a wide range of applications. This paper proposes a novel deep learning model for detecting anomalies in IoT networks using recurrent neural networks. The proposed model is implemented in IoT networks utilizing LSTM, BiLSTM, and GRU-based approaches for anomaly detection. A convolutional neural network can analyze input features without losing important information, making them particularly well suited for feature learning. In addition, we propose a hybrid deep learning model based on convolutional and recurrent neural networks. Finally, employing LSTM, BiLSTM, and GRU-based techniques, we propose a lightweight deep learning model for binary classification. The proposed deep learning models are validated using NSLKDD, BoT-IoT, IoT-NI, MQTT, MQTTset, IoT-23, and IoT-DS2 datasets. Our proposed binary and multiclass classification model achieved high accuracy, precision, recall, and F1 score compared to current deep learning implementations."
+  },
+  {
+    "openalex_id": "https://openalex.org/W4386645116",
+    "doi": "10.1016/j.iot.2023.100936",
+    "title": "Enhancing IoT network security through deep learning-powered Intrusion Detection System",
+    "authors": "Shahid Allah Bakhsh; Muhammad Almas Khan; Fawad Ahmed; Mohammed S. Alshehri; Hisham M. Ali; Jawad Elsayed Ahmad",
+    "year": 2023,
+    "venue": "Internet of Things",
+    "cited_by_count": 325,
+    "abstract": "The rapid growth of the Internet of Things (IoT) has brought about a global concern for the security of interconnected devices and networks. This necessitates the use of efficient Intrusion Detection System (IDS) to mitigate cyber threats. Deep learning (DL) techniques provides a promising approach to effectively detect irregularities in network traffic, enhancing IoT network security and reducing cyber threats. In this paper, DL-based IDS is proposed using Feed Forward Neural Networks (FFNN), Long Short-Term Memory (LSTM), and Random Neural Networks (RandNN) to protect IoT networks from cyberattacks. Each DL model has its potential benefit as reported in this paper. For example, the FFNN can handle complex IoT network traffic patterns, while the LSTM is good in capturing long-term dependencies present in the network traffic. With its random connections and flexible dynamics, the RandNN model uses its data learning ability to adapt and learn from network data. These algorithms boost cybersecurity by enabling defense mechanisms against challenging cyber threats and ensuring the security of sensitive data as IoT networks expand. The proposed technique exhibits superior performance when compared with the current state-of-the-art DL-IDS using the CIC-IoT22 dataset. An accuracy of 99.93 % is achieved for the FFNN model, 99.85 % for the LSTM model, and 96.42 % for the RandNN model in detecting intrusion. Moreover, the models have the potential to enhance intrusion detection in IoT networks by generating swift responses to security problems in IoT networks."
+  },
+  {
+    "openalex_id": "https://openalex.org/W3159243351",
+    "doi": "10.1016/j.neucom.2021.04.112",
+    "title": "Online learning: A comprehensive survey",
+    "authors": "Steven C. H. Hoi; Doyen Sahoo; Jing Lu; Peilin Zhao",
+    "year": 2021,
+    "venue": "Neurocomputing",
+    "cited_by_count": 1133,
+    "abstract": ""
+  },
+  {
+    "openalex_id": "https://openalex.org/W3163939464",
+    "doi": "10.1109/tpami.2022.3213473",
+    "title": "Class-Incremental Learning: Survey and Performance Evaluation on Image Classification",
+    "authors": "Marc Masana; Xialei Liu; Bart\u0142omiej Twardowski; Mikel Menta; Andrew D. Bagdanov; Joost van de Weijer",
+    "year": 2022,
+    "venue": "IEEE Transactions on Pattern Analysis and Machine Intelligence",
+    "cited_by_count": 1245,
+    "abstract": "For future learning systems, incremental learning is desirable because it allows for: efficient resource usage by eliminating the need to retrain from scratch at the arrival of new data; reduced memory usage by preventing or limiting the amount of data required to be stored - also important when privacy limitations are imposed; and learning that more closely resembles human learning. The main challenge for incremental learning is catastrophic forgetting, which refers to the precipitous drop in performance on previously learned tasks after learning a new one. Incremental learning of deep neural networks has seen explosive growth in recent years. Initial work focused on task-incremental learning, where a task-ID is provided at inference time. Recently, we have seen a shift towards class-incremental learning where the learner must discriminate at inference time between all classes seen in previous tasks without recourse to a task-ID. In this paper, we provide a complete survey of existing class-incremental learning methods for image classification, and in particular, we perform an extensive experimental evaluation on thirteen class-incremental methods. We consider several new experimental scenarios, including a comparison of class-incremental methods on multiple large-scale image classification datasets, an investigation into small and large domain shifts, and a comparison of various network architectures."
+  },
+  {
+    "openalex_id": "https://openalex.org/W3017093935",
+    "doi": "10.1109/access.2020.2988359",
+    "title": "An Explainable Machine Learning Framework for Intrusion Detection Systems",
+    "authors": "Maonan Wang; Kangfeng Zheng; Yanqing Yang; Xiujuan Wang",
+    "year": 2020,
+    "venue": "IEEE Access",
+    "cited_by_count": 483,
+    "abstract": "In recent years, machine learning-based intrusion detection systems (IDSs) have proven to be effective; especially, deep neural networks improve the detection rates of intrusion detection models. However, as models become more and more complex, people can hardly get the explanations behind their decisions. At the same time, most of the works about model interpretation focuses on other fields like computer vision, natural language processing, and biology. This leads to the fact that in practical use, cybersecurity experts can hardly optimize their decisions according to the judgments of the model. To solve these issues, a framework is proposed in this paper to give an explanation for IDSs. This framework uses SHapley Additive exPlanations (SHAP), and combines local and global explanations to improve the interpretation of IDSs. The local explanations give the reasons why the model makes certain decisions on the specific input. The global explanations give the important features extracted from IDSs, present the relationships between the feature values and different types of attacks. At the same time, the interpretations between two different classifiers, one-vs-all classifier and multiclass classifier, are compared. NSL-KDD dataset is used to test the feasibility of the framework. The framework proposed in this paper leads to improve the transparency of any IDS, and helps the cybersecurity staff have a better understanding of IDSs' judgments. Furthermore, the different interpretations between different kinds of classifiers can also help security experts better design the structures of the IDSs. More importantly, this work is unique in the intrusion detection field, presenting the first use of the SHAP method to give explanations for IDSs."
+  },
+  {
+    "openalex_id": "https://openalex.org/W4391986380",
+    "doi": "10.1109/access.2024.3368377",
+    "title": "Explainable AI for Intrusion Detection Systems: LIME and SHAP Applicability on Multi-Layer Perceptron",
+    "authors": "Diogo Gaspar; Paulo Victor Santos Silva; Catarina Silva",
+    "year": 2024,
+    "venue": "IEEE Access",
+    "cited_by_count": 443,
+    "abstract": "Machine learning-based systems have presented increasing learning performance, in a wide variety of tasks. However, the problem with some state-of-the-art models is their lack of transparency, trustworthiness, and explainability. To address this problem, eXplainable Artificial Intelligence (XAI) appeared. It is a research field that aims to make black-box models more understandable to humans. The research on this topic has increased in recent years, and many methods, such as LIME (Local Interpretable Model-Agnostic Explanations) and SHAP (SHapley Additive exPlanations) have been proposed. Machine learning-based Intrusion Detection Systems (IDS) are one of the many application domains of XAI. However, most of the works about model interpretation focus on other fields, like computer vision, natural language processing, biology, healthcare, etc. This poses a challenge for cybersecurity professionals tasked with analyzing IDS results, thereby impeding their capacity to make informed decisions. In an attempt to address this problem, we have selected two XAI methods, LIME, and SHAP. Using the methods, we have retrieved explanations for the results of a black-box model, part of an IDS solution that performs intrusion detection on IoT devices, increasing its interpretability. In order to validate the explanations, we carried out a perturbation analysis where we tried to obtain a different classification based on the features present in the explanations. With the explanations and the perturbation analysis we were able to draw conclusions about the negative impact of particular features on the model results when present in the input data, making it easier for cybersecurity experts when analyzing the model results and it serves as an aid to the continuous improvement the model. The perturbations also serve as a comparison of performance between LIME and SHAP. To evaluate the degree of interpretability increase, and the explanations provided by each XAI method of the model and directly compare the XAI methods, we have performed a survey analysis."
+  },
+  {
+    "openalex_id": "https://openalex.org/W4313116287",
+    "doi": "10.1109/access.2022.3216617",
+    "title": "Explainable Intrusion Detection Systems (X-IDS): A Survey of Current Methods, Challenges, and Opportunities",
+    "authors": "Subash Neupane; Jesse Ables; William S. Anderson; Sudip Mittal; Shahram Rahimi; Ioana Banicescu; et al.",
+    "year": 2022,
+    "venue": "IEEE Access",
+    "cited_by_count": 425,
+    "abstract": "The application of Artificial Intelligence (AI) and Machine Learning (ML) to cybersecurity challenges has gained traction in industry and academia, partially as a result of widespread malware attacks on critical systems such as cloud infrastructures and government institutions. Intrusion Detection Systems (IDS), using some forms of AI, have received widespread adoption due to their ability to handle vast amounts of data with a high prediction accuracy. These systems are hosted in the organizational Cyber Security Operation Center (CSoC) as a defense tool to monitor and detect malicious network flow that would otherwise impact the Confidentiality, Integrity, and Availability (CIA). CSoC analysts rely on these systems to make decisions about the detected threats. However, IDSs designed using Deep Learning (DL) techniques are often treated as black box models and do not provide a justification for their predictions. This creates a barrier for CSoC analysts, as they are unable to improve their decisions based on the model\u2019s predictions. One solution to this problem is to design explainable IDS (X-IDS). This survey reviews the state-of-the-art in explainable AI (XAI) for IDS, its current challenges, and discusses how these challenges span to the design of an X-IDS. In particular, we discuss black box and white box approaches comprehensively. We also present the tradeoff between these approaches in terms of their performance and ability to produce explanations. Furthermore, we propose a generic architecture that considers human-in-the-loop which can be used as a guideline when designing an X-IDS. Research recommendations are given from three critical viewpoints: the need to define explainability for IDS, the need to create explanations tailored to various stakeholders, and the need to design metrics to evaluate explanations."
+  },
+  {
+    "openalex_id": "https://openalex.org/W3141567114",
+    "doi": "10.1186/s42400-021-00077-7",
+    "title": "A critical review of intrusion detection systems in the internet of things: techniques, deployment strategy, validation strategy, attacks, public datasets and challenges",
+    "authors": "Ansam Khraisat; Ammar Alazab",
+    "year": 2021,
+    "venue": "Cybersecurity",
+    "cited_by_count": 720,
+    "abstract": "The Internet of Things (IoT) has been rapidly evolving towards making a greater impact on everyday life to large industrial systems. Unfortunately, this has attracted the attention of cybercriminals who made IoT a target of malicious activities, opening the door to a possible attack on the end nodes. To this end, Numerous IoT intrusion detection Systems (IDS) have been proposed in the literature to tackle attacks on the IoT ecosystem, which can be broadly classified based on detection technique, validation strategy, and deployment strategy. This survey paper presents a comprehensive review of contemporary IoT IDS and an overview of techniques, deployment Strategy, validation strategy and datasets that are commonly applied for building IDS. We also review how existing IoT IDS detect intrusive attacks and secure communications on the IoT. It also presents the classification of IoT attacks and discusses future research challenges to counter such IoT attacks to make IoT more secure. These purposes help IoT security researchers by uniting, contrasting, and compiling scattered research efforts. Consequently, we provide a unique IoT IDS taxonomy, which sheds light on IoT IDS techniques, their advantages and disadvantages, IoT attacks that exploit IoT communication systems, corresponding advanced IDS and detection capabilities to detect IoT attacks."
+  },
+  {
+    "openalex_id": "https://openalex.org/W3179240416",
+    "doi": "10.1109/access.2021.3094024",
+    "title": "Design and Development of a Deep Learning-Based Model for Anomaly Detection in IoT Networks",
+    "authors": "Imtiaz Ullah; Qusay H. Mahmoud",
+    "year": 2021,
+    "venue": "IEEE Access",
+    "cited_by_count": 519,
+    "abstract": "The growing development of IoT (Internet of Things) devices creates a large attack surface for cybercriminals to conduct potentially more destructive cyberattacks; as a result, the security industry has seen an exponential increase in cyber-attacks. Many of these attacks have effectively accomplished their malicious goals because intruders conduct cyber-attacks using novel and innovative techniques. An anomaly-based IDS (Intrusion Detection System) uses machine learning techniques to detect and classify attacks in IoT networks. In the presence of unpredictable network technologies and various intrusion methods, traditional machine learning techniques appear inefficient. In many research areas, deep learning methods have shown their ability to identify anomalies accurately. Convolutional neural networks are an excellent alternative for anomaly detection and classification due to their ability to automatically categorize main characteristics in input data and their effectiveness in performing faster computations. In this paper, we design and develop a novel anomaly-based intrusion detection model for IoT networks. First, a convolutional neural network model is used to create a multiclass classification model. The proposed model is then implemented using convolutional neural networks in 1D, 2D, and 3D. The proposed convolutional neural network model is validated using the BoT-IoT, IoT Network Intrusion, MQTT-IoT-IDS2020, and IoT-23 intrusion detection datasets. Transfer learning is used to implement binary and multiclass classification using a convolutional neural network multiclass pre-trained model. Our proposed binary and multiclass classification models have achieved high accuracy, precision, recall, and F1 score compared to existing deep learning implementations."
+  },
+  {
+    "openalex_id": "https://openalex.org/W7168579443",
+    "doi": "10.1038/s41598-025-34334-3",
+    "title": "Enhancing IoT network security with explainable deep learning-based intrusion detection systems",
+    "authors": "Miracle Udurume; Vladimir Shakhov; Insoo Koo",
+    "year": 2026,
+    "venue": "Scientific Reports",
+    "cited_by_count": 3,
+    "abstract": "Deploying effective intrusion detection systems on low-power IoT devices requires a careful balance of performance, efficiency, and transparency. Current neural-network-based solutions are often too resource-intensive and opaque for practical edge use. We introduce a lightweight, explainable IDS that combines a 1D-CNN for spatial feature analysis with SHAP for model interpretation. To the best of our knowledge, this work presents the first comparative analysis of a SHAP-augmented 1D-CNN against traditional CNN and LSTM models for IoT intrusion detection. Our method outperforms these benchmarks on real-world datasets (UNSW-NB15 and WUSTL-IIoT-2021). Crucially, SHAP analysis enables feature reduction, yielding streamlined models that preserve over 93% F1-score and reduce computational overhead by more than 38%, facilitating millisecond-level inference on edge hardware. These results demonstrate a viable path for reconciling high detection accuracy with the stringent resource limitations of IoT environments."
+  },
+  {
+    "openalex_id": "https://openalex.org/W7162438024",
+    "doi": "10.3390/computers15060340",
+    "title": "Benchmarking and Cross-Dataset Evaluation of AI-Based Intrusion Detection Systems for Smart City IoT Networks",
+    "authors": "Ahlam Alghamdi; Samia Dardouri",
+    "year": 2026,
+    "venue": "Computers",
+    "cited_by_count": 1,
+    "abstract": "The rapid expansion of Internet of Things (IoT) infrastructures in smart city environments has increased the demand for reliable intrusion detection systems (IDS). However, many existing studies rely on single-dataset evaluations and inconsistent experimental settings, which can lead to overly optimistic performance estimates. In this study, we propose a standardized benchmarking framework for evaluating artificial intelligence-based IDS across heterogeneous IoT datasets, including CIC-IoT 2023, BoT-IoT, and N-BaIoT. Multiple classical machine learning and deep learning models are evaluated under a unified preprocessing pipeline and a consistent evaluation protocol. A hybrid CNN\u2013BiLSTM\u2013Attention architecture is also implemented as a reference model within this framework. While several models achieve near-perfect performance under intra-dataset evaluation, cross-dataset experiments reveal substantial performance degradation and unstable metric behavior under distribution shifts. These results highlight the limitations of dataset-specific optimization and emphasize the necessity of cross-dataset validation for realistic IoT intrusion detection evaluation. All experiments are conducted under a binary intrusion detection setting (benign vs. attack) to enable consistent comparison across datasets. Consequently, the reported results reflect binary detection performance and do not capture attack-type discrimination."
+  }
+]

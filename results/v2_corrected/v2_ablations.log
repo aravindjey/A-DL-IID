@@ -1,0 +1,11 @@
+[2026-12-08 19:52:43,602] [v2_ablations] [INFO] === ABLATION SEED 42 ===
+[2026-12-08 20:01:31,234] [v2_ablations] [INFO] Finished ABLATION SEED 42 in 527.6s | rows=64
+[2026-12-08 20:01:31,235] [v2_ablations] [INFO] === ABLATION SEED 100 ===
+[2026-12-08 20:10:26,980] [v2_ablations] [INFO] Finished ABLATION SEED 100 in 535.7s | rows=128
+[2026-12-08 20:10:26,981] [v2_ablations] [INFO] === ABLATION SEED 202 ===
+[2026-12-08 20:18:45,910] [v2_ablations] [INFO] Finished ABLATION SEED 202 in 499.0s | rows=192
+[2026-12-08 20:18:45,911] [v2_ablations] [INFO] === ABLATION SEED 303 ===
+[2026-12-08 20:24:35,463] [v2_ablations] [INFO] Finished ABLATION SEED 303 in 349.6s | rows=256
+[2026-12-08 20:24:35,464] [v2_ablations] [INFO] === ABLATION SEED 404 ===
+[2026-12-08 20:31:48,856] [v2_ablations] [INFO] Finished ABLATION SEED 404 in 433.4s | rows=320
+[2026-12-08 20:31:48,869] [v2_ablations] [INFO] ALL V2 ABLATIONS DONE: 320 runs, 6 XAI evaluations.

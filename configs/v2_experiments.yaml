@@ -1,0 +1,60 @@
+# Version 2 Corrected Experimental Suite Configuration
+# Preserves all v1 outputs untouched; writes strictly to results/v2_corrected/
+version: "v2_corrected"
+seeds: [42, 100, 202, 303, 404, 505, 606, 707, 808, 909]
+ablation_seeds: [42, 100, 202, 303, 404]
+xai_seeds: [42, 100, 202]
+device: cpu
+
+datasets:
+  unsw_nb15:
+    train_path: "data/raw/unsw_nb15/UNSW_NB15_training-set.csv"
+    test_path: "data/raw/unsw_nb15/UNSW_NB15_testing-set.csv"
+  cicids2017:
+    tuesday_path: "data/raw/cicids2017/Tuesday-WorkingHours.pcap_ISCX.csv.parquet"
+    wednesday_path: "data/raw/cicids2017/Wednesday-workingHours.pcap_ISCX.csv.parquet"
+    thursday_web_path: "data/raw/cicids2017/Thursday-WorkingHours-Morning-WebAttacks.pcap_ISCX.csv.parquet"
+    friday_ddos_path: "data/raw/cicids2017/Friday-WorkingHours-Afternoon-DDos.pcap_ISCX.csv.parquet"
+    friday_portscan_path: "data/raw/cicids2017/Friday-WorkingHours-Afternoon-PortScan.pcap_ISCX.csv.parquet"
+
+disjoint_splits:
+  train_frac: 0.60
+  val_frac: 0.10
+  ref_frac: 0.05
+  replay_frac: 0.05
+  stream_frac: 0.20
+
+initial_training:
+  epochs: 15
+  batch_size: 256
+  lr: 0.001
+  early_stopping_patience: 4
+
+stream:
+  n_windows: 18
+  window_size_unsw_full: 1500
+  window_size_unsw_unseen: 1200
+  window_size_cicids: 2000
+  unsw_known_attacks: ["Generic", "Exploits", "Fuzzers"]
+  unsw_unseen_attacks: ["DoS", "Reconnaissance", "Analysis", "Backdoor", "Shellcode", "Worms"]
+
+drift_monitor:
+  cooldown_windows: 1
+  ks_threshold: 0.14
+  psi_threshold: 0.25
+  mmd_threshold: 0.035
+  entropy_z_threshold: 2.5
+  top_k: 5
+
+adaptation:
+  label_budget_per_trigger: 300
+  replay_max_size: 4000
+  replay_ratio: 1.5
+  adapt_epochs: 6
+  adapt_batch_size: 64
+  adapt_lr: 0.0005
+  proximal_lambda: 0.001
+  periodic_interval: 4
+  river_hat_label_budget_per_window: 150
+
+outputs_dir: "results/v2_corrected"

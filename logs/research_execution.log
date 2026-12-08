@@ -1,0 +1,17 @@
+[2026-12-08 10:44:00 +05:30] [INIT] Research project initialized in /Users/arav/Desktop/RESEARCH PAPER.
+[2026-12-08 10:44:05 +05:30] [ENV] Hardware profiled: Apple M1 Pro, 8 cores, 16 GB RAM, 122 GB free disk. Python 3.11.13, Python 3.14.6, uv, git available.
+[2026-12-08 10:44:15 +05:30] [VERIFY] Foundational paper DOI 10.1109/ACCESS.2025.3630753 confirmed: Ahwar Khan, Md Asdaque Hussain, Faisal Anwer, IEEE Access Vol. 13, pp. 192451-192466, Nov 2025.
+[2026-12-08 10:44:35 +05:30] [VERIFY] Original GitHub repository https://github.com/ahwarkhan/DL-IID verified accessible at HEAD ba9fd74c85992f2441677068d14b7b056ae11f90.
+[2026-12-08 10:44:45 +05:30] [NOTE] Uploaded PDF not found in workspace root; attempting open-access retrieval via OpenAlex/IEEE Access while cloning original repo.
+[2026-12-08 11:25:08 +0530] [PHASE3] Baseline reproduction completed: 15 runs saved to research/reproduction/baseline_results.csv
+[2026-12-08 11:33:26 +0530] [PHASE4] Drift degradation experiments finished across 9 scenarios -> research/drift/drift_degradation_summary.csv
+[2026-12-08 11:57:56 +0530] [PHASE7_8] Comparative multi-seed experiments completed: 340 runs + 10-class minority study -> research/experiments/experiment_results.csv
+[2026-12-08 12:12:02 +0530] [PHASE7_ABLATION] Completed 5-dimension ablation study (147 runs) + LIME/SHAP XAI drift audit -> results/tables/ablation_results.csv
+
+[2026-12-08 17:27] PHASE 7 FOLLOW-UP COMPLETED: 3-seed 10-class UNSW-NB15 minority-attack study (`experiments/adaptive/run_multiclass_minority_study.py`) completed cleanly -> `results/tables/multiclass_minority_results.csv` & `results/logs/multiclass_minority_results.json`. Honest finding logged: triggered 10-class adaptation raises Acc (68.64% -> 70.84%), Weighted-F1 (73.41% -> 75.39%), and Minority-4 Recall (36.64% -> 38.41%), but reduces ultra-rare Worms/Minority-4 F1 due to ~0.053% per-window prevalence.
+[2026-12-08 17:30] PHASE 9 POLISH & TESTS VERIFIED: Regenerated crisp orthogonal Figure 2 (`fig02_proposed_architecture.png`); verified all 15 300-DPI PNG figures in `results/figures/`; ran `pytest -v` -> 6/6 PASSED in 13.89s.
+[2026-12-08 17:31] PHASE 10 COMPLETED: Independent 10-point peer-review critique and reproducibility audit written to `research/research_validation_report.md`.
+[2026-12-08 17:35] PHASE 11 COMPLETED: Complete 20-section IEEE-style manuscript (`research/manuscript/research_paper.md`) and Overleaf/IEEEtran LaTeX source (`research/manuscript/research_paper.tex`) created with 52 OpenAlex-verified DOI references.
+[2026-12-08 17:36] PHASE 12 COMPLETED: Root `README.md`, `PROJECT_STATUS.md`, and final 20-deliverable package verification finalized.
+[2026-12-08 19:51:48 +0530] [V2_COMPARATIVE] v2 corrected comparative suite completed: 960 runs, 88 paired stats, 0 leakage verified -> results/v2_corrected/
+[2026-12-08 20:31:48 +0530] [V2_ABLATIONS] v2 clean ablations (320 runs) + unconfounded 100-flow XAI audit (6 evaluations) -> results/v2_corrected/
