@@ -700,12 +700,207 @@ def _load_references() -> list[str]:
     return refs
 
 
+FIGURE_SPECS: dict[int, tuple[str, str, str]] = {
+    1: ("fig01_framework_architecture.png", "Figure 1.", "Architecture of the model-agnostic label-free drift-monitoring and selective-adaptation framework. The inline path executes test-first classification and stationary-calibrated monitoring with zero ground-truth labels; the alarm-gated path updates any pluggable lightweight backbone (INT8 DNN-BiLSTM, XGBoost, or LightGBM) via bounded querying (B = 300) and class-balanced experience replay; post-hoc XAI runs strictly offline."),
+    2: ("fig02_comparative_macro_f1_ci.png", "Figure 2.", "Post-drift Macro-F1 (%) with 95% confidence intervals across all 12 models and 8 evaluation scenarios (n = 10 random seeds). Asterisks denote backbones driven by the proposed label-free hybrid monitor and selective replay framework."),
+    3: ("fig03_pareto_size_labels_f1.png", "Figure 3.", "Three-way size–labels–accuracy Pareto frontier across all 12 models: (a) serialized model footprint (KB, log scale) versus mean non-stationary Macro-F1 across 7 drift scenarios; (b) mean annotation budget versus mean Macro-F1 across the two natural shifts (CICIDS2017 Multi-Day and UNSW Official Shift)."),
+    4: ("fig04_stream_trajectories_natural.png", "Figure 4.", "Seed-42 prequential Macro-F1 trajectories on natural capture and temporal shifts: (a) UNSW Official Shift and (b) CICIDS2017 Natural Multi-Day, highlighting Thursday WebAttacks minority FNR and the Friday PortScan divergence between neural and GBDT backbones."),
+    5: ("fig05_unseen_deconfounded_and_gradual.png", "Figure 5.", "Controlled diagnostic drift regimes: (a) de-confounded UNSW Pure Unseen Attacks (cov = 0.0) versus compound UNSW Unseen + Covariate (cov = 0.55; 10-seed means with 95% CIs); (b) UNSW Gradual Covariate confirming zero pre-drift alarms prior to w = 6 and smooth tracking across the raised-cosine ramp."),
+    6: ("fig06_detector_complementarity_heatmap.png", "Figure 6.", "Ablation 1 heatmap (5 seeds) demonstrating cross-scenario drift-detector complementarity: every single-statistic unsupervised detector suffers at least one major blind spot, whereas Hybrid_LF covers all five regimes with 0.0% stationary false alarms."),
+    7: ("fig07_ablation_components_and_ga.png", "Figure 7.", "Ablation 2 unconfounded component isolation and negative feature-selection finding: (a) 5-seed isolation of class-balanced replay, proximal L2 anchoring, query strategy, and zero-label pseudo-labeling; (b) 10-seed comparison proving static GA wrapper pruning degrades Macro-F1 across all 8 scenarios."),
+    8: ("fig08_xai_stability_and_faithfulness.png", "Figure 8.", "Ablation 3 controlled 100-flow XAI audit across 3 seeds: (a) high within-explainer post-adaptation rank stability contrasted with weak-to-moderate cross-explainer LIME-versus-KernelSHAP agreement; (b) Top-5 deletion faithfulness gains after adaptation for both explainers."),
+    9: ("fig09_latency_breakdown.png", "Figure 9.", "Isolated nine-component latency profile on Apple M1 Pro ARM64 CPU: (a) per-window processing (231.71 ms end-to-end, dominated by SciPy KS and CPU thread contention); (b) single-flow INT8 inference (0.40 ms) versus shadow fine-tuning (281.91 ms) and atomic INT8 model swap (6.62 ms)."),
+}
+
+
+def emit_figure(doc: DocxBuilder, num: int, embed: bool = True, ieee_caps: bool = False, max_width_in: float = 6.2) -> None:
+    fig_file, fig_lbl, fig_body = FIGURE_SPECS[num]
+    if ieee_caps:
+        fig_lbl = fig_lbl.upper()
+    if embed:
+        doc.add_figure_image(FIGS_DIR / fig_file, fig_lbl, max_width_in=max_width_in)
+    doc.add_para(f"**{fig_lbl}** {fig_body}", space_after=140 if embed else 100)
+
+
+def emit_table(doc: DocxBuilder, num: int, ieee_caps: bool = False) -> None:
+    def _cap(s: str) -> str:
+        return re.sub(r"^Table (\d+)\.", r"TABLE \1.", s) if ieee_caps else s
+
+    if num == 1:
+        doc.add_table(
+            _cap("Table 1. Comparative summary of representative lightweight, drift-adaptive, and explainable network intrusion detection studies."),
+            ["Year [Ref.]", "Model / Framework", "Drift Detection", "Continual Adaptation", "Lightweight / Size", "XAI Audit", "Benchmarks"],
+            [
+                ["2018 [18]", "Kitsune (Autoencoders)", "None", "Online incremental", "Compact CPU", "No", "Custom IoT PCAP"],
+                ["2022 [8]", "Realguard (DNN)", "None", "Static offline", "Gateway DNN", "No", "CICIDS2017"],
+                ["2023 [2]", "Quantized DNN-BiLSTM", "None", "Static offline", "INT8 dynamic", "No", "IoT / Flow IDS"],
+                ["2024 [4]", "CNN-BiLSTM", "None", "Static offline", "Lightweight NN", "No", "UNSW-NB15"],
+                ["2024 [24]", "AOC-IDS (Contrastive AE)", "Reconstruction error", "Online contrastive", "Heavy neural", "No", "NSL-KDD, UNSW"],
+                ["2024 [25]", "ReCDA (Rep. Align.)", "Latent shift", "Rep. alignment", "Neural only", "No", "CICIDS, UNSW"],
+                ["2025 [1]", "DL-IID (DNN-BiLSTM+GA)", "None (Static)", "None", "INT8 (108–151 KB)", "Single-flow LIME", "RF, CICIDS, UNSW"],
+                ["2025 [10]", "SHAP-Distilled Kronecker", "None", "Static offline", "Distilled NN", "SHAP pruning", "IoT / UNSW"],
+                ["2026 [31]", "River Streaming IDS", "Supervised DDM/ADWIN", "Online trees", "MB-scale trees", "No", "CICIDS2017"],
+                ["2026 [32]", "DRIFT-CL", "Drift-triggered", "Weighted replay", "Neural only", "No", "Evolving NIDS"],
+                ["2026 [35]", "Feature-MMD Coreset", "Feature MMD", "Gradient coreset", "Neural only", "No", "NIDS streams"],
+                [
+                    "**Proposed**",
+                    "**Model-Agnostic (A-DL-IID, Adap. XGB/LGB)**",
+                    "**Label-free Hybrid (KS+PSI+MMD²+Ent)**",
+                    "**Selective B=300 + Balanced Replay**",
+                    "**132.7–408.4 KB Pareto frontier**",
+                    "**100-flow LIME & SHAP audit**",
+                    "**UNSW-NB15, CICIDS2017 (8 regimes)**",
+                ],
+            ],
+            footnote="Unlike single-backbone or static lightweight systems, the proposed framework decouples label-free monitoring and replay adaptation from the classifier and audits both neural and GBDT backbones under strict zero-leakage splits.",
+            font_half_pt=14,
+            col_fracs=[0.10, 0.20, 0.15, 0.15, 0.14, 0.12, 0.14],
+            left_align_cols={0, 1, 2, 3, 4, 5, 6},
+        )
+    elif num == 2:
+        doc.add_table(
+            _cap("Table 2. List of abbreviations and key mathematical notations used throughout this study."),
+            ["Symbol / Acronym", "Definition", "Symbol / Acronym", "Definition"],
+            [
+                ["A-DL-IID", "Adaptive Lightweight DNN-BiLSTM (INT8)", "B", "Oracle label budget per drift alarm (300 flows)"],
+                ["ADWIN", "Adaptive Windowing (supervised drift detector)", "D~KS~^(j)^", "Two-sample Kolmogorov–Smirnov distance on feature j"],
+                ["BiLSTM", "Bidirectional Long Short-Term Memory", "g~z~", "Bias-corrected Hedges' paired effect size"],
+                ["DL-IID", "Static Quantized DNN-BiLSTM baseline [1]", "H̄~w~", "Mean Shannon predictive entropy on window w"],
+                ["FAR / FPR", "False Alarm Rate / False Positive Rate", "L~cd~", "Cooldown spacing parameter (L~cd~ = 1 window)"],
+                ["FNR / TPR", "False Negative Rate / True Positive Rate (Recall)", "M", "Class-balanced experience replay reservoir (4,000)"],
+                ["GA", "Genetic Algorithm (wrapper feature selection)", "MMD^2^~u~", "Unbiased RBF-kernel Maximum Mean Discrepancy"],
+                ["GBDT", "Gradient-Boosted Decision Trees (XGB, LGB)", "P~w~", "Predicted class probabilities on window W~w~"],
+                ["HAT", "Hoeffding Adaptive Tree (River streaming)", "r", "Replay-to-query batch mixing ratio (r = 1.5)"],
+                ["INT8 / FP32", "8-bit Integer / 32-bit Floating-Point precision", "R~w~", "Reference calibration state at window w"],
+                ["KS / PSI", "Kolmogorov–Smirnov / Population Stability Index", "S~w~", "Normalized max-fusion hybrid drift score"],
+                ["LIME / SHAP", "Local Interpretable / Shapley Additive Explanations", "τ~m~", "Stationary-calibrated threshold for signal m"],
+                ["NIDS / SOC", "Network Intrusion Detection / Security Ops Center", "λ", "Proximal L2 weight-anchoring coefficient (10^-3^)"],
+                ["XAI", "Explainable Artificial Intelligence", "Δp~del,5~", "Top-5 feature deletion faithfulness drop"],
+            ],
+            font_half_pt=15,
+            col_fracs=[0.16, 0.34, 0.16, 0.34],
+            left_align_cols={0, 1, 2, 3},
+        )
+    elif num == 3:
+        doc.add_table(
+            _cap("Table 3. Layer-by-layer architecture of the compact DNN-BiLSTM backbone used in A-DL-IID (d = 42 for UNSW-NB15; d = 78 for CICIDS2017)."),
+            ["Layer No.", "Layer Type", "Input Shape", "Output Shape", "Activation / Quantization"],
+            [
+                ["1", "Fully Connected (fc1)", "(batch, d)", "(batch, 128)", "ReLU (FP32)"],
+                ["2", "Fully Connected (fc2)", "(batch, 128)", "(batch, 64)", "ReLU (FP32)"],
+                ["3", "Sequence Reshape (Unsqueeze)", "(batch, 64)", "(batch, 1, 64)", "—"],
+                ["4", "Bidirectional LSTM (lstm)", "(batch, 1, 64)", "(batch, 1, 128)", "tanh / sigmoid (INT8 qnnpack)"],
+                ["5", "Final Timestep Slice [:, -1, :]", "(batch, 1, 128)", "(batch, 128)", "Penultimate embedding Z~w~"],
+                ["6", "Fully Connected Classifier (fc3)", "(batch, 128)", "(batch, 2)", "Raw logits (Softmax at inference)"],
+            ],
+            footnote="Total trainable parameters: 80,578 on UNSW-NB15 (FP32: 319.0 KB → INT8: 132.7 KB, 2.40× compression) and 85,186 on CICIDS2017 (INT8: 150.7 KB).",
+            font_half_pt=15,
+            col_fracs=[0.10, 0.27, 0.18, 0.18, 0.27],
+            left_align_cols={1, 4},
+        )
+    elif num == 4:
+        doc.add_table(
+            _cap("Table 4. Training, drift-monitoring, selective-adaptation, and baseline model hyperparameters used across all experiments."),
+            ["Subsystem", "Parameter", "Value", "Subsystem", "Parameter", "Value"],
+            [
+                ["Initial Neural", "Optimizer / LR", "Adam / 1 × 10^-3^", "Adaptation", "Label budget B", "300 flows / alarm"],
+                ["Initial Neural", "Epochs / Patience", "15 / 4 (val loss)", "Adaptation", "Query mix", "70% top-ent + 30% rnd"],
+                ["Initial Neural", "Batch size", "256", "Adaptation", "Replay capacity M", "4,000 (class-balanced)"],
+                ["Initial Neural", "Loss function", "Cross-Entropy (logits)", "Adaptation", "Replay ratio r", "1.5 (450 replay flows)"],
+                ["Drift Monitor", "Top-k features", "5", "Adaptation", "Fine-tune epochs / LR", "6 / 5 × 10^-4^ (bs=64)"],
+                ["Drift Monitor", "Bootstrap sub-wins", "B~cal~ = 20 (ref_cal)", "Adaptation", "Proximal L2 λ", "1 × 10^-3^"],
+                ["Drift Monitor", "Floor thresholds", "KS 0.14, PSI 0.25", "XGBoost", "Trees / Depth / LR", "150 / 6 / 0.1"],
+                ["Drift Monitor", "Floor thresholds", "MMD 0.035, Ent z 2.5", "LightGBM", "Trees / Depth / LR", "150 / 8 / 0.1"],
+                ["Drift Monitor", "Cooldown L~cd~", "1 (≥2-win spacing)", "RandomForest", "Trees / Max depth", "100 / 16"],
+                ["Streaming HAT", "Online budget", "150 labels / window", "Random Seeds", "10 fixed seeds", "42, 100, 202..909"],
+            ],
+            font_half_pt=14,
+            col_fracs=[0.16, 0.17, 0.17, 0.16, 0.17, 0.17],
+            left_align_cols={0, 1, 2, 3, 4, 5},
+        )
+    elif num == 5:
+        h, r = _load_csv("table01_dataset_and_splits.csv")
+        doc.add_table(
+            _cap("Table 5. Strictly disjoint five-way data partitions and automated runtime zero-leakage verification across 10 seeds (100/100 certificates PASS)."),
+            h, r,
+            footnote="Preprocessors are fitted exclusively on train. Global 64-bit sample_ids assert zero cross-split overlap and zero inter-window sample duplication.",
+            font_half_pt=14,
+        )
+    elif num == 6:
+        h, r = _load_csv("table02_comparative_macro_f1.csv")
+        doc.add_table(
+            _cap("Table 6. Post-drift Macro-F1 (%) across 12 models and 8 evaluation scenarios (10 random seeds, Mean ± SD)."),
+            h, r,
+            footnote="Adaptive LightGBM and Adaptive XGBoost lead on heterogeneous multi-day and official capture shifts; A-DL-IID leads or ties on unseen-attack streams at 132.7–150.7 KB.",
+            font_half_pt=14,
+        )
+    elif num == 7:
+        doc.add_table(
+            _cap("Table 7. Multi-metric post-drift detection performance (10-seed means, %) comparing Accuracy, Macro-F1, Attack Recall (TPR), FPR, and FNR on primary natural, unseen-attack, and stationary regimes."),
+            ["Scenario", "Model", "Accuracy (%)", "Macro-F1 (%)", "Attack Recall (%)", "FPR (%)", "FNR (%)"],
+            _build_multi_metric_rows(),
+            footnote="Attack Recall (TPR) = 100% − FNR. On imbalanced CICIDS2017 traffic, static models retain 76.4% raw Accuracy while missing 67.5% of attacks; adaptive backbones simultaneously improve Accuracy, Macro-F1, and Recall.",
+            font_half_pt=14,
+            col_fracs=[0.20, 0.24, 0.11, 0.11, 0.12, 0.11, 0.11],
+            left_align_cols={0, 1},
+        )
+    elif num == 8:
+        h, r = _load_csv("table03_tradeoffs_size_labels_latency.csv")
+        doc.add_table(
+            _cap("Table 8. Serialized model footprint, annotation budget, stationary stability, adaptation time, and predictive performance trade-offs (10 seeds)."),
+            h, r,
+            footnote="Mean Non-Stat F1 averages across the seven non-stationary scenarios; Mean Natural F1 averages CICIDS2017 Natural Multi-Day and UNSW Official Shift.",
+            font_half_pt=14,
+        )
+    elif num == 9:
+        h, r = _load_csv("table04_statistical_tests_summary.csv")
+        doc.add_table(
+            _cap("Table 9. Selected paired statistical hypothesis tests (A-DL-IID vs. baselines, n = 10 seeds; complete 88-test matrix archived in the companion repository)."),
+            h, r,
+            footnote="W/T/L denotes Wins/Ties/Losses across 10 paired seeds. Exact Wilcoxon serves as the primary valid test whenever Shapiro–Wilk rejects normality (p < 0.05).",
+            font_half_pt=14,
+        )
+    elif num == 10:
+        h, r = _load_csv("table05_ablation1_detectors.csv")
+        doc.add_table(
+            _cap("Table 10. Ablation 1: Multi-seed drift detector complementarity — post-drift Macro-F1 (%) and mean adaptations in parentheses (5 seeds, 200 runs)."),
+            h, r,
+            footnote="Every individual unsupervised detector exhibits at least one severe blind spot, whereas Hybrid_LF achieves full cross-scenario coverage with 0.0% stationary FAR.",
+            font_half_pt=14,
+        )
+    elif num == 11:
+        h, r = _load_csv("table06_ablation2_components.csv")
+        doc.add_table(
+            _cap("Table 11. Ablation 2: Unconfounded component isolation of replay, proximal L2 regularization, query selection, zero-label pseudo-labeling, and annotation budget (5 seeds, 120 runs)."),
+            h, r,
+            footnote="Class-balanced replay drives covariate (+1.27 pp, p = 0.0258) and recurring (+1.65 pp, 5/5 wins) stability; proximal λ = 10^-3^ changes Macro-F1 by <0.1 pp (all NS); zero-label pseudo-labeling collapses on 5/5 seeds.",
+            font_half_pt=14,
+        )
+    elif num == 12:
+        h, r = _load_csv("table07_ablation3_xai.csv")
+        doc.add_table(
+            _cap("Table 12. Ablation 3: Controlled 100-flow explainability audit measuring within-explainer post-adaptation stability, cross-explainer LIME-vs-KernelSHAP rank agreement, and Top-5 deletion faithfulness (3 seeds)."),
+            h, r,
+            footnote="Static and Adapted models are audited on identical 100-flow balanced post-drift panels and identical ref_cal[:1000] backgrounds.",
+            font_half_pt=14,
+        )
+    elif num == 13:
+        h, r = _load_csv("table08_latency_breakdown.csv")
+        doc.add_table(
+            _cap("Table 13. Isolated nine-component latency profile measured on Apple M1 Pro ARM64 CPU (PyTorch 2.5.1 qnnpack INT8 backend; 20 warm-up iterations)."),
+            h, r,
+            footnote="The difference between the sum of isolated stages (122.14 ms) and sequential end-to-end window execution (231.71 ms) exposes ≈109.6 ms of PyTorch/SciPy CPU thread-pool contention.",
+            font_half_pt=14,
+        )
+
+
 # ---------------------------------------------------------------------------
 # Manuscript assembly — human scholarly prose + exact Elsevier template layout
 # ---------------------------------------------------------------------------
 
 def build_manuscript(embed_figures: bool = False) -> None:
     doc = DocxBuilder()
+    inline = embed_figures  # Review edition embeds all 13 tables & 9 figures inline!
 
     # =========================================================================
     # TITLE BLOCK
@@ -777,6 +972,9 @@ def build_manuscript(embed_figures: bool = False) -> None:
     doc.add_para(
         "The remainder of this paper is organized as follows. Section 2 details the datasets, cleanly separated drift scenarios, leakage-free preprocessing, mathematical formulation of the adaptive framework, experimental protocol, and statistical methodology, with all abbreviations and notations consolidated in Table 2. Section 3 presents the comparative benchmark, Pareto analysis, mechanistic CICIDS2017 error diagnosis, isolated latency breakdown, and unconfounded ablation and explainability audits. Section 4 translates these empirical results into practical deployment guidance and explicitly bounds validity limitations, and Section 5 concludes the paper."
     )
+    if inline:
+        emit_table(doc, 1)
+        emit_table(doc, 2)
 
     # =========================================================================
     # 2. MATERIALS AND METHODS
@@ -816,6 +1014,9 @@ def build_manuscript(embed_figures: bool = False) -> None:
     doc.add_para(
         "Let {W~w~}~w=0..W-1~ denote a sequence of non-overlapping unlabeled flow windows, where W~w~ = {x~w,i~}~i=1..Nw~ and ground-truth labels y~w,i~ are unobserved during inference and drift monitoring. Figure 1 illustrates the end-to-end architecture, and Algorithm 1 formalizes the prequential execution loop. The framework treats the classifier f~θw~: R^d^ → Δ^1^ as a pluggable module exposing three standard primitives: predict_proba(X) returning class probabilities P~w~ ∈ [0, 1]^Nw×2^, an optional extract_embeddings(X) returning penultimate representations Z~w~ ∈ R^Nw×h^ for neural backbones (omitted gracefully for tree backbones), and adapt(X~mix~, y~mix~) updating parameters from a combined batch of newly queried and replayed flows."
     )
+    if inline:
+        emit_figure(doc, 1, embed=True)
+        emit_table(doc, 3)
     doc.add_para(
         "We instantiate three lightweight backbones under this unified interface. First, A-DL-IID preserves the compact DNN-BiLSTM structure of Khan et al. [1]—detailed layer-by-layer in Table 3 (80,578 parameters on UNSW-NB15; 85,186 parameters on CICIDS2017)—corrected to emit raw logits rather than double-softmax probabilities during cross-entropy training, and compressed via PyTorch post-training dynamic INT8 quantization on nn.LSTM (qnnpack backend, 132.7–150.7 KB serialized). Second, Adaptive XGBoost [43] (150 trees, max_depth = 6, learning_rate = 0.1; 170.8–250.8 KB under drift) and, third, Adaptive LightGBM [44] (150 trees, max_depth = 8, learning_rate = 0.1; 379.3–408.4 KB under drift) are driven by the exact same label-free monitor, cooldown gate, and class-balanced replay reservoir."
     )
@@ -906,6 +1107,8 @@ def build_manuscript(embed_figures: bool = False) -> None:
     doc.add_para(
         "To isolate individual design choices without confounding variables, we conduct three dedicated ablation suites. Ablation 1 (200 runs: 8 detector modes × 5 scenarios × 5 seeds) tests Hybrid_LF against KS_Only, PSI_Only, MMD_Only, Entropy_Only, Oracle_ADWIN, Periodic_K4, and Static_None. Ablation 2 (120 runs: 8 variants × 3 scenarios × 5 seeds) independently toggles class-balanced replay, proximal L2 anchoring (λ = 10^-3^ vs. λ = 0), uncertainty versus uniform random querying, zero-label high-confidence pseudo-labeling (confidence threshold τ~pseudo~ = 0.90), and annotation budgets B ∈ {100, 300, 600}. Ablation 3 (6 audits: 2 shift scenarios × 3 seeds) compares Static and Adapted INT8 models on the exact same 100 class-balanced unseen post-drift flows (window w = 8; 50 Benign, 50 Attack) and the exact same ref_cal[:1000] background using LIME [36] and KernelSHAP [45]. Together with an isolated nine-component latency profile, the full experimental campaign totals 1,287 verified runs."
     )
+    if inline:
+        emit_table(doc, 4)
 
     doc.add_h2("2.6. Evaluation metrics and statistical analysis")
     doc.add_para(
@@ -952,6 +1155,8 @@ def build_manuscript(embed_figures: bool = False) -> None:
     doc.add_para(
         "Exploratory analysis confirms that both benchmarks exhibit substantial natural non-stationarity even prior to any controlled perturbations. In UNSW-NB15, the overall attack prevalence declines sharply from 68.06% across the 175,341-flow training capture to 55.06% across the 82,332-flow official testing capture, accompanied by pronounced shifts in Generic, Exploits, and Normal proportions. In CICIDS2017, attack rates vary dramatically across chronological days—falling from 23.09% in the Tuesday and early Wednesday initialization segment to 4.28% in Wednesday's tail (Wed In-Dist), followed by sparse minority attacks on Thursday WebAttacks, volumetric bursts on Friday DDoS, and high-frequency short-duration probes on Friday PortScan."
     )
+    if inline:
+        emit_table(doc, 5)
 
     doc.add_h2("3.2. Overall comparative model performance")
     doc.add_para(
@@ -960,12 +1165,22 @@ def build_manuscript(embed_figures: bool = False) -> None:
     doc.add_para(
         "Within the neural model family, A-DL-IID (132.7–150.7 KB) outperforms Static DL-IID (INT8), Static DL-IID + GA, and Static MLP on 10/10 random seeds across all seven non-stationary scenarios (+1.50 to +32.42 pp; all statistically significant via exact Wilcoxon Holm-11, p = 0.0215). Averaged over all seven drift scenarios, A-DL-IID elevates mean non-stationary Macro-F1 from 76.96% (Static DL-IID) to 85.77% (+8.81 pp) while maintaining 0.0% false alarms on UNSW Stationary (93.71% Macro-F1, 94.61% Accuracy, 97.40% Attack Recall, and 0.0 adaptations). Across the 88 paired hypothesis tests, A-DL-IID records 26 statistically significant global Holm-88 wins (43 within-scenario Wilcoxon Holm-11 wins) against static, periodic, and streaming baselines; all 9 global Holm-88 losses occur exclusively against our larger adaptive GBDT instantiations and static tree ensembles under specific tabular regimes."
     )
+    if inline:
+        emit_table(doc, 6)
+        emit_figure(doc, 2, embed=True)
+        emit_table(doc, 7)
+        emit_table(doc, 9)
     doc.add_para(
         "Controlled diagnostic streams further clarify where label-free adaptation shines. On de-confounded UNSW Pure Unseen Attacks (Figure 5a, cov = 0.0), A-DL-IID reaches 94.81% Macro-F1 (94.81% Accuracy, 95.62% Recall), tying Adaptive XGBoost (94.85%, p = 0.760) and significantly outperforming supervised Oracle ADWIN (93.31%, global Holm-88 p = 0.00059) because ADWIN fails to trigger on 10/10 seeds. A single label-free trigger (300 labels, half the 600–780 labels used by adaptive GBDTs) cuts post-drift FPR from 10.56% down to 5.99%. On compound UNSW Unseen + Covariate, static XGBoost (84.35%) and static LightGBM (83.07%) suffer severe variance and degradation, whereas A-DL-IID (93.52%) leads or matches all 12 models using 300 labels. On UNSW Gradual Covariate (Figure 5b), A-DL-IID records strictly 0.0 pre-drift alarms prior to w = 6, adapts 3.0 times (900 labels) along the raised-cosine ramp, achieves 89.29% Macro-F1 (+16.09 pp over Static DL-IID), and significantly beats Oracle ADWIN (+1.86 pp, 10/10 wins, global Holm-88 p = 0.00493)."
     )
+    if inline:
+        emit_figure(doc, 5, embed=True)
     doc.add_para(
         "Inspecting the Pareto frontier (Table 8 and Figure 3) reveals four clean operating points. Static MLP (56.5–74.5 KB) defines the zero-label minimum-memory corner (77.87% mean non-stationary F1). A-DL-IID (132.7–150.7 KB, 759 mean drift labels across all seven drift streams) anchors the ultra-compact adaptive knee (85.77% non-stationary F1, 0.0 stationary false alarms). Adaptive XGBoost (170.8–250.8 KB, 926 mean labels) advances mean non-stationary F1 to 88.08% (78.03% across the two natural shifts) at roughly 1.7× the neural footprint, and Adaptive LightGBM (379.3–408.4 KB, 973 mean labels) reaches 88.23% (78.56% across natural shifts). In contrast, both Streaming River HAT (5.49–9.11 MB, 2,636 mean labels, 79.96% non-stationary F1) and Static RandomForest (2.81–19.22 MB, 84.11%) are strictly Pareto-dominated in both memory footprint and predictive accuracy."
     )
+    if inline:
+        emit_table(doc, 8)
+        emit_figure(doc, 3, embed=True)
 
     doc.add_h2("3.3. Backbone-specific and natural-shift performance")
     doc.add_para(
@@ -974,6 +1189,8 @@ def build_manuscript(embed_figures: bool = False) -> None:
     doc.add_para(
         "Disaggregating the chronological CICIDS2017 trajectory by attack day (Figure 4b) explains exactly why adaptive trees pull ahead of the compact neural backbone. On Thursday WebAttacks—a rare minority-attack regime where raw Accuracy exceeds 98.3% yet FNR remains 52.2–55.0%—A-DL-IID (61.33% Macro-F1) slightly edges Adaptive XGBoost (59.93%) and Adaptive LightGBM (60.30%). On Friday DDoS, A-DL-IID (79.44%, FNR 9.6%) nearly matches both adaptive GBDTs (80.39–80.50%). The entire −7.6 to −8.7 pp aggregate gap originates on Friday PortScan: axis-aligned decision-tree splits isolate ultra-short single-packet scan probes rapidly from B = 300 queried flows (51.6–51.9% Macro-F1, FNR 74.4–75.0%), whereas six epochs of low-learning-rate neural fine-tuning blended 1.5:1 with historical replay fail to shift the compact DNN-BiLSTM boundary quickly enough (27.2% Macro-F1, FNR 100%). On UNSW Official Shift (Figure 4a), by contrast, a single label-free alarm at window w = 6 (300 labels) reduces A-DL-IID post-drift FPR sharply from 29.88% (Static DL-IID) to 16.04% (−13.84 pp across 10 seeds) while lifting Accuracy from 85.50% to 89.66%."
     )
+    if inline:
+        emit_figure(doc, 4, embed=True)
 
     doc.add_h2("3.4. Operational latency and resource footprint analyses")
     doc.add_para(
@@ -982,17 +1199,29 @@ def build_manuscript(embed_figures: bool = False) -> None:
     doc.add_para(
         "Crucially, while the arithmetic sum of the six isolated inline and monitoring stages is 122.14 ms, sequential end-to-end window execution measures 231.71 ms (0.1545 ms/flow; 6,474 flows/s). This ≈109.6 ms overhead exposes CPU thread-pool contention (OpenMP/GCD synchronization) when PyTorch tensor kernels and SciPy statistical routines alternate within a single process. Offloading drift monitoring to an asynchronous telemetry thread—or substituting KS with PSI and entropy in latency-critical GBDT deployments—immediately insulates the 0.40 ms single-flow classification path. When adaptation triggers, shadow FP32 fine-tuning (B = 300, 6 epochs) completes in 281.91 ms, and dynamic INT8 re-quantization plus atomic swap into the active inference slot requires only 6.62 ms (288.52 ms total background adaptation)."
     )
+    if inline:
+        emit_table(doc, 13)
+        emit_figure(doc, 9, embed=True)
 
     doc.add_h2("3.5. Sensitivity, ablation, and explainability analyses")
     doc.add_para(
         "**Ablation 1 — Drift detector complementarity (Table 10, Figure 6):** Across 200 runs (5 seeds × 5 scenarios), every standalone unsupervised statistic exhibits a decisive failure mode on at least one realistic regime. Both KS_Only and PSI_Only completely miss UNSW Official Shift (0.0 triggers across all 5 seeds; 84.74% vs. 89.55% for Hybrid_LF, −4.82 pp, p = 0.0004), and MMD_Only misses 4 of 5 UNSW Official seeds (85.68%, −3.87 pp, p = 0.0078). Conversely, Entropy_Only detects UNSW Official Shift cleanly (89.60%) yet misses shifts on UNSW Sudden Covariate (75.47%, 0.6 triggers), UNSW Pure Unseen (93.88%, p = 0.0183), and CICIDS2017 (51.56%, 0.8 triggers). Supervised Oracle_ADWIN misses UNSW Pure Unseen entirely (0.0 triggers, −1.47 pp, p = 0.0006), whereas Periodic_K4 wastes 1,200 labels on stationary traffic and degrades stationary Macro-F1 (−0.52 pp, p = 0.0033). Hybrid_LF is the sole label-free configuration achieving consistent coverage across all five regimes with 0.0% stationary FAR, though MMD_Only edges Hybrid_LF non-significantly on CICIDS2017 (57.61% vs. 56.00%, p = 0.240)."
     )
+    if inline:
+        emit_table(doc, 10)
+        emit_figure(doc, 6, embed=True)
     doc.add_para(
         "**Ablation 2 — Unconfounded component isolation and negative GA pruning finding (Table 11, Figure 7):** Isolating experience replay (Full vs. No_Replay_KeepProx across 5 seeds) confirms real gains under covariate shift (+1.27 pp, 5/5 wins, p = 0.0258) and recurring regimes (+1.65 pp, 5/5 wins, p = 0.0623, cutting recurring forgetting from 0.70% to 0.43%), while offering no advantage on permanent one-way UNSW Official shift (−0.15 pp, NS). Removing proximal L2 regularization (KeepReplay_NoProx, λ = 0) alters Macro-F1 by less than 0.1 pp across all three regimes (−0.02 to +0.09 pp, all p ≥ 0.17), demonstrating that proximal anchoring at λ = 10^-3^ is statistically redundant once class-balanced replay is active. Uncertainty-stratified querying provides at most a small, non-significant edge over uniform random querying at B = 300 (0.00 to +0.54 pp, all p ≥ 0.055), though it lowers recurring forgetting (0.43% vs. 1.15%). Zero-label high-confidence pseudo-labeling (τ~pseudo~ = 0.90) loses on 5/5 seeds in all three scenarios and collapses severely under covariate shift (69.79 ± 24.36%) due to confirmation bias on miscalibrated logits. Budget sensitivity confirms monotonic improvement from B = 100 (86.76–88.42%) to B = 300 (88.87–90.06%), with diminishing returns at B = 600 (+0.91 pp on UNSW Official, p = 0.0208; +0.14–0.30 pp NS elsewhere). Finally, across all 8 scenarios and 10 seeds (Figure 7b), static GA wrapper feature pruning (Static DL-IID + GA, retaining 9 features on UNSW Full, 8 on UNSW Known, and 30 on CICIDS2017) underperforms full-feature Static DL-IID in every single regime (−0.16 to −13.74 pp, including −6.45 pp on CICIDS2017 and −13.74 pp on sudden covariate shift)."
     )
+    if inline:
+        emit_table(doc, 11)
+        emit_figure(doc, 7, embed=True)
     doc.add_para(
         "**Ablation 3 — Controlled 100-flow explainability audit (Table 12, Figure 8):** Auditing Static and Adapted INT8 models on identical 100-flow post-drift panels and identical ref_cal[:1000] backgrounds across 3 seeds reveals two complementary insights. First, selective adaptation preserves each explainer's internal feature-importance hierarchy with high rank stability for both LIME (Spearman ρ = 0.963 on UNSW Official, 0.953 on UNSW Sudden; centered Pearson r = 0.991–0.992) and KernelSHAP (ρ = 0.936 and 0.910; r = 0.961–0.989), anchored consistently on meaningful network-header and state-tracking features (dttl, sttl, ct_state_ttl, swin, and is_sm_ips_ports). Moreover, Top-5 deletion faithfulness strengthens after adaptation for both explainers (LIME: 0.127 → 0.215 on Official, 0.198 → 0.291 on Sudden; KernelSHAP: 0.227 → 0.246 and 0.212 → 0.299), confirming that updates refine genuine security features rather than spurious correlations. Second, however, LIME and KernelSHAP exhibit weak-to-moderate agreement with each other on the exact same adapted model and flows (Spearman ρ = 0.412 on Official, 0.384 on Sudden; Top-10 Jaccard = 0.470–0.508), reflecting structural differences between discretized local linear perturbations and Shapley coalition averages. Because explaining 100 flows takes 6.5–11.6 s (LIME) or 19.1–23.4 s (KernelSHAP), post-hoc XAI belongs strictly in asynchronous SOC triage rather than inline packet forwarding."
     )
+    if inline:
+        emit_table(doc, 12)
+        emit_figure(doc, 8, embed=True)
 
     # =========================================================================
     # 4. DISCUSSION
@@ -1057,216 +1286,16 @@ def build_manuscript(embed_figures: bool = False) -> None:
         doc.add_reference(ref)
 
     # =========================================================================
-    # TABLES (13 COMPLETE, EDITABLE PUBLICATION TABLES)
+    # TABLES & FIGURE CAPTIONS (BACK OF PAPER ONLY FOR SEPARATE-FIGURE PORTAL EDITION)
     # =========================================================================
-    doc.add_h1("Tables", page_break_before=True)
+    if not inline:
+        doc.add_h1("Tables", page_break_before=True)
+        for tnum in range(1, 14):
+            emit_table(doc, tnum)
 
-    # Table 1: Related Literature Comparison (just like DL-IID's Table 2!)
-    doc.add_table(
-        "Table 1. Comparative summary of representative lightweight, drift-adaptive, and explainable network intrusion detection studies.",
-        ["Year [Ref.]", "Model / Framework", "Drift Detection", "Continual Adaptation", "Lightweight / Size", "XAI Audit", "Benchmarks"],
-        [
-            ["2018 [18]", "Kitsune (Autoencoders)", "None", "Online incremental", "Compact CPU", "No", "Custom IoT PCAP"],
-            ["2022 [8]", "Realguard (DNN)", "None", "Static offline", "Gateway DNN", "No", "CICIDS2017"],
-            ["2023 [2]", "Quantized DNN-BiLSTM", "None", "Static offline", "INT8 dynamic", "No", "IoT / Flow IDS"],
-            ["2024 [4]", "CNN-BiLSTM", "None", "Static offline", "Lightweight NN", "No", "UNSW-NB15"],
-            ["2024 [24]", "AOC-IDS (Contrastive AE)", "Reconstruction error", "Online contrastive", "Heavy neural", "No", "NSL-KDD, UNSW"],
-            ["2024 [25]", "ReCDA (Rep. Align.)", "Latent shift", "Rep. alignment", "Neural only", "No", "CICIDS, UNSW"],
-            ["2025 [1]", "DL-IID (DNN-BiLSTM+GA)", "None (Static)", "None", "INT8 (108–151 KB)", "Single-flow LIME", "RF, CICIDS, UNSW"],
-            ["2025 [10]", "SHAP-Distilled Kronecker", "None", "Static offline", "Distilled NN", "SHAP pruning", "IoT / UNSW"],
-            ["2026 [31]", "River Streaming IDS", "Supervised DDM/ADWIN", "Online trees", "MB-scale trees", "No", "CICIDS2017"],
-            ["2026 [32]", "DRIFT-CL", "Drift-triggered", "Weighted replay", "Neural only", "No", "Evolving NIDS"],
-            ["2026 [35]", "Feature-MMD Coreset", "Feature MMD", "Gradient coreset", "Neural only", "No", "NIDS streams"],
-            [
-                "**Proposed**",
-                "**Model-Agnostic (A-DL-IID, Adap. XGB/LGB)**",
-                "**Label-free Hybrid (KS+PSI+MMD²+Ent)**",
-                "**Selective B=300 + Balanced Replay**",
-                "**132.7–408.4 KB Pareto frontier**",
-                "**100-flow LIME & SHAP audit**",
-                "**UNSW-NB15, CICIDS2017 (8 regimes)**",
-            ],
-        ],
-        footnote="Unlike single-backbone or static lightweight systems, the proposed framework decouples label-free monitoring and replay adaptation from the classifier and audits both neural and GBDT backbones under strict zero-leakage splits.",
-        font_half_pt=14,
-        col_fracs=[0.10, 0.20, 0.15, 0.15, 0.14, 0.12, 0.14],
-        left_align_cols={0, 1, 2, 3, 4, 5, 6},
-    )
-
-    # Table 2: Abbreviations and Mathematical Notations
-    doc.add_table(
-        "Table 2. List of abbreviations and key mathematical notations used throughout this study.",
-        ["Symbol / Acronym", "Definition", "Symbol / Acronym", "Definition"],
-        [
-            ["A-DL-IID", "Adaptive Lightweight DNN-BiLSTM (INT8)", "B", "Oracle label budget per drift alarm (300 flows)"],
-            ["ADWIN", "Adaptive Windowing (supervised drift detector)", "D~KS~^(j)^", "Two-sample Kolmogorov–Smirnov distance on feature j"],
-            ["BiLSTM", "Bidirectional Long Short-Term Memory", "g~z~", "Bias-corrected Hedges' paired effect size"],
-            ["DL-IID", "Static Quantized DNN-BiLSTM baseline [1]", "H̄~w~", "Mean Shannon predictive entropy on window w"],
-            ["FAR / FPR", "False Alarm Rate / False Positive Rate", "L~cd~", "Cooldown spacing parameter (L~cd~ = 1 window)"],
-            ["FNR / TPR", "False Negative Rate / True Positive Rate (Recall)", "M", "Class-balanced experience replay reservoir (4,000)"],
-            ["GA", "Genetic Algorithm (wrapper feature selection)", "MMD^2^~u~", "Unbiased RBF-kernel Maximum Mean Discrepancy"],
-            ["GBDT", "Gradient-Boosted Decision Trees (XGB, LGB)", "P~w~", "Predicted class probabilities on window W~w~"],
-            ["HAT", "Hoeffding Adaptive Tree (River streaming)", "r", "Replay-to-query batch mixing ratio (r = 1.5)"],
-            ["INT8 / FP32", "8-bit Integer / 32-bit Floating-Point precision", "R~w~", "Reference calibration state at window w"],
-            ["KS / PSI", "Kolmogorov–Smirnov / Population Stability Index", "S~w~", "Normalized max-fusion hybrid drift score"],
-            ["LIME / SHAP", "Local Interpretable / Shapley Additive Explanations", "τ~m~", "Stationary-calibrated threshold for signal m"],
-            ["NIDS / SOC", "Network Intrusion Detection / Security Ops Center", "λ", "Proximal L2 weight-anchoring coefficient (10^-3^)"],
-            ["XAI", "Explainable Artificial Intelligence", "Δp~del,5~", "Top-5 feature deletion faithfulness drop"],
-        ],
-        font_half_pt=15,
-        col_fracs=[0.16, 0.34, 0.16, 0.34],
-        left_align_cols={0, 1, 2, 3},
-    )
-
-    # Table 3: DNN-BiLSTM Layer Architecture (matches DL-IID Table 6!)
-    doc.add_table(
-        "Table 3. Layer-by-layer architecture of the compact DNN-BiLSTM backbone used in A-DL-IID (d = 42 for UNSW-NB15; d = 78 for CICIDS2017).",
-        ["Layer No.", "Layer Type", "Input Shape", "Output Shape", "Activation / Quantization"],
-        [
-            ["1", "Fully Connected (fc1)", "(batch, d)", "(batch, 128)", "ReLU (FP32)"],
-            ["2", "Fully Connected (fc2)", "(batch, 128)", "(batch, 64)", "ReLU (FP32)"],
-            ["3", "Sequence Reshape (Unsqueeze)", "(batch, 64)", "(batch, 1, 64)", "—"],
-            ["4", "Bidirectional LSTM (lstm)", "(batch, 1, 64)", "(batch, 1, 128)", "tanh / sigmoid (INT8 qnnpack)"],
-            ["5", "Final Timestep Slice [:, -1, :]", "(batch, 1, 128)", "(batch, 128)", "Penultimate embedding Z~w~"],
-            ["6", "Fully Connected Classifier (fc3)", "(batch, 128)", "(batch, 2)", "Raw logits (Softmax at inference)"],
-        ],
-        footnote="Total trainable parameters: 80,578 on UNSW-NB15 (FP32: 319.0 KB → INT8: 132.7 KB, 2.40× compression) and 85,186 on CICIDS2017 (INT8: 150.7 KB).",
-        font_half_pt=15,
-        col_fracs=[0.10, 0.27, 0.18, 0.18, 0.27],
-        left_align_cols={1, 4},
-    )
-
-    # Table 4: Hyperparameters Table (matches DL-IID Table 7!)
-    doc.add_table(
-        "Table 4. Training, drift-monitoring, selective-adaptation, and baseline model hyperparameters used across all experiments.",
-        ["Subsystem", "Parameter", "Value", "Subsystem", "Parameter", "Value"],
-        [
-            ["Initial Neural", "Optimizer / LR", "Adam / 1 × 10^-3^", "Adaptation", "Label budget B", "300 flows / alarm"],
-            ["Initial Neural", "Epochs / Patience", "15 / 4 (val loss)", "Adaptation", "Query mix", "70% top-ent + 30% rnd"],
-            ["Initial Neural", "Batch size", "256", "Adaptation", "Replay capacity M", "4,000 (class-balanced)"],
-            ["Initial Neural", "Loss function", "Cross-Entropy (logits)", "Adaptation", "Replay ratio r", "1.5 (450 replay flows)"],
-            ["Drift Monitor", "Top-k features", "5", "Adaptation", "Fine-tune epochs / LR", "6 / 5 × 10^-4^ (bs=64)"],
-            ["Drift Monitor", "Bootstrap sub-wins", "B~cal~ = 20 (ref_cal)", "Adaptation", "Proximal L2 λ", "1 × 10^-3^"],
-            ["Drift Monitor", "Floor thresholds", "KS 0.14, PSI 0.25", "XGBoost", "Trees / Depth / LR", "150 / 6 / 0.1"],
-            ["Drift Monitor", "Floor thresholds", "MMD 0.035, Ent z 2.5", "LightGBM", "Trees / Depth / LR", "150 / 8 / 0.1"],
-            ["Drift Monitor", "Cooldown L~cd~", "1 (≥2-win spacing)", "RandomForest", "Trees / Max depth", "100 / 16"],
-            ["Streaming HAT", "Online budget", "150 labels / window", "Random Seeds", "10 fixed seeds", "42, 100, 202..909"],
-        ],
-        font_half_pt=14,
-        col_fracs=[0.16, 0.17, 0.17, 0.16, 0.17, 0.17],
-        left_align_cols={0, 1, 2, 3, 4, 5},
-    )
-
-    # Table 5: Disjoint Splits & Leakage
-    h1, r1 = _load_csv("table01_dataset_and_splits.csv")
-    doc.add_table(
-        "Table 5. Strictly disjoint five-way data partitions and automated runtime zero-leakage verification across 10 seeds (100/100 certificates PASS).",
-        h1,
-        r1,
-        footnote="Preprocessors are fitted exclusively on train. Global 64-bit sample_ids assert zero cross-split overlap and zero inter-window sample duplication.",
-        font_half_pt=14,
-    )
-
-    # Table 6: Main Comparative Macro-F1
-    h2, r2 = _load_csv("table02_comparative_macro_f1.csv")
-    doc.add_table(
-        "Table 6. Post-drift Macro-F1 (%) across 12 models and 8 evaluation scenarios (10 random seeds, Mean ± SD).",
-        h2,
-        r2,
-        footnote="Adaptive LightGBM and Adaptive XGBoost lead on heterogeneous multi-day and official capture shifts; A-DL-IID leads or ties on unseen-attack streams at 132.7–150.7 KB.",
-        font_half_pt=14,
-    )
-
-    # Table 7: Multi-Metric Detection Performance (Accuracy, Macro-F1, Recall, FPR, FNR)
-    doc.add_table(
-        "Table 7. Multi-metric post-drift detection performance (10-seed means, %) comparing Accuracy, Macro-F1, Attack Recall (TPR), FPR, and FNR on primary natural, unseen-attack, and stationary regimes.",
-        ["Scenario", "Model", "Accuracy (%)", "Macro-F1 (%)", "Attack Recall (%)", "FPR (%)", "FNR (%)"],
-        _build_multi_metric_rows(),
-        footnote="Attack Recall (TPR) = 100% − FNR. On imbalanced CICIDS2017 traffic, static models retain 76.4% raw Accuracy while missing 67.5% of attacks; adaptive backbones simultaneously improve Accuracy, Macro-F1, and Recall.",
-        font_half_pt=14,
-        col_fracs=[0.20, 0.24, 0.11, 0.11, 0.12, 0.11, 0.11],
-        left_align_cols={0, 1},
-    )
-
-    # Table 8: Pareto Trade-Offs
-    h3, r3 = _load_csv("table03_tradeoffs_size_labels_latency.csv")
-    doc.add_table(
-        "Table 8. Serialized model footprint, annotation budget, stationary stability, adaptation time, and predictive performance trade-offs (10 seeds).",
-        h3,
-        r3,
-        footnote="Mean Non-Stat F1 averages across the seven non-stationary scenarios; Mean Natural F1 averages CICIDS2017 Natural Multi-Day and UNSW Official Shift.",
-        font_half_pt=14,
-    )
-
-    # Table 9: Selected Paired Statistical Tests
-    h4, r4 = _load_csv("table04_statistical_tests_summary.csv")
-    doc.add_table(
-        "Table 9. Selected paired statistical hypothesis tests (A-DL-IID vs. baselines, n = 10 seeds; complete 88-test matrix archived in the companion repository).",
-        h4,
-        r4,
-        footnote="W/T/L denotes Wins/Ties/Losses across 10 paired seeds. Exact Wilcoxon serves as the primary valid test whenever Shapiro–Wilk rejects normality (p < 0.05).",
-        font_half_pt=14,
-    )
-
-    # Table 10: Ablation 1
-    h5, r5 = _load_csv("table05_ablation1_detectors.csv")
-    doc.add_table(
-        "Table 10. Ablation 1: Multi-seed drift detector complementarity — post-drift Macro-F1 (%) and mean adaptations in parentheses (5 seeds, 200 runs).",
-        h5,
-        r5,
-        footnote="Every individual unsupervised detector exhibits at least one severe blind spot, whereas Hybrid_LF achieves full cross-scenario coverage with 0.0% stationary FAR.",
-        font_half_pt=14,
-    )
-
-    # Table 11: Ablation 2
-    h6, r6 = _load_csv("table06_ablation2_components.csv")
-    doc.add_table(
-        "Table 11. Ablation 2: Unconfounded component isolation of replay, proximal L2 regularization, query selection, zero-label pseudo-labeling, and annotation budget (5 seeds, 120 runs).",
-        h6,
-        r6,
-        footnote="Class-balanced replay drives covariate (+1.27 pp, p = 0.0258) and recurring (+1.65 pp, 5/5 wins) stability; proximal λ = 10^-3^ changes Macro-F1 by <0.1 pp (all NS); zero-label pseudo-labeling collapses on 5/5 seeds.",
-        font_half_pt=14,
-    )
-
-    # Table 12: Ablation 3 XAI
-    h7, r7 = _load_csv("table07_ablation3_xai.csv")
-    doc.add_table(
-        "Table 12. Ablation 3: Controlled 100-flow explainability audit measuring within-explainer post-adaptation stability, cross-explainer LIME-vs-KernelSHAP rank agreement, and Top-5 deletion faithfulness (3 seeds).",
-        h7,
-        r7,
-        footnote="Static and Adapted models are audited on identical 100-flow balanced post-drift panels and identical ref_cal[:1000] backgrounds.",
-        font_half_pt=14,
-    )
-
-    # Table 13: Isolated 9-Component Latency
-    h8, r8 = _load_csv("table08_latency_breakdown.csv")
-    doc.add_table(
-        "Table 13. Isolated nine-component latency profile measured on Apple M1 Pro ARM64 CPU (PyTorch 2.5.1 qnnpack INT8 backend; 20 warm-up iterations).",
-        h8,
-        r8,
-        footnote="The difference between the sum of isolated stages (122.14 ms) and sequential end-to-end window execution (231.71 ms) exposes ≈109.6 ms of PyTorch/SciPy CPU thread-pool contention.",
-        font_half_pt=14,
-    )
-
-    # =========================================================================
-    # FIGURES / FIGURE CAPTIONS (ALL 9 HIGH-DPI FIGURES)
-    # =========================================================================
-    doc.add_h1("Figures and figure captions" if embed_figures else "Figure captions", page_break_before=True)
-    captions = [
-        ("fig01_framework_architecture.png", "Figure 1.", "Architecture of the model-agnostic label-free drift-monitoring and selective-adaptation framework. The inline path executes test-first classification and stationary-calibrated monitoring with zero ground-truth labels; the alarm-gated path updates any pluggable lightweight backbone (INT8 DNN-BiLSTM, XGBoost, or LightGBM) via bounded querying (B = 300) and class-balanced experience replay; post-hoc XAI runs strictly offline."),
-        ("fig02_comparative_macro_f1_ci.png", "Figure 2.", "Post-drift Macro-F1 (%) with 95% confidence intervals across all 12 models and 8 evaluation scenarios (n = 10 random seeds). Asterisks denote backbones driven by the proposed label-free hybrid monitor and selective replay framework."),
-        ("fig03_pareto_size_labels_f1.png", "Figure 3.", "Three-way size–labels–accuracy Pareto frontier across all 12 models: (a) serialized model footprint (KB, log scale) versus mean non-stationary Macro-F1 across 7 drift scenarios; (b) mean annotation budget versus mean Macro-F1 across the two natural shifts (CICIDS2017 Multi-Day and UNSW Official Shift)."),
-        ("fig04_stream_trajectories_natural.png", "Figure 4.", "Seed-42 prequential Macro-F1 trajectories on natural capture and temporal shifts: (a) UNSW Official Shift and (b) CICIDS2017 Natural Multi-Day, highlighting Thursday WebAttacks minority FNR and the Friday PortScan divergence between neural and GBDT backbones."),
-        ("fig05_unseen_deconfounded_and_gradual.png", "Figure 5.", "Controlled diagnostic drift regimes: (a) de-confounded UNSW Pure Unseen Attacks (cov = 0.0) versus compound UNSW Unseen + Covariate (cov = 0.55; 10-seed means with 95% CIs); (b) UNSW Gradual Covariate confirming zero pre-drift alarms prior to w = 6 and smooth tracking across the raised-cosine ramp."),
-        ("fig06_detector_complementarity_heatmap.png", "Figure 6.", "Ablation 1 heatmap (5 seeds) demonstrating cross-scenario drift-detector complementarity: every single-statistic unsupervised detector suffers at least one major blind spot, whereas Hybrid_LF covers all five regimes with 0.0% stationary false alarms."),
-        ("fig07_ablation_components_and_ga.png", "Figure 7.", "Ablation 2 unconfounded component isolation and negative feature-selection finding: (a) 5-seed isolation of class-balanced replay, proximal L2 anchoring, query strategy, and zero-label pseudo-labeling; (b) 10-seed comparison proving static GA wrapper pruning degrades Macro-F1 across all 8 scenarios."),
-        ("fig08_xai_stability_and_faithfulness.png", "Figure 8.", "Ablation 3 controlled 100-flow XAI audit across 3 seeds: (a) high within-explainer post-adaptation rank stability contrasted with weak-to-moderate cross-explainer LIME-versus-KernelSHAP agreement; (b) Top-5 deletion faithfulness gains after adaptation for both explainers."),
-        ("fig09_latency_breakdown.png", "Figure 9.", "Isolated nine-component latency profile on Apple M1 Pro ARM64 CPU: (a) per-window processing (231.71 ms end-to-end, dominated by SciPy KS and CPU thread contention); (b) single-flow INT8 inference (0.40 ms) versus shadow fine-tuning (281.91 ms) and atomic INT8 model swap (6.62 ms)."),
-    ]
-    for fig_file, fig_lbl, fig_body in captions:
-        if embed_figures:
-            doc.add_figure_image(FIGS_DIR / fig_file, fig_lbl)
-        doc.add_para(f"**{fig_lbl}** {fig_body}", space_after=140 if embed_figures else 100)
+        doc.add_h1("Figure captions", page_break_before=True)
+        for fnum in range(1, 10):
+            emit_figure(doc, fnum, embed=False)
 
     # =========================================================================
     # HIGHLIGHTS (ELSEVIER REQUIREMENT: 3-5 BULLETS, EACH <= 85 CHARACTERS)
