@@ -88,12 +88,12 @@ SETTINGS_XML = """<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
 </w:settings>
 """
 
-# Clean Elsevier running header on Pages 2+ (author short-name removed for draft)
+# Clean running header on Pages 2+
 HEADER1_XML = """<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
 <w:hdr xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main">
   <w:p>
     <w:pPr><w:jc w:val="right"/><w:spacing w:after="0"/></w:pPr>
-    <w:r><w:rPr><w:rFonts w:ascii="Times New Roman" w:hAnsi="Times New Roman" w:cs="Times New Roman"/><w:i/><w:sz w:val="17"/><w:szCs w:val="17"/><w:color w:val="222222"/></w:rPr><w:t>Computers and Electrical Engineering (Manuscript)</w:t></w:r>
+    <w:r><w:rPr><w:rFonts w:ascii="Times New Roman" w:hAnsi="Times New Roman" w:cs="Times New Roman"/><w:i/><w:sz w:val="17"/><w:szCs w:val="17"/><w:color w:val="222222"/></w:rPr><w:t>Manuscript</w:t></w:r>
   </w:p>
 </w:hdr>
 """
@@ -315,15 +315,13 @@ class DocxBuilder:
         """Exact Page-1 Elsevier ScienceDirect layout matching W. Li et al. (2026):
         clean top header bar, 'Research article' label, left-aligned serif Title, Authors,
         italic affiliations, and iconic 2-column ARTICLE INFO | ABSTRACT framed by crisp black rules."""
-        # Subtle manuscript submission banner (authentic, no fabricated DOI or publisher logo)
+        # Subtle top rule with clean 'Manuscript' label (venue-neutral draft header)
         self.blocks.append(
             '<w:p><w:pPr><w:jc w:val="center"/>'
             '<w:pBdr><w:bottom w:val="single" w:sz="4" w:space="6" w:color="555555"/></w:pBdr>'
             '<w:spacing w:before="0" w:after="140"/></w:pPr>'
-            '<w:r><w:rPr><w:sz w:val="17"/><w:color w:val="444444"/></w:rPr>'
-            '<w:t>Manuscript prepared for Elsevier — </w:t></w:r>'
-            '<w:r><w:rPr><w:i/><w:sz w:val="17"/><w:color w:val="007398"/></w:rPr>'
-            '<w:t>Computers and Electrical Engineering</w:t></w:r></w:p>'
+            '<w:r><w:rPr><w:i/><w:sz w:val="17"/><w:color w:val="444444"/></w:rPr>'
+            '<w:t>Manuscript</w:t></w:r></w:p>'
         )
         # 'Research article' label
         self.blocks.append(
