@@ -88,33 +88,13 @@ SETTINGS_XML = """<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
 </w:settings>
 """
 
-# Exact Elsevier running header on Pages 2+: roman left author short name, italic right journal line
+# Clean Elsevier running header on Pages 2+ (author short-name removed for draft)
 HEADER1_XML = """<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
 <w:hdr xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main">
-  <w:tbl>
-    <w:tblPr>
-      <w:tblW w:w="9360" w:type="dxa"/>
-      <w:tblBorders>
-        <w:top w:val="none"/><w:bottom w:val="none"/><w:left w:val="none"/>
-        <w:right w:val="none"/><w:insideH w:val="none"/><w:insideV w:val="none"/>
-      </w:tblBorders>
-    </w:tblPr>
-    <w:tblGrid><w:gridCol w:w="3200"/><w:gridCol w:w="6160"/></w:tblGrid>
-    <w:tr>
-      <w:tc>
-        <w:tcPr><w:tcW w:w="3200" w:type="dxa"/></w:tcPr>
-        <w:p><w:pPr><w:jc w:val="left"/><w:spacing w:after="0"/></w:pPr>
-          <w:r><w:rPr><w:rFonts w:ascii="Times New Roman" w:hAnsi="Times New Roman" w:cs="Times New Roman"/><w:sz w:val="17"/><w:szCs w:val="17"/><w:color w:val="222222"/></w:rPr><w:t>[Author 1] et al.</w:t></w:r>
-        </w:p>
-      </w:tc>
-      <w:tc>
-        <w:tcPr><w:tcW w:w="6160" w:type="dxa"/></w:tcPr>
-        <w:p><w:pPr><w:jc w:val="right"/><w:spacing w:after="0"/></w:pPr>
-          <w:r><w:rPr><w:rFonts w:ascii="Times New Roman" w:hAnsi="Times New Roman" w:cs="Times New Roman"/><w:i/><w:sz w:val="17"/><w:szCs w:val="17"/><w:color w:val="222222"/></w:rPr><w:t>Computers and Electrical Engineering (Manuscript)</w:t></w:r>
-        </w:p>
-      </w:tc>
-    </w:tr>
-  </w:tbl>
+  <w:p>
+    <w:pPr><w:jc w:val="right"/><w:spacing w:after="0"/></w:pPr>
+    <w:r><w:rPr><w:rFonts w:ascii="Times New Roman" w:hAnsi="Times New Roman" w:cs="Times New Roman"/><w:i/><w:sz w:val="17"/><w:szCs w:val="17"/><w:color w:val="222222"/></w:rPr><w:t>Computers and Electrical Engineering (Manuscript)</w:t></w:r>
+  </w:p>
 </w:hdr>
 """
 
